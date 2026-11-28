@@ -1,0 +1,939 @@
+[isaacrun] 2026-11-26T14:35:12-05:00 host=ece-focus-xg01 gpu=5 cuda_shim=on timeout=none
+[isaacrun] cwd=/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing
+[isaacrun] cmd=python AdaptiveSensing/scripts/spatiotemporal/train_spatiotemporal_ppo.py --headless --config AdaptiveSensing/configs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05.yaml --sweep_index 5
+[isaacrun] isaaclab_commit=c2277524
+[isaacrun] log=/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/logs/launcher/20261126_143512_gpu5_train_spatiotemporal_ppo.log
+Loading user config located at: '/md127/home/UFAD/tcuevasmestanza/.conda/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /md127/home/UFAD/tcuevasmestanza/.conda/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261126_143512.log
+2026-11-26T19:35:12Z [129ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-11-26T19:35:13Z [581ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-11-26T19:35:13Z [733ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-11-26T19:35:13Z [744ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-11-26T19:35:18Z [6,165ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-11-26T19:35:18Z [6,165ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-11-26T19:35:18Z [6,165ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+2026-11-26T19:35:19Z [7,222ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,222ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,223ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,223ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,224ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,224ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,225ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,225ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,226ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,226ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,228ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,228ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,228ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA RTX A6000
+2026-11-26T19:35:19Z [7,229ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.178.04    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA RTX A6000                 |        |     | 49386   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2230      | 1466d055.. |
+|     |                                  |        |     |            | 1         |            |
+|---------------------------------------------------------------------------------------------|
+| 1   | NVIDIA RTX A6000                 |        |     | 49386   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2230      | 65457ff4.. |
+|     |                                  |        |     |            | 23        |            |
+|---------------------------------------------------------------------------------------------|
+| 2   | NVIDIA RTX A6000                 |        |     | 49386   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2230      | 00fe96a9.. |
+|     |                                  |        |     |            | 41        |            |
+|---------------------------------------------------------------------------------------------|
+| 3   | NVIDIA RTX A6000                 |        |     | 49386   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2230      | 4273bbfc.. |
+|     |                                  |        |     |            | 61        |            |
+|---------------------------------------------------------------------------------------------|
+| 4   | NVIDIA RTX A6000                 |        |     | 49386   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2230      | 4a2a69dd.. |
+|     |                                  |        |     |            | 81        |            |
+|---------------------------------------------------------------------------------------------|
+| 5   | NVIDIA RTX A6000                 | Yes: 0 |     | 49386   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2230      | 0ce81f5d.. |
+|     |                                  |        |     |            | a1        |            |
+|---------------------------------------------------------------------------------------------|
+| 6   | NVIDIA RTX A6000                 |        |     | 49386   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2230      | a2671377.. |
+|     |                                  | [INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /md127/home/UFAD/tcuevasmestanza/isaac_lab/IsaacLab_Fork/apps/isaaclab.python.headless.kit
+[STS-TRAIN] STS02_chase-ob1ob2_adaptive-nav05 {'agent.frame_cost': 1.5} -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-11-26_14-35-22.log[0m
+[36m======================================================================================[0m
+
+[33m14:35:22 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 1
+	Physics step-size     : 0.01
+	Rendering step-size   : 0.2
+	Environment step-size : 0.2
+[INFO]: Time taken for scene creation : 5.603300 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1024
+	Environment spacing   : 7.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : False
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 24.854097 seconds
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['lidar', 'policy']
+	 critic :  ['lidar', 'policy']
+--------------------------------------------------------------------------------
+Actor Model: LidarCNNModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=135, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=2, bias=True)
+  )
+  (cnns): ModuleDict(
+    (lidar): ProjectedCNN(
+      (0): CNN(
+        (0): Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2))
+        (1): ReLU()
+        (2): Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2))
+        (3): ReLU()
+        (4): Conv2d(32, 64, kernel_size=(3, 3), stride=(2, 2))
+        (5): ReLU()
+        (6): Flatten(start_dim=1, end_dim=-1)
+      )
+      (1): Linear(in_features=3072, out_features=128, bias=True)
+      (2): ReLU()
+    )
+  )
+)
+Critic Model: LidarCNNModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (mlp): MLP(
+    (0): Linear(in_features=135, out_features=256, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=256, out_features=128, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (cnns): ModuleDict(
+    (lidar): ProjectedCNN(
+      (0): CNN(
+        (0): Conv2d(1, 16, kernel_size=(3, 3), stride=(2, 2))
+        (1): ReLU()
+        (2): Conv2d(16, 32, kernel_size=(3, 3), stride=(2, 2))
+        (3): ReLU()
+        (4): Conv2d(32, 64, kernel_size=(3, 3), stride=(2, 2))
+        (5): ReLU()
+        (6): Flatten(start_dim=1, end_dim=-1)
+      )
+      (1): Linear(in_features=3072, out_features=128, bias=True)
+      (2): ReLU()
+    )
+  )
+)
+[STS-TRAIN] setup 32 s; 1024 envs x 256 steps = 262144 per iteration, 763 iterations; image buffer 4.96 GB; sensing agent 476432 parameters
+iteration=1/763 global_step=262144 SPS=5672 rollout 35.6 s update 10.5 s mem 6.8/38.8 GB episodes 7199 return -28.32 success 0.00 fse 5.3
+iteration=2/763 global_step=524288 SPS=5875 rollout 36.0 s update 6.9 s mem 6.5/15.7 GB episodes 7506 return -28.05 success 0.01 fse 5.5
+iteration=3/763 global_step=786432 SPS=5956 rollout 35.8 s update 6.9 s mem 6.5/15.7 GB episodes 7494 return -27.82 success 0.01 fse 5.4
+iteration=4/763 global_step=1048576 SPS=5993 rollout 35.9 s update 6.9 s mem 6.5/15.7 GB episodes 7429 return -27.54 success 0.01 fse 5.3
+iteration=5/763 global_step=1310720 SPS=6018 rollout 35.8 s update 7.0 s mem 6.5/15.7 GB episodes 7372 return -27.46 success 0.01 fse 5.2
+iteration=6/763 global_step=1572864 SPS=6011 rollout 36.6 s update 7.1 s mem 6.5/15.7 GB episodes 7240 return -27.42 success 0.01 fse 5.1
+iteration=7/763 global_step=1835008 SPS=6005 rollout 36.7 s update 7.1 s mem 6.5/15.7 GB episodes 7222 return -27.25 success 0.01 fse 5.1
+iteration=8/763 global_step=2097152 SPS=5989 rollout 36.8 s update 7.7 s mem 6.5/15.7 GB episodes 7019 return -27.30 success 0.01 fse 5.1
+iteration=9/763 global_step=2359296 SPS=5990 rollout 36.5 s update 7.2 s mem 6.5/15.7 GB episodes 7039 return -27.15 success 0.01 fse 5.0
+iteration=10/763 global_step=2621440 SPS=5988 rollout 36.6 s update 7.2 s mem 6.5/15.7 GB episodes 6984 return -27.04 success 0.01 fse 5.0
+iteration=11/763 global_step=2883584 SPS=5984 rollout 36.8 s update 7.2 s mem 6.5/15.7 GB episodes 6896 return -27.20 success 0.01 fse 5.0
+iteration=12/763 global_step=3145728 SPS=5990 rollout 36.0 s update 7.2 s mem 6.5/15.7 GB episodes 6959 return -27.11 success 0.01 fse 5.0
+iteration=13/763 global_step=3407872 SPS=5995 rollout 36.0 s update 7.2 s mem 6.5/15.7 GB episodes 6783 return -27.16 success 0.01 fse 4.9
+iteration=14/763 global_step=3670016 SPS=5988 rollout 37.1 s update 7.2 s mem 6.5/15.7 GB episodes 6769 return -27.08 success 0.01 fse 5.0
+iteration=15/763 global_step=3932160 SPS=6004 rollout 34.7 s update 7.2 s mem 6.5/15.7 GB episodes 6730 return -27.14 success 0.01 fse 5.0
+iteration=16/763 global_step=4194304 SPS=6020 rollout 34.5 s update 7.2 s mem 6.5/15.7 GB episodes 6668 return -26.95 success 0.01 fse 5.0
+iteration=17/763 global_step=4456448 SPS=6034 rollout 34.4 s update 7.3 s mem 6.5/15.7 GB episodes 6625 return -27.10 success 0.01 fse 5.1
+iteration=18/763 global_step=4718592 SPS=6047 rollout 34.3 s update 7.3 s mem 6.5/15.7 GB episodes 6612 return -27.18 success 0.01 fse 5.1
+iteration=19/763 global_step=4980736 SPS=6031 rollout 38.2 s update 7.2 s mem 6.5/15.7 GB episodes 6434 return -27.16 success 0.01 fse 5.2
+iteration=20/763 global_step=5242880 SPS=6021 rollout 37.6 s update 7.2 s mem 6.5/15.7 GB episodes 6248 return -27.19 success 0.01 fse 5.4
+iteration=21/763 global_step=5505024 SPS=6010 rollout 37.6 s update 7.6 s mem 6.5/15.7 GB episodes 6144 return -27.30 success 0.01 fse 5.5
+iteration=22/763 global_step=5767168 SPS=6015 rollout 35.6 s update 7.1 s mem 6.5/15.7 GB episodes 5890 return -27.01 success 0.02 fse 5.8
+iteration=23/763 global_step=6029312 SPS=6011 rollout 36.8 s update 7.2 s mem 6.5/15.7 GB episodes 5900 return -27.14 success 0.02 fse 5.9
+iteration=24/763 global_step=6291456 SPS=6007 rollout 37.1 s update 7.3 s mem 6.5/15.7 GB episodes 5607 return -27.45 success 0.02 fse 6.2
+iteration=25/763 global_step=6553600 SPS=5997 rollout 37.9 s update 7.3 s mem 6.5/15.7 GB episodes 5572 return -27.39 success 0.02 fse 6.3
+iteration=26/763 global_step=6815744 SPS=5994 rollout 36.8 s update 7.3 s mem 6.5/15.7 GB episodes 5277 return -27.30 success 0.03 fse 6.8
+iteration=27/763 global_step=7077888 SPS=5999 rollout 35.4 s update 7.3 s mem 6.5/15.7 GB episodes 5124 return -27.24 success 0.03 fse 7.0
+iteration=28/763 global_step=7340032 SPS=6005 rollout 35.0 s update 7.3 s mem 6.5/15.7 GB episodes 5018 return -27.16 success 0.03 fse 7.2
+iteration=29/763 global_step=7602176 SPS=6013 rollout 34.6 s update 7.3 s mem 6.5/15.7 GB episodes 5000 return -27.23 success 0.03 fse 7.4
+iteration=30/763 global_step=7864320 SPS=6022 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 5070 return -26.99 success 0.03 fse 7.2
+iteration=31/763 global_step=8126464 SPS=6031 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 4850 return -26.39 success 0.04 fse 7.4
+iteration=32/763 global_step=8388608 SPS=6039 rollout 34.4 s update 7.1 s mem 6.5/15.7 GB episodes 4967 return -26.35 success 0.04 fse 7.4
+iteration=33/763 global_step=8650752 SPS=6044 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 4895 return -26.63 success 0.04 fse 7.4
+iteration=34/763 global_step=8912896 SPS=6047 rollout 35.6 s update 7.0 s mem 6.5/15.7 GB episodes 4850 return -26.14 success 0.04 fse 7.4
+iteration=35/763 global_step=9175040 SPS=6049 rollout 35.7 s update 7.0 s mem 6.5/15.7 GB episodes 4641 return -26.23 success 0.04 fse 7.6
+iteration=36/763 global_step=9437184 SPS=6052 rollout 35.3 s update 7.1 s mem 6.5/15.7 GB episodes 4706 return -26.24 success 0.04 fse 7.6
+iteration=37/763 global_step=9699328 SPS=6057 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 4739 return -26.35 success 0.04 fse 7.6
+iteration=38/763 global_step=9961472 SPS=6062 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 4636 return -26.09 success 0.04 fse 7.5
+iteration=39/763 global_step=10223616 SPS=6067 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 4683 return -25.79 success 0.05 fse 7.7
+iteration=40/763 global_step=10485760 SPS=6072 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 4657 return -26.20 success 0.04 fse 7.5
+iteration=41/763 global_step=10747904 SPS=6078 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 4784 return -25.64 success 0.05 fse 7.5
+iteration=42/763 global_step=11010048 SPS=6081 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 4738 return -25.82 success 0.04 fse 7.3
+iteration=43/763 global_step=11272192 SPS=6086 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 4892 return -25.92 success 0.04 fse 7.2
+iteration=44/763 global_step=11534336 SPS=6089 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 4690 return -25.77 success 0.05 fse 7.4
+iteration=45/763 global_step=11796480 SPS=6092 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 4699 return -25.57 success 0.05 fse 7.4
+iteration=46/763 global_step=12058624 SPS=6097 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 4592 return -25.14 success 0.05 fse 7.6
+iteration=47/763 global_step=12320768 SPS=6099 rollout 34.9 s update 7.1 s mem 6.5/15.7 GB episodes 4634 return -25.27 success 0.05 fse 7.5
+iteration=48/763 global_step=12582912 SPS=6103 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 4575 return -24.79 success 0.06 fse 7.5
+iteration=49/763 global_step=12845056 SPS=6107 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 4540 return -24.80 success 0.06 fse 7.7
+iteration=50/763 global_step=13107200 SPS=6109 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 4425 return -25.21 success 0.05 fse 7.8
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00050.pt
+iteration=51/763 global_step=13369344 SPS=6114 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 4576 return -24.80 success 0.06 fse 7.8
+iteration=52/763 global_step=13631488 SPS=6116 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 4475 return -25.15 success 0.05 fse 7.7
+iteration=53/763 global_step=13893632 SPS=6119 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 4315 return -23.82 success 0.07 fse 8.1
+iteration=54/763 global_step=14155776 SPS=6123 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 4279 return -24.65 success 0.07 fse 8.1
+iteration=55/763 global_step=14417920 SPS=6127 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 4392 return -24.29 success 0.07 fse 8.0
+iteration=56/763 global_step=14680064 SPS=6130 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 4285 return -23.89 success 0.07 fse 8.1
+iteration=57/763 global_step=14942208 SPS=6132 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 4172 return -24.06 success 0.07 fse 8.3
+iteration=58/763 global_step=15204352 SPS=6134 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 4162 return -23.81 success 0.07 fse 8.3
+iteration=59/763 global_step=15466496 SPS=6137 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 3990 return -23.25 success 0.08 fse 8.8
+iteration=60/763 global_step=15728640 SPS=6138 rollout 34.9 s update 7.0 s mem 6.5/15.7 GB episodes 3909 return -23.10 success 0.09 fse 9.0
+iteration=61/763 global_step=15990784 SPS=6140 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 3971 return -23.11 success 0.09 fse 8.9
+iteration=62/763 global_step=16252928 SPS=6141 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 3850 return -22.76 success 0.09 fse 9.2
+iteration=63/763 global_step=16515072 SPS=6143 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 3815 return -22.38 success 0.10 fse 9.4
+iteration=64/763 global_step=16777216 SPS=6146 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 3831 return -22.75 success 0.09 fse 9.3
+iteration=65/763 global_step=17039360 SPS=6148 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 3871 return -22.81 success 0.09 fse 9.3
+iteration=66/763 global_step=17301504 SPS=6150 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 3706 return -22.22 success 0.10 fse 9.5
+iteration=67/763 global_step=17563648 SPS=6152 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 3802 return -22.14 success 0.10 fse 9.4
+iteration=68/763 global_step=17825792 SPS=6152 rollout 35.5 s update 6.9 s mem 6.5/15.7 GB episodes 3804 return -22.53 success 0.10 fse 9.4
+iteration=69/763 global_step=18087936 SPS=6154 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 3743 return -22.18 success 0.10 fse 9.6
+iteration=70/763 global_step=18350080 SPS=6155 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 3724 return -22.21 success 0.10 fse 9.7
+iteration=71/763 global_step=18612224 SPS=6158 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 3670 return -21.19 success 0.12 fse 9.9
+iteration=72/763 global_step=18874368 SPS=6160 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 3618 return -21.51 success 0.11 fse 9.9
+iteration=73/763 global_step=19136512 SPS=6162 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 3722 return -21.67 success 0.11 fse 9.6
+iteration=74/763 global_step=19398656 SPS=6161 rollout 35.9 s update 7.2 s mem 6.5/15.7 GB episodes 3539 return -20.83 success 0.12 fse 10.1
+iteration=75/763 global_step=19660800 SPS=6161 rollout 35.4 s update 7.0 s mem 6.5/15.7 GB episodes 3508 return -20.43 success 0.13 fse 10.1
+iteration=76/763 global_step=19922944 SPS=6160 rollout 35.8 s update 7.0 s mem 6.5/15.7 GB episodes 3636 return -20.51 success 0.12 fse 10.1
+iteration=77/763 global_step=20185088 SPS=6161 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 3670 return -21.26 success 0.11 fse 9.9
+iteration=78/763 global_step=20447232 SPS=6162 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 3634 return -20.77 success 0.12 fse 9.7
+iteration=79/763 global_step=20709376 SPS=6163 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 3683 return -20.48 success 0.12 fse 9.8
+iteration=80/763 global_step=20971520 SPS=6164 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 3568 return -20.41 success 0.12 fse 10.0
+iteration=81/763 global_step=21233664 SPS=6166 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 3631 return -20.80 success 0.12 fse 9.8
+iteration=82/763 global_step=21495808 SPS=6168 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 3629 return -20.87 success 0.12 fse 9.9
+iteration=83/763 global_step=21757952 SPS=6168 rollout 35.1 s update 7.1 s mem 6.5/15.7 GB episodes 3672 return -20.81 success 0.12 fse 9.8
+iteration=84/763 global_step=22020096 SPS=6168 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 3694 return -20.97 success 0.12 fse 9.8
+iteration=85/763 global_step=22282240 SPS=6170 rollout 34.3 s update 7.3 s mem 6.5/15.7 GB episodes 3688 return -20.32 success 0.12 fse 9.8
+iteration=86/763 global_step=22544384 SPS=6172 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 3598 return -19.94 success 0.13 fse 9.9
+iteration=87/763 global_step=22806528 SPS=6173 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 3659 return -20.31 success 0.13 fse 9.9
+iteration=88/763 global_step=23068672 SPS=6175 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 3579 return -19.88 success 0.13 fse 10.0
+iteration=89/763 global_step=23330816 SPS=6173 rollout 36.1 s update 7.0 s mem 6.5/15.7 GB episodes 3586 return -20.28 success 0.13 fse 10.0
+iteration=90/763 global_step=23592960 SPS=6172 rollout 36.0 s update 7.0 s mem 6.5/15.7 GB episodes 3616 return -20.27 success 0.13 fse 10.1
+iteration=91/763 global_step=23855104 SPS=6173 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 3560 return -20.77 success 0.12 fse 10.1
+iteration=92/763 global_step=24117248 SPS=6174 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 3494 return -19.55 success 0.14 fse 10.6
+iteration=93/763 global_step=24379392 SPS=6176 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 3577 return -20.97 success 0.12 fse 10.2
+iteration=94/763 global_step=24641536 SPS=6177 rollout 34.7 s update 7.1 s mem 6.5/15.7 GB episodes 3509 return -19.59 success 0.14 fse 10.5
+iteration=95/763 global_step=24903680 SPS=6178 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 3531 return -20.53 success 0.13 fse 10.4
+iteration=96/763 global_step=25165824 SPS=6178 rollout 35.7 s update 6.9 s mem 6.5/15.7 GB episodes 3476 return -20.30 success 0.13 fse 10.6
+iteration=97/763 global_step=25427968 SPS=6179 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 3452 return -19.94 success 0.14 fse 10.6
+iteration=98/763 global_step=25690112 SPS=6181 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 3473 return -18.99 success 0.15 fse 10.8
+iteration=99/763 global_step=25952256 SPS=6183 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 3562 return -19.35 success 0.14 fse 10.4
+iteration=100/763 global_step=26214400 SPS=6182 rollout 35.6 s update 6.9 s mem 6.5/15.7 GB episodes 3505 return -18.49 success 0.15 fse 10.4
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00100.pt
+iteration=101/763 global_step=26476544 SPS=6183 rollout 34.6 s update 7.1 s mem 6.5/15.7 GB episodes 3550 return -19.79 success 0.14 fse 10.5
+iteration=102/763 global_step=26738688 SPS=6184 rollout 34.4 s update 7.1 s mem 6.5/15.7 GB episodes 3556 return -19.27 success 0.14 fse 10.4
+iteration=103/763 global_step=27000832 SPS=6185 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 3402 return -18.68 success 0.15 fse 10.9
+iteration=104/763 global_step=27262976 SPS=6187 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 3397 return -18.45 success 0.16 fse 11.0
+iteration=105/763 global_step=27525120 SPS=6186 rollout 35.8 s update 7.0 s mem 6.5/15.7 GB episodes 3394 return -18.01 success 0.16 fse 11.1
+iteration=106/763 global_step=27787264 SPS=6187 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 3358 return -18.75 success 0.16 fse 11.2
+iteration=107/763 global_step=28049408 SPS=6188 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 3393 return -17.43 success 0.17 fse 11.2
+iteration=108/763 global_step=28311552 SPS=6189 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 3394 return -18.11 success 0.16 fse 11.0
+iteration=109/763 global_step=28573696 SPS=6190 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 3408 return -17.82 success 0.17 fse 11.0
+iteration=110/763 global_step=28835840 SPS=6191 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 3390 return -17.90 success 0.17 fse 11.2
+iteration=111/763 global_step=29097984 SPS=6192 rollout 34.4 s update 7.1 s mem 6.5/15.7 GB episodes 3352 return -17.93 success 0.17 fse 11.4
+iteration=112/763 global_step=29360128 SPS=6193 rollout 34.4 s update 7.3 s mem 6.5/15.7 GB episodes 3427 return -18.27 success 0.17 fse 11.3
+iteration=113/763 global_step=29622272 SPS=6194 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 3335 return -16.74 success 0.18 fse 11.5
+iteration=114/763 global_step=29884416 SPS=6195 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 3257 return -16.83 success 0.18 fse 11.6
+iteration=115/763 global_step=30146560 SPS=6195 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 3151 return -16.30 success 0.20 fse 12.2
+iteration=116/763 global_step=30408704 SPS=6195 rollout 35.1 s update 6.8 s mem 6.5/15.7 GB episodes 3173 return -15.73 success 0.20 fse 12.2
+iteration=117/763 global_step=30670848 SPS=6195 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 3130 return -15.40 success 0.21 fse 12.5
+iteration=118/763 global_step=30932992 SPS=6195 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 3051 return -15.29 success 0.22 fse 12.9
+iteration=119/763 global_step=31195136 SPS=6195 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 3104 return -16.09 success 0.21 fse 12.7
+iteration=120/763 global_step=31457280 SPS=6197 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 3054 return -14.84 success 0.22 fse 13.1
+iteration=121/763 global_step=31719424 SPS=6198 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 3110 return -15.44 success 0.21 fse 12.6
+iteration=122/763 global_step=31981568 SPS=6199 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 3064 return -15.23 success 0.21 fse 12.9
+iteration=123/763 global_step=32243712 SPS=6200 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 2999 return -14.69 success 0.23 fse 13.3
+iteration=124/763 global_step=32505856 SPS=6201 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 3005 return -14.99 success 0.23 fse 13.2
+iteration=125/763 global_step=32768000 SPS=6202 rollout 34.7 s update 6.8 s mem 6.5/15.7 GB episodes 2964 return -14.13 success 0.24 fse 13.4
+iteration=126/763 global_step=33030144 SPS=6203 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2940 return -14.91 success 0.23 fse 13.7
+iteration=127/763 global_step=33292288 SPS=6205 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2955 return -14.81 success 0.23 fse 13.6
+iteration=128/763 global_step=33554432 SPS=6206 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2965 return -14.10 success 0.24 fse 13.5
+iteration=129/763 global_step=33816576 SPS=6207 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2910 return -13.66 success 0.24 fse 13.6
+iteration=130/763 global_step=34078720 SPS=6207 rollout 34.7 s update 6.8 s mem 6.5/15.7 GB episodes 2902 return -13.96 success 0.24 fse 13.7
+iteration=131/763 global_step=34340864 SPS=6208 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2845 return -12.95 success 0.26 fse 14.4
+iteration=132/763 global_step=34603008 SPS=6209 rollout 35.2 s update 6.8 s mem 6.5/15.7 GB episodes 2939 return -13.46 success 0.25 fse 13.8
+iteration=133/763 global_step=34865152 SPS=6210 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2865 return -13.62 success 0.25 fse 14.0
+iteration=134/763 global_step=35127296 SPS=6210 rollout 34.7 s update 6.8 s mem 6.5/15.7 GB episodes 2907 return -13.62 success 0.25 fse 13.8
+iteration=135/763 global_step=35389440 SPS=6211 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2849 return -12.85 success 0.26 fse 14.1
+iteration=136/763 global_step=35651584 SPS=6212 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 2773 return -12.82 success 0.27 fse 14.9
+iteration=137/763 global_step=35913728 SPS=6212 rollout 34.9 s update 6.8 s mem 6.5/15.7 GB episodes 2760 return -11.14 success 0.28 fse 14.5
+iteration=138/763 global_step=36175872 SPS=6213 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 2786 return -11.77 success 0.27 fse 14.5
+iteration=139/763 global_step=36438016 SPS=6214 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 2821 return -12.66 success 0.26 fse 14.5
+iteration=140/763 global_step=36700160 SPS=6215 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2774 return -12.61 success 0.26 fse 14.5
+iteration=141/763 global_step=36962304 SPS=6215 rollout 35.0 s update 7.0 s mem 6.5/15.7 GB episodes 2870 return -12.34 success 0.26 fse 14.0
+iteration=142/763 global_step=37224448 SPS=6216 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2817 return -12.51 success 0.26 fse 14.2
+iteration=143/763 global_step=37486592 SPS=6217 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 2778 return -11.40 success 0.27 fse 14.4
+iteration=144/763 global_step=37748736 SPS=6218 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2749 return -11.46 success 0.28 fse 14.6
+iteration=145/763 global_step=38010880 SPS=6219 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2773 return -11.34 success 0.27 fse 14.4
+iteration=146/763 global_step=38273024 SPS=6220 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2782 return -11.90 success 0.27 fse 14.5
+iteration=147/763 global_step=38535168 SPS=6220 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2722 return -10.81 success 0.28 fse 14.3
+iteration=148/763 global_step=38797312 SPS=6222 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 2664 return -10.29 success 0.29 fse 15.0
+iteration=149/763 global_step=39059456 SPS=6222 rollout 34.8 s update 6.8 s mem 6.5/15.7 GB episodes 2659 return -9.77 success 0.30 fse 15.3
+iteration=150/763 global_step=39321600 SPS=6222 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 2679 return -11.76 success 0.28 fse 14.9
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00150.pt
+iteration=151/763 global_step=39583744 SPS=6221 rollout 35.7 s update 6.8 s mem 6.5/15.7 GB episodes 2664 return -10.86 success 0.29 fse 15.2
+iteration=152/763 global_step=39845888 SPS=6222 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 2552 return -9.04 success 0.31 fse 15.6
+iteration=153/763 global_step=40108032 SPS=6223 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2566 return -8.99 success 0.32 fse 15.7
+iteration=154/763 global_step=40370176 SPS=6224 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 2603 return -8.82 success 0.32 fse 15.7
+iteration=155/763 global_step=40632320 SPS=6225 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 2626 return -10.22 success 0.30 fse 15.6
+iteration=156/763 global_step=40894464 SPS=6226 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2567 return -9.89 success 0.31 fse 15.9
+iteration=157/763 global_step=41156608 SPS=6227 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 2561 return -8.35 success 0.33 fse 16.1
+iteration=158/763 global_step=41418752 SPS=6227 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 2557 return -8.97 success 0.32 fse 16.0
+iteration=159/763 global_step=41680896 SPS=6228 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2509 return -9.12 success 0.32 fse 16.3
+iteration=160/763 global_step=41943040 SPS=6229 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2470 return -7.90 success 0.34 fse 16.3
+iteration=161/763 global_step=42205184 SPS=6230 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2608 return -8.72 success 0.32 fse 15.7
+iteration=162/763 global_step=42467328 SPS=6230 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 2560 return -8.36 success 0.32 fse 15.7
+iteration=163/763 global_step=42729472 SPS=6231 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 2530 return -6.68 success 0.34 fse 15.9
+iteration=164/763 global_step=42991616 SPS=6232 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2577 return -9.10 success 0.32 fse 15.7
+iteration=165/763 global_step=43253760 SPS=6233 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2508 return -7.27 success 0.34 fse 16.2
+iteration=166/763 global_step=43515904 SPS=6234 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2574 return -8.03 success 0.33 fse 15.5
+iteration=167/763 global_step=43778048 SPS=6234 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2491 return -6.67 success 0.34 fse 16.0
+iteration=168/763 global_step=44040192 SPS=6235 rollout 34.5 s update 6.8 s mem 6.5/15.7 GB episodes 2548 return -7.38 success 0.34 fse 16.0
+iteration=169/763 global_step=44302336 SPS=6236 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2483 return -7.18 success 0.34 fse 16.3
+iteration=170/763 global_step=44564480 SPS=6236 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2552 return -7.52 success 0.33 fse 16.1
+iteration=171/763 global_step=44826624 SPS=6237 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2492 return -7.89 success 0.34 fse 16.3
+iteration=172/763 global_step=45088768 SPS=6238 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 2425 return -5.20 success 0.37 fse 17.0
+iteration=173/763 global_step=45350912 SPS=6238 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 2423 return -6.70 success 0.36 fse 17.1
+iteration=174/763 global_step=45613056 SPS=6239 rollout 34.5 s update 6.8 s mem 6.5/15.7 GB episodes 2412 return -6.55 success 0.36 fse 17.2
+iteration=175/763 global_step=45875200 SPS=6240 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 2454 return -6.67 success 0.35 fse 16.9
+iteration=176/763 global_step=46137344 SPS=6239 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 2456 return -6.79 success 0.35 fse 16.6
+iteration=177/763 global_step=46399488 SPS=6240 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 2441 return -5.74 success 0.36 fse 16.7
+iteration=178/763 global_step=46661632 SPS=6241 rollout 34.2 s update 7.1 s mem 6.5/15.7 GB episodes 2480 return -6.67 success 0.36 fse 16.7
+iteration=179/763 global_step=46923776 SPS=6242 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 2414 return -6.81 success 0.35 fse 16.6
+iteration=180/763 global_step=47185920 SPS=6242 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 2476 return -6.38 success 0.36 fse 16.7
+iteration=181/763 global_step=47448064 SPS=6241 rollout 36.2 s update 6.8 s mem 6.5/15.7 GB episodes 2464 return -5.84 success 0.35 fse 16.3
+iteration=182/763 global_step=47710208 SPS=6242 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 2383 return -5.44 success 0.37 fse 17.2
+iteration=183/763 global_step=47972352 SPS=6241 rollout 36.4 s update 6.8 s mem 6.5/15.7 GB episodes 2431 return -5.95 success 0.37 fse 17.1
+iteration=184/763 global_step=48234496 SPS=6240 rollout 35.9 s update 6.9 s mem 6.5/15.7 GB episodes 2454 return -7.04 success 0.35 fse 16.4
+iteration=185/763 global_step=48496640 SPS=6241 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 2432 return -5.56 success 0.37 fse 17.0
+iteration=186/763 global_step=48758784 SPS=6240 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 2417 return -6.08 success 0.36 fse 17.0
+iteration=187/763 global_step=49020928 SPS=6241 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2534 return -6.53 success 0.35 fse 16.5
+iteration=188/763 global_step=49283072 SPS=6241 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 2448 return -6.91 success 0.35 fse 16.7
+iteration=189/763 global_step=49545216 SPS=6240 rollout 35.3 s update 7.2 s mem 6.5/15.7 GB episodes 2401 return -4.79 success 0.39 fse 17.5
+iteration=190/763 global_step=49807360 SPS=6240 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 2403 return -6.06 success 0.37 fse 17.4
+iteration=191/763 global_step=50069504 SPS=6240 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 2327 return -4.96 success 0.38 fse 17.6
+iteration=192/763 global_step=50331648 SPS=6240 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 2468 return -5.77 success 0.37 fse 17.1
+iteration=193/763 global_step=50593792 SPS=6241 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2360 return -5.01 success 0.37 fse 17.0
+iteration=194/763 global_step=50855936 SPS=6241 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2372 return -3.67 success 0.39 fse 17.4
+iteration=195/763 global_step=51118080 SPS=6241 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 2455 return -4.37 success 0.38 fse 16.8
+iteration=196/763 global_step=51380224 SPS=6241 rollout 36.0 s update 6.9 s mem 6.5/15.7 GB episodes 2412 return -5.44 success 0.36 fse 16.6
+iteration=197/763 global_step=51642368 SPS=6241 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 2390 return -4.96 success 0.38 fse 17.1
+iteration=198/763 global_step=51904512 SPS=6240 rollout 35.7 s update 6.9 s mem 6.5/15.7 GB episodes 2374 return -2.50 success 0.40 fse 17.2
+iteration=199/763 global_step=52166656 SPS=6240 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2340 return -3.22 success 0.40 fse 17.7
+iteration=200/763 global_step=52428800 SPS=6240 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 2352 return -3.75 success 0.39 fse 17.2
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00200.pt
+iteration=201/763 global_step=52690944 SPS=6241 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 2327 return -4.64 success 0.38 fse 17.5
+iteration=202/763 global_step=52953088 SPS=6241 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2340 return -3.08 success 0.40 fse 17.6
+iteration=203/763 global_step=53215232 SPS=6241 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 2428 return -4.87 success 0.38 fse 17.1
+iteration=204/763 global_step=53477376 SPS=6242 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2321 return -2.92 success 0.40 fse 17.8
+iteration=205/763 global_step=53739520 SPS=6241 rollout 35.7 s update 6.9 s mem 6.5/15.7 GB episodes 2280 return -3.71 success 0.39 fse 17.6
+iteration=206/763 global_step=54001664 SPS=6242 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2304 return -2.73 success 0.41 fse 18.0
+iteration=207/763 global_step=54263808 SPS=6242 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 2331 return -3.39 success 0.40 fse 17.7
+iteration=208/763 global_step=54525952 SPS=6242 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 2309 return -4.03 success 0.40 fse 18.0
+iteration=209/763 global_step=54788096 SPS=6242 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 2364 return -3.04 success 0.40 fse 17.8
+iteration=210/763 global_step=55050240 SPS=6243 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2295 return -3.42 success 0.40 fse 18.0
+iteration=211/763 global_step=55312384 SPS=6242 rollout 35.3 s update 6.9 s mem 6.5/15.7 GB episodes 2354 return -2.87 success 0.41 fse 17.8
+iteration=212/763 global_step=55574528 SPS=6243 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2274 return -3.36 success 0.40 fse 17.7
+iteration=213/763 global_step=55836672 SPS=6243 rollout 34.7 s update 7.1 s mem 6.5/15.7 GB episodes 2322 return -3.27 success 0.40 fse 17.8
+iteration=214/763 global_step=56098816 SPS=6243 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 2342 return -1.75 success 0.41 fse 17.5
+iteration=215/763 global_step=56360960 SPS=6243 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2321 return -2.60 success 0.40 fse 17.4
+iteration=216/763 global_step=56623104 SPS=6244 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2353 return -2.05 success 0.40 fse 16.9
+iteration=217/763 global_step=56885248 SPS=6244 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 2340 return -1.60 success 0.41 fse 17.0
+iteration=218/763 global_step=57147392 SPS=6243 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 2338 return -2.46 success 0.40 fse 17.2
+iteration=219/763 global_step=57409536 SPS=6243 rollout 35.3 s update 6.9 s mem 6.5/15.7 GB episodes 2316 return -2.87 success 0.40 fse 17.3
+iteration=220/763 global_step=57671680 SPS=6243 rollout 35.3 s update 6.9 s mem 6.5/15.7 GB episodes 2297 return -1.67 success 0.42 fse 17.7
+iteration=221/763 global_step=57933824 SPS=6243 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2298 return -1.54 success 0.41 fse 17.3
+iteration=222/763 global_step=58195968 SPS=6244 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2291 return -1.65 success 0.42 fse 17.8
+iteration=223/763 global_step=58458112 SPS=6244 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2277 return -1.43 success 0.42 fse 17.7
+iteration=224/763 global_step=58720256 SPS=6245 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2287 return -1.45 success 0.42 fse 17.8
+iteration=225/763 global_step=58982400 SPS=6245 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 2276 return -2.40 success 0.41 fse 17.7
+iteration=226/763 global_step=59244544 SPS=6245 rollout 34.5 s update 7.2 s mem 6.5/15.7 GB episodes 2246 return -0.14 success 0.44 fse 18.1
+iteration=227/763 global_step=59506688 SPS=6245 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 2263 return -1.70 success 0.42 fse 18.1
+iteration=228/763 global_step=59768832 SPS=6246 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 2213 return 0.07 success 0.44 fse 18.3
+iteration=229/763 global_step=60030976 SPS=6246 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 2267 return -1.76 success 0.42 fse 18.3
+iteration=230/763 global_step=60293120 SPS=6246 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 2230 return 0.16 success 0.44 fse 18.2
+iteration=231/763 global_step=60555264 SPS=6246 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 2210 return 0.28 success 0.45 fse 18.5
+iteration=232/763 global_step=60817408 SPS=6246 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2188 return -0.16 success 0.44 fse 18.6
+iteration=233/763 global_step=61079552 SPS=6247 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 2219 return 0.97 success 0.45 fse 18.5
+iteration=234/763 global_step=61341696 SPS=6247 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 2187 return 1.09 success 0.45 fse 18.3
+iteration=235/763 global_step=61603840 SPS=6247 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2247 return 0.30 success 0.44 fse 18.2
+iteration=236/763 global_step=61865984 SPS=6247 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 2206 return 0.20 success 0.45 fse 19.0
+iteration=237/763 global_step=62128128 SPS=6247 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 2235 return 0.14 success 0.45 fse 18.6
+iteration=238/763 global_step=62390272 SPS=6247 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 2203 return -1.32 success 0.44 fse 18.9
+iteration=239/763 global_step=62652416 SPS=6246 rollout 36.1 s update 6.9 s mem 6.5/15.7 GB episodes 2210 return -0.37 success 0.44 fse 18.9
+iteration=240/763 global_step=62914560 SPS=6246 rollout 35.7 s update 6.9 s mem 6.5/15.7 GB episodes 2208 return -1.19 success 0.44 fse 19.1
+iteration=241/763 global_step=63176704 SPS=6246 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 2180 return -0.60 success 0.45 fse 19.2
+iteration=242/763 global_step=63438848 SPS=6246 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 2150 return 0.78 success 0.46 fse 19.4
+iteration=243/763 global_step=63700992 SPS=6247 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 2227 return -1.84 success 0.43 fse 19.1
+iteration=244/763 global_step=63963136 SPS=6246 rollout 35.4 s update 6.9 s mem 6.5/15.7 GB episodes 2178 return -1.22 success 0.44 fse 19.2
+iteration=245/763 global_step=64225280 SPS=6246 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 2236 return -0.89 success 0.44 fse 18.7
+iteration=246/763 global_step=64487424 SPS=6246 rollout 35.0 s update 7.0 s mem 6.5/15.7 GB episodes 2138 return 0.23 success 0.46 fse 19.4
+iteration=247/763 global_step=64749568 SPS=6246 rollout 35.6 s update 7.0 s mem 6.5/15.7 GB episodes 2170 return 0.31 success 0.46 fse 19.5
+iteration=248/763 global_step=65011712 SPS=6245 rollout 36.1 s update 6.9 s mem 6.5/15.7 GB episodes 2177 return 0.20 success 0.46 fse 19.6
+iteration=249/763 global_step=65273856 SPS=6245 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 2236 return -1.77 success 0.43 fse 18.9
+iteration=250/763 global_step=65536000 SPS=6245 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 2233 return -0.41 success 0.44 fse 18.2
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00250.pt
+iteration=251/763 global_step=65798144 SPS=6245 rollout 35.3 s update 6.9 s mem 6.5/15.7 GB episodes 2165 return 1.07 success 0.46 fse 18.8
+iteration=252/763 global_step=66060288 SPS=6245 rollout 34.1 s update 7.1 s mem 6.5/15.7 GB episodes 2175 return 0.61 success 0.45 fse 18.7
+iteration=253/763 global_step=66322432 SPS=6245 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2167 return 0.33 success 0.45 fse 18.8
+iteration=254/763 global_step=66584576 SPS=6246 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 2138 return 0.93 success 0.46 fse 19.4
+iteration=255/763 global_step=66846720 SPS=6246 rollout 34.0 s update 6.9 s mem 6.5/15.7 GB episodes 2119 return 1.97 success 0.47 fse 19.2
+iteration=256/763 global_step=67108864 SPS=6247 rollout 34.0 s update 6.9 s mem 6.5/15.7 GB episodes 2169 return 0.13 success 0.45 fse 18.8
+iteration=257/763 global_step=67371008 SPS=6247 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 2146 return 0.40 success 0.46 fse 19.6
+iteration=258/763 global_step=67633152 SPS=6248 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2158 return 0.73 success 0.46 fse 18.8
+iteration=259/763 global_step=67895296 SPS=6248 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2107 return 1.88 success 0.47 fse 19.4
+iteration=260/763 global_step=68157440 SPS=6248 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2141 return 1.65 success 0.47 fse 19.3
+iteration=261/763 global_step=68419584 SPS=6249 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2199 return -0.55 success 0.44 fse 18.7
+iteration=262/763 global_step=68681728 SPS=6249 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2114 return 1.46 success 0.47 fse 19.7
+iteration=263/763 global_step=68943872 SPS=6249 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2122 return 0.02 success 0.46 fse 19.5
+iteration=264/763 global_step=69206016 SPS=6249 rollout 35.7 s update 6.9 s mem 6.5/15.7 GB episodes 2073 return 1.52 success 0.48 fse 20.0
+iteration=265/763 global_step=69468160 SPS=6249 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 2093 return 2.44 success 0.49 fse 19.9
+iteration=266/763 global_step=69730304 SPS=6250 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 2040 return 3.70 success 0.50 fse 20.4
+iteration=267/763 global_step=69992448 SPS=6249 rollout 35.5 s update 7.0 s mem 6.5/15.7 GB episodes 2098 return 2.04 success 0.48 fse 19.6
+iteration=268/763 global_step=70254592 SPS=6248 rollout 36.7 s update 7.3 s mem 6.5/15.7 GB episodes 2077 return 2.31 success 0.49 fse 20.1
+iteration=269/763 global_step=70516736 SPS=6248 rollout 35.7 s update 7.0 s mem 6.5/15.7 GB episodes 2114 return 1.05 success 0.47 fse 19.7
+iteration=270/763 global_step=70778880 SPS=6248 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 2094 return 2.44 success 0.48 fse 19.5
+iteration=271/763 global_step=71041024 SPS=6248 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 2075 return 1.62 success 0.48 fse 19.9
+iteration=272/763 global_step=71303168 SPS=6248 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 2083 return 2.33 success 0.48 fse 19.5
+iteration=273/763 global_step=71565312 SPS=6248 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 2070 return 2.52 success 0.48 fse 19.8
+iteration=274/763 global_step=71827456 SPS=6248 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 2076 return 2.44 success 0.49 fse 20.1
+iteration=275/763 global_step=72089600 SPS=6248 rollout 35.5 s update 7.0 s mem 6.5/15.7 GB episodes 2111 return 2.00 success 0.47 fse 19.5
+iteration=276/763 global_step=72351744 SPS=6248 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 2059 return 3.92 success 0.50 fse 19.4
+iteration=277/763 global_step=72613888 SPS=6248 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 2102 return 1.46 success 0.47 fse 19.4
+iteration=278/763 global_step=72876032 SPS=6248 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 2156 return 1.33 success 0.46 fse 18.9
+iteration=279/763 global_step=73138176 SPS=6248 rollout 34.8 s update 7.4 s mem 6.5/15.7 GB episodes 2064 return 1.60 success 0.47 fse 19.6
+iteration=280/763 global_step=73400320 SPS=6248 rollout 34.8 s update 7.1 s mem 6.5/15.7 GB episodes 2055 return 3.76 success 0.50 fse 20.0
+iteration=281/763 global_step=73662464 SPS=6248 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 2067 return 3.23 success 0.49 fse 19.6
+iteration=282/763 global_step=73924608 SPS=6249 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 2088 return 3.46 success 0.49 fse 19.5
+iteration=283/763 global_step=74186752 SPS=6249 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 2032 return 4.55 success 0.50 fse 19.7
+iteration=284/763 global_step=74448896 SPS=6249 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 2111 return 3.38 success 0.49 fse 19.6
+iteration=285/763 global_step=74711040 SPS=6248 rollout 35.5 s update 6.9 s mem 6.5/15.7 GB episodes 2082 return 3.03 success 0.48 fse 19.5
+iteration=286/763 global_step=74973184 SPS=6248 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 2075 return 3.22 success 0.49 fse 19.8
+iteration=287/763 global_step=75235328 SPS=6249 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2061 return 2.99 success 0.49 fse 19.6
+iteration=288/763 global_step=75497472 SPS=6249 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2097 return 3.30 success 0.49 fse 19.7
+iteration=289/763 global_step=75759616 SPS=6249 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2065 return 2.35 success 0.48 fse 19.6
+iteration=290/763 global_step=76021760 SPS=6250 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2045 return 4.67 success 0.50 fse 19.7
+iteration=291/763 global_step=76283904 SPS=6250 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2006 return 5.32 success 0.51 fse 20.0
+iteration=292/763 global_step=76546048 SPS=6250 rollout 34.2 s update 7.1 s mem 6.5/15.7 GB episodes 2044 return 4.71 success 0.50 fse 19.4
+iteration=293/763 global_step=76808192 SPS=6251 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2050 return 5.45 success 0.51 fse 19.8
+iteration=294/763 global_step=77070336 SPS=6251 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2018 return 5.32 success 0.51 fse 19.6
+iteration=295/763 global_step=77332480 SPS=6251 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2055 return 4.48 success 0.50 fse 19.6
+iteration=296/763 global_step=77594624 SPS=6251 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 2048 return 3.79 success 0.49 fse 19.5
+iteration=297/763 global_step=77856768 SPS=6252 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 2085 return 4.49 success 0.50 fse 19.6
+iteration=298/763 global_step=78118912 SPS=6252 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2068 return 1.93 success 0.47 fse 19.4
+iteration=299/763 global_step=78381056 SPS=6252 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 2026 return 3.08 success 0.49 fse 20.0
+iteration=300/763 global_step=78643200 SPS=6253 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 2001 return 4.73 success 0.52 fse 20.6
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00300.pt
+iteration=301/763 global_step=78905344 SPS=6253 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2037 return 3.82 success 0.51 fse 20.7
+iteration=302/763 global_step=79167488 SPS=6253 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2022 return 2.57 success 0.49 fse 20.0
+iteration=303/763 global_step=79429632 SPS=6253 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 1960 return 6.25 success 0.53 fse 20.7
+iteration=304/763 global_step=79691776 SPS=6253 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2022 return 4.49 success 0.51 fse 20.2
+iteration=305/763 global_step=79953920 SPS=6254 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2002 return 6.74 success 0.53 fse 20.1
+iteration=306/763 global_step=80216064 SPS=6254 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 2013 return 4.40 success 0.50 fse 20.0
+iteration=307/763 global_step=80478208 SPS=6254 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1983 return 4.74 success 0.51 fse 20.2
+iteration=308/763 global_step=80740352 SPS=6254 rollout 36.1 s update 6.9 s mem 6.5/15.7 GB episodes 2033 return 4.21 success 0.50 fse 20.0
+iteration=309/763 global_step=81002496 SPS=6254 rollout 35.0 s update 7.0 s mem 6.5/15.7 GB episodes 1980 return 3.97 success 0.51 fse 20.3
+iteration=310/763 global_step=81264640 SPS=6254 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1994 return 5.16 success 0.52 fse 20.4
+iteration=311/763 global_step=81526784 SPS=6254 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2005 return 5.85 success 0.52 fse 20.1
+iteration=312/763 global_step=81788928 SPS=6254 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1991 return 5.36 success 0.51 fse 19.8
+iteration=313/763 global_step=82051072 SPS=6255 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1987 return 4.10 success 0.51 fse 20.4
+iteration=314/763 global_step=82313216 SPS=6255 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1982 return 5.75 success 0.53 fse 20.4
+iteration=315/763 global_step=82575360 SPS=6255 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1947 return 7.81 success 0.54 fse 20.4
+iteration=316/763 global_step=82837504 SPS=6255 rollout 34.3 s update 7.2 s mem 6.5/15.7 GB episodes 1993 return 5.20 success 0.52 fse 20.1
+iteration=317/763 global_step=83099648 SPS=6255 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1991 return 5.21 success 0.52 fse 20.1
+iteration=318/763 global_step=83361792 SPS=6255 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2019 return 5.68 success 0.52 fse 19.9
+iteration=319/763 global_step=83623936 SPS=6256 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 2003 return 5.16 success 0.52 fse 20.2
+iteration=320/763 global_step=83886080 SPS=6256 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1957 return 5.74 success 0.52 fse 20.2
+iteration=321/763 global_step=84148224 SPS=6256 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1966 return 5.91 success 0.53 fse 20.6
+iteration=322/763 global_step=84410368 SPS=6256 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1936 return 6.31 success 0.53 fse 20.4
+iteration=323/763 global_step=84672512 SPS=6257 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 2023 return 4.29 success 0.50 fse 19.8
+iteration=324/763 global_step=84934656 SPS=6257 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1960 return 7.31 success 0.54 fse 20.6
+iteration=325/763 global_step=85196800 SPS=6257 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1895 return 7.44 success 0.55 fse 21.0
+iteration=326/763 global_step=85458944 SPS=6257 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1978 return 5.98 success 0.52 fse 20.0
+iteration=327/763 global_step=85721088 SPS=6257 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1965 return 7.90 success 0.55 fse 20.6
+iteration=328/763 global_step=85983232 SPS=6258 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1974 return 6.17 success 0.53 fse 20.2
+iteration=329/763 global_step=86245376 SPS=6258 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1932 return 6.45 success 0.53 fse 20.5
+iteration=330/763 global_step=86507520 SPS=6258 rollout 34.3 s update 7.2 s mem 6.5/15.7 GB episodes 2007 return 5.63 success 0.52 fse 20.3
+iteration=331/763 global_step=86769664 SPS=6258 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1973 return 6.68 success 0.53 fse 20.3
+iteration=332/763 global_step=87031808 SPS=6259 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1945 return 6.99 success 0.54 fse 20.4
+iteration=333/763 global_step=87293952 SPS=6259 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1970 return 5.99 success 0.52 fse 20.2
+iteration=334/763 global_step=87556096 SPS=6259 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1987 return 5.73 success 0.52 fse 20.4
+iteration=335/763 global_step=87818240 SPS=6259 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1996 return 4.37 success 0.51 fse 20.3
+iteration=336/763 global_step=88080384 SPS=6260 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1950 return 6.56 success 0.53 fse 20.4
+iteration=337/763 global_step=88342528 SPS=6260 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1944 return 7.55 success 0.55 fse 20.9
+iteration=338/763 global_step=88604672 SPS=6260 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 2003 return 5.93 success 0.53 fse 20.4
+iteration=339/763 global_step=88866816 SPS=6260 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1906 return 7.53 success 0.54 fse 20.6
+iteration=340/763 global_step=89128960 SPS=6261 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1959 return 5.25 success 0.52 fse 20.6
+iteration=341/763 global_step=89391104 SPS=6261 rollout 34.1 s update 7.2 s mem 6.5/15.7 GB episodes 1936 return 6.64 success 0.53 fse 20.6
+iteration=342/763 global_step=89653248 SPS=6261 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1958 return 7.89 success 0.54 fse 20.3
+iteration=343/763 global_step=89915392 SPS=6260 rollout 36.4 s update 7.0 s mem 6.5/15.7 GB episodes 1904 return 8.85 success 0.56 fse 20.7
+iteration=344/763 global_step=90177536 SPS=6260 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 2016 return 5.66 success 0.52 fse 20.2
+iteration=345/763 global_step=90439680 SPS=6261 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1951 return 6.70 success 0.54 fse 20.6
+iteration=346/763 global_step=90701824 SPS=6261 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1926 return 5.72 success 0.52 fse 20.4
+iteration=347/763 global_step=90963968 SPS=6261 rollout 34.8 s update 7.1 s mem 6.5/15.7 GB episodes 1962 return 6.60 success 0.53 fse 20.4
+iteration=348/763 global_step=91226112 SPS=6261 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1948 return 5.98 success 0.53 fse 20.7
+iteration=349/763 global_step=91488256 SPS=6261 rollout 34.9 s update 7.0 s mem 6.5/15.7 GB episodes 1953 return 6.51 success 0.54 fse 20.7
+iteration=350/763 global_step=91750400 SPS=6261 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1894 return 8.94 success 0.56 fse 21.0
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00350.pt
+iteration=351/763 global_step=92012544 SPS=6261 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1959 return 7.10 success 0.54 fse 20.6
+iteration=352/763 global_step=92274688 SPS=6261 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1932 return 6.72 success 0.54 fse 20.7
+iteration=353/763 global_step=92536832 SPS=6261 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1918 return 6.97 success 0.54 fse 20.7
+iteration=354/763 global_step=92798976 SPS=6261 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 1966 return 6.77 success 0.54 fse 20.9
+iteration=355/763 global_step=93061120 SPS=6261 rollout 34.8 s update 7.1 s mem 6.5/15.7 GB episodes 1924 return 6.59 success 0.54 fse 21.0
+iteration=356/763 global_step=93323264 SPS=6261 rollout 34.7 s update 7.3 s mem 6.5/15.7 GB episodes 1936 return 6.48 success 0.53 fse 20.6
+iteration=357/763 global_step=93585408 SPS=6261 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 1894 return 7.44 success 0.56 fse 21.6
+iteration=358/763 global_step=93847552 SPS=6261 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1940 return 5.89 success 0.54 fse 21.2
+iteration=359/763 global_step=94109696 SPS=6262 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1965 return 7.37 success 0.56 fse 21.5
+iteration=360/763 global_step=94371840 SPS=6262 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1900 return 7.13 success 0.55 fse 21.0
+iteration=361/763 global_step=94633984 SPS=6262 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1904 return 8.23 success 0.56 fse 21.0
+iteration=362/763 global_step=94896128 SPS=6262 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1867 return 8.66 success 0.57 fse 21.9
+iteration=363/763 global_step=95158272 SPS=6262 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1911 return 8.52 success 0.56 fse 21.3
+iteration=364/763 global_step=95420416 SPS=6262 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1934 return 7.06 success 0.54 fse 20.8
+iteration=365/763 global_step=95682560 SPS=6263 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1927 return 6.65 success 0.54 fse 21.0
+iteration=366/763 global_step=95944704 SPS=6263 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1894 return 8.57 success 0.56 fse 21.2
+iteration=367/763 global_step=96206848 SPS=6263 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 1877 return 7.25 success 0.55 fse 21.3
+iteration=368/763 global_step=96468992 SPS=6263 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1926 return 7.33 success 0.55 fse 21.2
+iteration=369/763 global_step=96731136 SPS=6264 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1934 return 5.83 success 0.53 fse 21.0
+iteration=370/763 global_step=96993280 SPS=6264 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1931 return 7.19 success 0.55 fse 21.4
+iteration=371/763 global_step=97255424 SPS=6264 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1934 return 7.12 success 0.54 fse 20.9
+iteration=372/763 global_step=97517568 SPS=6264 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1861 return 7.69 success 0.56 fse 21.7
+iteration=373/763 global_step=97779712 SPS=6265 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1915 return 9.24 success 0.57 fse 21.1
+iteration=374/763 global_step=98041856 SPS=6265 rollout 34.0 s update 6.9 s mem 6.5/15.7 GB episodes 1920 return 6.64 success 0.54 fse 21.1
+iteration=375/763 global_step=98304000 SPS=6265 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1878 return 7.81 success 0.56 fse 21.8
+iteration=376/763 global_step=98566144 SPS=6265 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1934 return 7.64 success 0.56 fse 21.2
+iteration=377/763 global_step=98828288 SPS=6265 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1930 return 7.24 success 0.55 fse 21.2
+iteration=378/763 global_step=99090432 SPS=6266 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1877 return 9.62 success 0.58 fse 21.4
+iteration=379/763 global_step=99352576 SPS=6266 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1859 return 9.44 success 0.58 fse 21.7
+iteration=380/763 global_step=99614720 SPS=6266 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 1907 return 9.20 success 0.56 fse 20.9
+iteration=381/763 global_step=99876864 SPS=6266 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1926 return 8.73 success 0.57 fse 21.3
+iteration=382/763 global_step=100139008 SPS=6266 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1875 return 9.90 success 0.58 fse 21.5
+iteration=383/763 global_step=100401152 SPS=6266 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1850 return 8.45 success 0.56 fse 21.5
+iteration=384/763 global_step=100663296 SPS=6266 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1897 return 9.72 success 0.57 fse 21.1
+iteration=385/763 global_step=100925440 SPS=6267 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1908 return 8.21 success 0.56 fse 21.5
+iteration=386/763 global_step=101187584 SPS=6267 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1912 return 8.40 success 0.56 fse 21.3
+iteration=387/763 global_step=101449728 SPS=6267 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1916 return 6.54 success 0.54 fse 21.1
+iteration=388/763 global_step=101711872 SPS=6267 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1881 return 8.50 success 0.56 fse 21.2
+iteration=389/763 global_step=101974016 SPS=6267 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 1862 return 10.28 success 0.59 fse 21.9
+iteration=390/763 global_step=102236160 SPS=6267 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1911 return 6.52 success 0.54 fse 21.2
+iteration=391/763 global_step=102498304 SPS=6267 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1879 return 9.09 success 0.57 fse 21.2
+iteration=392/763 global_step=102760448 SPS=6268 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1922 return 7.66 success 0.55 fse 21.2
+iteration=393/763 global_step=103022592 SPS=6267 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 1928 return 8.69 success 0.56 fse 21.2
+iteration=394/763 global_step=103284736 SPS=6267 rollout 34.9 s update 7.2 s mem 6.5/15.7 GB episodes 1901 return 6.77 success 0.54 fse 20.9
+iteration=395/763 global_step=103546880 SPS=6267 rollout 35.3 s update 7.0 s mem 6.5/15.7 GB episodes 1880 return 9.31 success 0.57 fse 21.5
+iteration=396/763 global_step=103809024 SPS=6267 rollout 35.4 s update 7.0 s mem 6.5/15.7 GB episodes 1893 return 7.66 success 0.56 fse 21.6
+iteration=397/763 global_step=104071168 SPS=6267 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1905 return 7.10 success 0.55 fse 21.4
+iteration=398/763 global_step=104333312 SPS=6267 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1913 return 7.21 success 0.55 fse 21.3
+iteration=399/763 global_step=104595456 SPS=6267 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1881 return 6.75 success 0.55 fse 21.2
+iteration=400/763 global_step=104857600 SPS=6267 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 1946 return 7.57 success 0.55 fse 21.0
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00400.pt
+iteration=401/763 global_step=105119744 SPS=6267 rollout 35.3 s update 6.9 s mem 6.5/15.7 GB episodes 1907 return 9.42 success 0.57 fse 21.0
+iteration=402/763 global_step=105381888 SPS=6267 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 1861 return 8.77 success 0.57 fse 21.2
+iteration=403/763 global_step=105644032 SPS=6267 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1915 return 8.64 success 0.56 fse 20.6
+iteration=404/763 global_step=105906176 SPS=6266 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 1932 return 8.23 success 0.56 fse 21.0
+iteration=405/763 global_step=106168320 SPS=6266 rollout 35.2 s update 7.1 s mem 6.5/15.7 GB episodes 1955 return 8.82 success 0.56 fse 21.0
+iteration=406/763 global_step=106430464 SPS=6266 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1881 return 7.58 success 0.55 fse 20.9
+iteration=407/763 global_step=106692608 SPS=6266 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 1868 return 8.90 success 0.57 fse 21.2
+iteration=408/763 global_step=106954752 SPS=6266 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1943 return 8.00 success 0.56 fse 21.1
+iteration=409/763 global_step=107216896 SPS=6266 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1880 return 7.48 success 0.55 fse 21.0
+iteration=410/763 global_step=107479040 SPS=6267 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1856 return 9.70 success 0.58 fse 22.0
+iteration=411/763 global_step=107741184 SPS=6267 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1881 return 9.28 success 0.57 fse 21.5
+iteration=412/763 global_step=108003328 SPS=6267 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1888 return 9.42 success 0.59 fse 22.2
+iteration=413/763 global_step=108265472 SPS=6267 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1831 return 8.62 success 0.57 fse 21.8
+iteration=414/763 global_step=108527616 SPS=6267 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1876 return 10.06 success 0.58 fse 21.5
+iteration=415/763 global_step=108789760 SPS=6267 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1920 return 8.12 success 0.55 fse 20.8
+iteration=416/763 global_step=109051904 SPS=6267 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1867 return 8.73 success 0.57 fse 21.5
+iteration=417/763 global_step=109314048 SPS=6268 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1908 return 7.83 success 0.55 fse 20.9
+iteration=418/763 global_step=109576192 SPS=6268 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 1923 return 7.78 success 0.55 fse 21.0
+iteration=419/763 global_step=109838336 SPS=6268 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1892 return 8.56 success 0.56 fse 21.2
+iteration=420/763 global_step=110100480 SPS=6268 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1869 return 8.90 success 0.58 fse 21.8
+iteration=421/763 global_step=110362624 SPS=6268 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1874 return 8.55 success 0.56 fse 21.3
+iteration=422/763 global_step=110624768 SPS=6268 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1890 return 10.72 success 0.58 fse 21.1
+iteration=423/763 global_step=110886912 SPS=6268 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1870 return 9.04 success 0.57 fse 21.3
+iteration=424/763 global_step=111149056 SPS=6269 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1916 return 9.63 success 0.57 fse 21.3
+iteration=425/763 global_step=111411200 SPS=6269 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1850 return 9.59 success 0.57 fse 21.1
+iteration=426/763 global_step=111673344 SPS=6269 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1982 return 6.32 success 0.53 fse 20.4
+iteration=427/763 global_step=111935488 SPS=6269 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1892 return 9.58 success 0.57 fse 21.3
+iteration=428/763 global_step=112197632 SPS=6269 rollout 36.3 s update 7.0 s mem 6.5/15.7 GB episodes 1837 return 10.05 success 0.58 fse 21.5
+iteration=429/763 global_step=112459776 SPS=6268 rollout 37.2 s update 6.9 s mem 6.5/15.7 GB episodes 1897 return 9.33 success 0.57 fse 21.4
+iteration=430/763 global_step=112721920 SPS=6268 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1897 return 10.22 success 0.58 fse 21.3
+iteration=431/763 global_step=112984064 SPS=6268 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 1921 return 7.70 success 0.55 fse 20.5
+iteration=432/763 global_step=113246208 SPS=6268 rollout 34.1 s update 7.2 s mem 6.5/15.7 GB episodes 1876 return 9.00 success 0.57 fse 21.5
+iteration=433/763 global_step=113508352 SPS=6268 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1844 return 10.11 success 0.58 fse 21.7
+iteration=434/763 global_step=113770496 SPS=6268 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1896 return 7.76 success 0.56 fse 21.6
+iteration=435/763 global_step=114032640 SPS=6269 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1808 return 10.54 success 0.59 fse 21.7
+iteration=436/763 global_step=114294784 SPS=6269 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1928 return 8.23 success 0.56 fse 21.4
+iteration=437/763 global_step=114556928 SPS=6269 rollout 34.9 s update 7.0 s mem 6.5/15.7 GB episodes 1926 return 8.54 success 0.56 fse 21.1
+iteration=438/763 global_step=114819072 SPS=6269 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 1878 return 7.38 success 0.55 fse 21.2
+iteration=439/763 global_step=115081216 SPS=6269 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1873 return 10.14 success 0.58 fse 21.3
+iteration=440/763 global_step=115343360 SPS=6269 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1870 return 9.65 success 0.58 fse 21.5
+iteration=441/763 global_step=115605504 SPS=6268 rollout 36.2 s update 7.0 s mem 6.5/15.7 GB episodes 1863 return 9.72 success 0.57 fse 21.1
+iteration=442/763 global_step=115867648 SPS=6268 rollout 35.6 s update 7.0 s mem 6.5/15.7 GB episodes 1880 return 9.20 success 0.56 fse 20.8
+iteration=443/763 global_step=116129792 SPS=6268 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 1911 return 8.99 success 0.56 fse 20.9
+iteration=444/763 global_step=116391936 SPS=6268 rollout 34.6 s update 6.8 s mem 6.5/15.7 GB episodes 1884 return 10.13 success 0.58 fse 21.1
+iteration=445/763 global_step=116654080 SPS=6268 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1901 return 8.73 success 0.55 fse 20.2
+iteration=446/763 global_step=116916224 SPS=6268 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1902 return 8.73 success 0.56 fse 20.8
+iteration=447/763 global_step=117178368 SPS=6269 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1893 return 10.76 success 0.59 fse 21.4
+iteration=448/763 global_step=117440512 SPS=6269 rollout 35.2 s update 6.8 s mem 6.5/15.7 GB episodes 1844 return 8.54 success 0.56 fse 21.4
+iteration=449/763 global_step=117702656 SPS=6269 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 1883 return 8.73 success 0.57 fse 21.4
+iteration=450/763 global_step=117964800 SPS=6269 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 1887 return 8.09 success 0.56 fse 21.3
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00450.pt
+iteration=451/763 global_step=118226944 SPS=6269 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 1872 return 10.00 success 0.58 fse 21.3
+iteration=452/763 global_step=118489088 SPS=6269 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1906 return 8.21 success 0.56 fse 20.9
+iteration=453/763 global_step=118751232 SPS=6269 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 1888 return 8.59 success 0.56 fse 21.0
+iteration=454/763 global_step=119013376 SPS=6270 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1888 return 9.16 success 0.57 fse 21.3
+iteration=455/763 global_step=119275520 SPS=6270 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1893 return 8.36 success 0.56 fse 21.0
+iteration=456/763 global_step=119537664 SPS=6270 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1860 return 9.17 success 0.57 fse 21.4
+iteration=457/763 global_step=119799808 SPS=6270 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 1880 return 8.94 success 0.57 fse 21.4
+iteration=458/763 global_step=120061952 SPS=6270 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1893 return 8.26 success 0.56 fse 21.3
+iteration=459/763 global_step=120324096 SPS=6270 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1872 return 8.07 success 0.56 fse 20.9
+iteration=460/763 global_step=120586240 SPS=6271 rollout 34.5 s update 6.8 s mem 6.5/15.7 GB episodes 1890 return 9.00 success 0.56 fse 20.9
+iteration=461/763 global_step=120848384 SPS=6270 rollout 36.6 s update 6.8 s mem 6.5/15.7 GB episodes 1873 return 8.95 success 0.56 fse 21.0
+iteration=462/763 global_step=121110528 SPS=6270 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1867 return 9.62 success 0.57 fse 21.1
+iteration=463/763 global_step=121372672 SPS=6270 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1888 return 8.55 success 0.56 fse 21.1
+iteration=464/763 global_step=121634816 SPS=6270 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1815 return 10.12 success 0.58 fse 21.6
+iteration=465/763 global_step=121896960 SPS=6270 rollout 34.9 s update 7.0 s mem 6.5/15.7 GB episodes 1860 return 11.00 success 0.59 fse 21.9
+iteration=466/763 global_step=122159104 SPS=6271 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1854 return 9.77 success 0.58 fse 21.6
+iteration=467/763 global_step=122421248 SPS=6271 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1863 return 9.20 success 0.58 fse 21.9
+iteration=468/763 global_step=122683392 SPS=6271 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1822 return 12.13 success 0.61 fse 22.2
+iteration=469/763 global_step=122945536 SPS=6270 rollout 36.1 s update 6.9 s mem 6.5/15.7 GB episodes 1845 return 10.26 success 0.59 fse 22.1
+iteration=470/763 global_step=123207680 SPS=6270 rollout 34.7 s update 7.2 s mem 6.5/15.7 GB episodes 1855 return 11.26 success 0.59 fse 21.6
+iteration=471/763 global_step=123469824 SPS=6270 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1866 return 9.43 success 0.58 fse 21.8
+iteration=472/763 global_step=123731968 SPS=6270 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 1868 return 10.80 success 0.58 fse 21.3
+iteration=473/763 global_step=123994112 SPS=6270 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1821 return 11.62 success 0.61 fse 22.3
+iteration=474/763 global_step=124256256 SPS=6270 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1865 return 9.76 success 0.59 fse 22.2
+iteration=475/763 global_step=124518400 SPS=6270 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1820 return 10.22 success 0.59 fse 21.9
+iteration=476/763 global_step=124780544 SPS=6270 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1859 return 9.94 success 0.58 fse 21.7
+iteration=477/763 global_step=125042688 SPS=6270 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1832 return 12.03 success 0.61 fse 22.4
+iteration=478/763 global_step=125304832 SPS=6270 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1812 return 10.80 success 0.59 fse 21.9
+iteration=479/763 global_step=125566976 SPS=6270 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1858 return 10.64 success 0.59 fse 21.9
+iteration=480/763 global_step=125829120 SPS=6270 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1819 return 11.70 success 0.60 fse 21.7
+iteration=481/763 global_step=126091264 SPS=6270 rollout 34.7 s update 7.1 s mem 6.5/15.7 GB episodes 1849 return 9.25 success 0.58 fse 21.8
+iteration=482/763 global_step=126353408 SPS=6270 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1878 return 11.21 success 0.59 fse 21.3
+iteration=483/763 global_step=126615552 SPS=6270 rollout 35.2 s update 7.0 s mem 6.5/15.7 GB episodes 1837 return 11.68 success 0.60 fse 21.7
+iteration=484/763 global_step=126877696 SPS=6270 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1824 return 10.51 success 0.59 fse 21.7
+iteration=485/763 global_step=127139840 SPS=6270 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1853 return 9.91 success 0.58 fse 21.6
+iteration=486/763 global_step=127401984 SPS=6271 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1897 return 9.24 success 0.58 fse 21.8
+iteration=487/763 global_step=127664128 SPS=6271 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1877 return 9.61 success 0.57 fse 21.2
+iteration=488/763 global_step=127926272 SPS=6271 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1814 return 10.70 success 0.59 fse 21.7
+iteration=489/763 global_step=128188416 SPS=6271 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1868 return 9.72 success 0.58 fse 21.8
+iteration=490/763 global_step=128450560 SPS=6271 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1918 return 9.44 success 0.57 fse 21.0
+iteration=491/763 global_step=128712704 SPS=6271 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1864 return 8.85 success 0.57 fse 21.2
+iteration=492/763 global_step=128974848 SPS=6272 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1912 return 9.19 success 0.56 fse 20.8
+iteration=493/763 global_step=129236992 SPS=6272 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1894 return 8.67 success 0.56 fse 21.0
+iteration=494/763 global_step=129499136 SPS=6272 rollout 34.4 s update 7.1 s mem 6.5/15.7 GB episodes 1881 return 7.02 success 0.54 fse 21.2
+iteration=495/763 global_step=129761280 SPS=6272 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1839 return 9.61 success 0.58 fse 21.6
+iteration=496/763 global_step=130023424 SPS=6272 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1865 return 10.48 success 0.58 fse 21.3
+iteration=497/763 global_step=130285568 SPS=6272 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1828 return 10.41 success 0.58 fse 21.5
+iteration=498/763 global_step=130547712 SPS=6272 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1849 return 9.92 success 0.58 fse 21.2
+iteration=499/763 global_step=130809856 SPS=6272 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 1853 return 10.23 success 0.59 fse 21.7
+iteration=500/763 global_step=131072000 SPS=6272 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1888 return 9.51 success 0.57 fse 21.5
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00500.pt
+iteration=501/763 global_step=131334144 SPS=6272 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1860 return 10.40 success 0.58 fse 21.3
+iteration=502/763 global_step=131596288 SPS=6272 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1837 return 11.09 success 0.59 fse 21.5
+iteration=503/763 global_step=131858432 SPS=6272 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1877 return 10.50 success 0.58 fse 21.1
+iteration=504/763 global_step=132120576 SPS=6272 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1876 return 9.33 success 0.57 fse 21.2
+iteration=505/763 global_step=132382720 SPS=6272 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1884 return 9.65 success 0.57 fse 21.1
+iteration=506/763 global_step=132644864 SPS=6273 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1878 return 8.38 success 0.56 fse 21.1
+iteration=507/763 global_step=132907008 SPS=6273 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1859 return 9.02 success 0.57 fse 21.4
+iteration=508/763 global_step=133169152 SPS=6273 rollout 34.2 s update 7.1 s mem 6.5/15.7 GB episodes 1881 return 9.15 success 0.57 fse 21.2
+iteration=509/763 global_step=133431296 SPS=6273 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1847 return 9.87 success 0.58 fse 21.6
+iteration=510/763 global_step=133693440 SPS=6273 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1844 return 10.39 success 0.59 fse 21.8
+iteration=511/763 global_step=133955584 SPS=6273 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 1878 return 7.72 success 0.56 fse 21.9
+iteration=512/763 global_step=134217728 SPS=6273 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1850 return 9.94 success 0.58 fse 21.5
+iteration=513/763 global_step=134479872 SPS=6273 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1865 return 10.35 success 0.58 fse 21.2
+iteration=514/763 global_step=134742016 SPS=6273 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1900 return 10.38 success 0.58 fse 21.2
+iteration=515/763 global_step=135004160 SPS=6273 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1870 return 10.23 success 0.58 fse 21.2
+iteration=516/763 global_step=135266304 SPS=6273 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1810 return 10.83 success 0.59 fse 21.7
+iteration=517/763 global_step=135528448 SPS=6273 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1874 return 11.33 success 0.58 fse 21.0
+iteration=518/763 global_step=135790592 SPS=6273 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1896 return 9.95 success 0.57 fse 20.7
+iteration=519/763 global_step=136052736 SPS=6273 rollout 35.1 s update 7.2 s mem 6.5/15.7 GB episodes 1889 return 8.33 success 0.55 fse 20.5
+iteration=520/763 global_step=136314880 SPS=6273 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 1950 return 11.01 success 0.58 fse 20.7
+iteration=521/763 global_step=136577024 SPS=6273 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1835 return 8.51 success 0.56 fse 21.0
+iteration=522/763 global_step=136839168 SPS=6273 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 1927 return 10.43 success 0.58 fse 20.9
+iteration=523/763 global_step=137101312 SPS=6273 rollout 35.3 s update 7.0 s mem 6.5/15.7 GB episodes 1848 return 10.04 success 0.57 fse 20.9
+iteration=524/763 global_step=137363456 SPS=6272 rollout 36.3 s update 7.0 s mem 6.5/15.7 GB episodes 1828 return 11.64 success 0.59 fse 21.2
+iteration=525/763 global_step=137625600 SPS=6272 rollout 36.1 s update 6.9 s mem 6.5/15.7 GB episodes 1824 return 11.47 success 0.59 fse 21.4
+iteration=526/763 global_step=137887744 SPS=6271 rollout 35.9 s update 6.9 s mem 6.5/15.7 GB episodes 1846 return 12.52 success 0.61 fse 21.5
+iteration=527/763 global_step=138149888 SPS=6271 rollout 35.8 s update 6.9 s mem 6.5/15.7 GB episodes 1860 return 11.05 success 0.59 fse 21.3
+iteration=528/763 global_step=138412032 SPS=6271 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1868 return 10.34 success 0.58 fse 21.0
+iteration=529/763 global_step=138674176 SPS=6271 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1894 return 9.69 success 0.56 fse 20.7
+iteration=530/763 global_step=138936320 SPS=6271 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1856 return 11.00 success 0.58 fse 21.0
+iteration=531/763 global_step=139198464 SPS=6271 rollout 35.3 s update 7.0 s mem 6.5/15.7 GB episodes 1856 return 10.65 success 0.58 fse 20.9
+iteration=532/763 global_step=139460608 SPS=6271 rollout 35.1 s update 7.2 s mem 6.5/15.7 GB episodes 1877 return 10.77 success 0.58 fse 20.9
+iteration=533/763 global_step=139722752 SPS=6271 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 1842 return 10.77 success 0.58 fse 21.1
+iteration=534/763 global_step=139984896 SPS=6271 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1911 return 8.96 success 0.56 fse 20.5
+iteration=535/763 global_step=140247040 SPS=6271 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1868 return 10.45 success 0.58 fse 20.9
+iteration=536/763 global_step=140509184 SPS=6271 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1876 return 11.09 success 0.58 fse 20.7
+iteration=537/763 global_step=140771328 SPS=6271 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1865 return 8.85 success 0.56 fse 20.9
+iteration=538/763 global_step=141033472 SPS=6271 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1894 return 9.02 success 0.56 fse 20.5
+iteration=539/763 global_step=141295616 SPS=6271 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1836 return 11.18 success 0.59 fse 21.3
+iteration=540/763 global_step=141557760 SPS=6272 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1847 return 11.06 success 0.59 fse 21.1
+iteration=541/763 global_step=141819904 SPS=6272 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 1903 return 8.32 success 0.55 fse 20.6
+iteration=542/763 global_step=142082048 SPS=6272 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1922 return 8.71 success 0.55 fse 20.3
+iteration=543/763 global_step=142344192 SPS=6272 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 1863 return 9.09 success 0.57 fse 21.0
+iteration=544/763 global_step=142606336 SPS=6272 rollout 34.1 s update 7.1 s mem 6.5/15.7 GB episodes 1876 return 10.93 success 0.58 fse 21.1
+iteration=545/763 global_step=142868480 SPS=6272 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 1764 return 10.99 success 0.60 fse 21.9
+iteration=546/763 global_step=143130624 SPS=6272 rollout 34.4 s update 7.2 s mem 6.5/15.7 GB episodes 1857 return 12.24 success 0.60 fse 21.7
+iteration=547/763 global_step=143392768 SPS=6272 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1797 return 10.87 success 0.59 fse 21.9
+iteration=548/763 global_step=143654912 SPS=6272 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 1852 return 10.35 success 0.59 fse 21.6
+iteration=549/763 global_step=143917056 SPS=6272 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1833 return 12.07 success 0.60 fse 21.7
+iteration=550/763 global_step=144179200 SPS=6272 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1843 return 10.12 success 0.58 fse 21.4
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00550.pt
+iteration=551/763 global_step=144441344 SPS=6272 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1860 return 11.65 success 0.60 fse 21.5
+iteration=552/763 global_step=144703488 SPS=6273 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1867 return 8.94 success 0.56 fse 21.0
+iteration=553/763 global_step=144965632 SPS=6273 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1813 return 11.08 success 0.59 fse 21.5
+iteration=554/763 global_step=145227776 SPS=6273 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1862 return 9.72 success 0.58 fse 21.5
+iteration=555/763 global_step=145489920 SPS=6273 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1885 return 8.82 success 0.56 fse 21.0
+iteration=556/763 global_step=145752064 SPS=6273 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1852 return 11.68 success 0.59 fse 20.9
+iteration=557/763 global_step=146014208 SPS=6273 rollout 34.4 s update 7.1 s mem 6.5/15.7 GB episodes 1893 return 10.55 success 0.58 fse 21.0
+iteration=558/763 global_step=146276352 SPS=6273 rollout 35.2 s update 6.8 s mem 6.5/15.7 GB episodes 1819 return 11.03 success 0.58 fse 20.9
+iteration=559/763 global_step=146538496 SPS=6273 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1830 return 10.74 success 0.59 fse 21.5
+iteration=560/763 global_step=146800640 SPS=6273 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 1861 return 12.11 success 0.60 fse 21.4
+iteration=561/763 global_step=147062784 SPS=6273 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 1817 return 10.21 success 0.59 fse 21.7
+iteration=562/763 global_step=147324928 SPS=6274 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1821 return 11.20 success 0.60 fse 21.7
+iteration=563/763 global_step=147587072 SPS=6273 rollout 35.5 s update 7.0 s mem 6.5/15.7 GB episodes 1812 return 11.36 success 0.60 fse 22.1
+iteration=564/763 global_step=147849216 SPS=6273 rollout 35.4 s update 7.0 s mem 6.5/15.7 GB episodes 1854 return 9.95 success 0.58 fse 21.6
+iteration=565/763 global_step=148111360 SPS=6273 rollout 35.0 s update 7.0 s mem 6.5/15.7 GB episodes 1827 return 11.27 success 0.60 fse 21.9
+iteration=566/763 global_step=148373504 SPS=6273 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1807 return 10.23 success 0.59 fse 21.9
+iteration=567/763 global_step=148635648 SPS=6273 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1789 return 11.53 success 0.60 fse 22.1
+iteration=568/763 global_step=148897792 SPS=6273 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1784 return 13.96 success 0.63 fse 22.2
+iteration=569/763 global_step=149159936 SPS=6273 rollout 36.5 s update 6.9 s mem 6.5/15.7 GB episodes 1824 return 12.52 success 0.61 fse 21.9
+iteration=570/763 global_step=149422080 SPS=6273 rollout 34.2 s update 7.1 s mem 6.5/15.7 GB episodes 1829 return 9.68 success 0.58 fse 21.3
+iteration=571/763 global_step=149684224 SPS=6273 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1863 return 12.12 success 0.61 fse 21.9
+iteration=572/763 global_step=149946368 SPS=6273 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1779 return 12.05 success 0.61 fse 21.9
+iteration=573/763 global_step=150208512 SPS=6273 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1811 return 12.74 success 0.62 fse 22.1
+iteration=574/763 global_step=150470656 SPS=6273 rollout 35.3 s update 7.0 s mem 6.5/15.7 GB episodes 1831 return 12.23 success 0.61 fse 21.9
+iteration=575/763 global_step=150732800 SPS=6273 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1836 return 11.01 success 0.59 fse 21.6
+iteration=576/763 global_step=150994944 SPS=6273 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1839 return 11.95 success 0.60 fse 21.7
+iteration=577/763 global_step=151257088 SPS=6273 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1845 return 12.65 success 0.60 fse 21.4
+iteration=578/763 global_step=151519232 SPS=6273 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1856 return 10.34 success 0.58 fse 21.3
+iteration=579/763 global_step=151781376 SPS=6273 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1850 return 9.84 success 0.57 fse 21.0
+iteration=580/763 global_step=152043520 SPS=6274 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1838 return 10.76 success 0.59 fse 21.6
+iteration=581/763 global_step=152305664 SPS=6274 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1841 return 10.02 success 0.58 fse 21.7
+iteration=582/763 global_step=152567808 SPS=6274 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1817 return 11.17 success 0.60 fse 22.0
+iteration=583/763 global_step=152829952 SPS=6274 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1864 return 10.05 success 0.58 fse 21.6
+iteration=584/763 global_step=153092096 SPS=6274 rollout 34.6 s update 7.1 s mem 6.5/15.7 GB episodes 1855 return 10.77 success 0.58 fse 21.3
+iteration=585/763 global_step=153354240 SPS=6274 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1822 return 10.84 success 0.59 fse 22.0
+iteration=586/763 global_step=153616384 SPS=6274 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1849 return 11.05 success 0.59 fse 21.4
+iteration=587/763 global_step=153878528 SPS=6274 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1820 return 12.77 success 0.61 fse 21.6
+iteration=588/763 global_step=154140672 SPS=6274 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1868 return 9.61 success 0.58 fse 21.4
+iteration=589/763 global_step=154402816 SPS=6274 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1816 return 11.02 success 0.59 fse 21.4
+iteration=590/763 global_step=154664960 SPS=6275 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1838 return 11.57 success 0.59 fse 21.4
+iteration=591/763 global_step=154927104 SPS=6275 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1827 return 11.22 success 0.59 fse 21.4
+iteration=592/763 global_step=155189248 SPS=6275 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1846 return 10.68 success 0.59 fse 21.3
+iteration=593/763 global_step=155451392 SPS=6275 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1847 return 10.47 success 0.58 fse 21.1
+iteration=594/763 global_step=155713536 SPS=6274 rollout 35.3 s update 6.9 s mem 6.5/15.7 GB episodes 1839 return 10.32 success 0.57 fse 21.0
+iteration=595/763 global_step=155975680 SPS=6274 rollout 35.3 s update 7.1 s mem 6.5/15.7 GB episodes 1858 return 10.70 success 0.59 fse 21.6
+iteration=596/763 global_step=156237824 SPS=6274 rollout 35.0 s update 6.8 s mem 6.5/15.7 GB episodes 1803 return 11.20 success 0.59 fse 21.5
+iteration=597/763 global_step=156499968 SPS=6274 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1872 return 11.17 success 0.58 fse 21.1
+iteration=598/763 global_step=156762112 SPS=6274 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 1802 return 10.91 success 0.59 fse 21.5
+iteration=599/763 global_step=157024256 SPS=6274 rollout 34.7 s update 7.1 s mem 6.5/15.7 GB episodes 1849 return 11.47 success 0.59 fse 21.1
+iteration=600/763 global_step=157286400 SPS=6274 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1864 return 11.40 success 0.59 fse 21.3
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00600.pt
+iteration=601/763 global_step=157548544 SPS=6274 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1825 return 10.61 success 0.58 fse 21.0
+iteration=602/763 global_step=157810688 SPS=6274 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1862 return 11.03 success 0.59 fse 21.3
+iteration=603/763 global_step=158072832 SPS=6274 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1838 return 10.65 success 0.58 fse 21.0
+iteration=604/763 global_step=158334976 SPS=6274 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 1836 return 11.14 success 0.59 fse 21.3
+iteration=605/763 global_step=158597120 SPS=6274 rollout 34.7 s update 7.1 s mem 6.5/15.7 GB episodes 1825 return 13.01 success 0.61 fse 21.4
+iteration=606/763 global_step=158859264 SPS=6274 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1793 return 12.47 success 0.60 fse 21.5
+iteration=607/763 global_step=159121408 SPS=6274 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 1812 return 11.37 success 0.59 fse 21.5
+iteration=608/763 global_step=159383552 SPS=6274 rollout 34.7 s update 7.1 s mem 6.5/15.7 GB episodes 1847 return 11.21 success 0.59 fse 21.8
+iteration=609/763 global_step=159645696 SPS=6274 rollout 35.3 s update 7.0 s mem 6.5/15.7 GB episodes 1831 return 11.16 success 0.59 fse 21.4
+iteration=610/763 global_step=159907840 SPS=6274 rollout 35.4 s update 7.0 s mem 6.5/15.7 GB episodes 1819 return 13.32 success 0.61 fse 21.2
+iteration=611/763 global_step=160169984 SPS=6274 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1843 return 10.35 success 0.58 fse 21.4
+iteration=612/763 global_step=160432128 SPS=6274 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1814 return 12.53 success 0.60 fse 21.0
+iteration=613/763 global_step=160694272 SPS=6274 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 1888 return 10.65 success 0.57 fse 20.5
+iteration=614/763 global_step=160956416 SPS=6274 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1847 return 9.72 success 0.57 fse 21.1
+iteration=615/763 global_step=161218560 SPS=6274 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1829 return 12.96 success 0.61 fse 21.4
+iteration=616/763 global_step=161480704 SPS=6274 rollout 35.0 s update 7.0 s mem 6.5/15.7 GB episodes 1814 return 10.74 success 0.59 fse 21.7
+iteration=617/763 global_step=161742848 SPS=6273 rollout 37.2 s update 6.9 s mem 6.5/15.7 GB episodes 1852 return 10.54 success 0.58 fse 21.1
+iteration=618/763 global_step=162004992 SPS=6273 rollout 37.2 s update 6.9 s mem 6.5/15.7 GB episodes 1813 return 12.41 success 0.60 fse 21.6
+iteration=619/763 global_step=162267136 SPS=6273 rollout 35.0 s update 7.0 s mem 6.5/15.7 GB episodes 1817 return 12.11 success 0.60 fse 21.4
+iteration=620/763 global_step=162529280 SPS=6273 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1853 return 11.35 success 0.59 fse 21.2
+iteration=621/763 global_step=162791424 SPS=6273 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1806 return 11.05 success 0.59 fse 21.4
+iteration=622/763 global_step=163053568 SPS=6273 rollout 34.3 s update 7.1 s mem 6.5/15.7 GB episodes 1860 return 10.33 success 0.58 fse 21.1
+iteration=623/763 global_step=163315712 SPS=6273 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1847 return 11.61 success 0.59 fse 21.4
+iteration=624/763 global_step=163577856 SPS=6273 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 1798 return 12.08 success 0.60 fse 21.8
+iteration=625/763 global_step=163840000 SPS=6273 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1855 return 10.51 success 0.58 fse 21.6
+iteration=626/763 global_step=164102144 SPS=6273 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1752 return 12.86 success 0.61 fse 21.9
+iteration=627/763 global_step=164364288 SPS=6273 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 1857 return 11.56 success 0.60 fse 21.7
+iteration=628/763 global_step=164626432 SPS=6273 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1868 return 10.07 success 0.58 fse 21.4
+iteration=629/763 global_step=164888576 SPS=6273 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1873 return 10.67 success 0.58 fse 20.9
+iteration=630/763 global_step=165150720 SPS=6273 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1836 return 11.23 success 0.59 fse 21.2
+iteration=631/763 global_step=165412864 SPS=6273 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1795 return 13.20 success 0.61 fse 21.4
+iteration=632/763 global_step=165675008 SPS=6273 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1860 return 12.41 success 0.60 fse 21.5
+iteration=633/763 global_step=165937152 SPS=6273 rollout 34.7 s update 7.1 s mem 6.5/15.7 GB episodes 1822 return 10.97 success 0.59 fse 21.3
+iteration=634/763 global_step=166199296 SPS=6273 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1854 return 10.85 success 0.59 fse 21.4
+iteration=635/763 global_step=166461440 SPS=6273 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1798 return 12.90 success 0.61 fse 21.6
+iteration=636/763 global_step=166723584 SPS=6273 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1824 return 11.31 success 0.59 fse 21.1
+iteration=637/763 global_step=166985728 SPS=6273 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1823 return 11.55 success 0.59 fse 21.4
+iteration=638/763 global_step=167247872 SPS=6273 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1840 return 11.72 success 0.60 fse 21.4
+iteration=639/763 global_step=167510016 SPS=6273 rollout 36.6 s update 6.8 s mem 6.5/15.7 GB episodes 1783 return 12.05 success 0.60 fse 21.5
+iteration=640/763 global_step=167772160 SPS=6272 rollout 36.2 s update 6.8 s mem 6.5/15.7 GB episodes 1845 return 10.17 success 0.58 fse 21.4
+iteration=641/763 global_step=168034304 SPS=6272 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 1787 return 12.57 success 0.60 fse 21.3
+iteration=642/763 global_step=168296448 SPS=6273 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1907 return 10.92 success 0.58 fse 20.9
+iteration=643/763 global_step=168558592 SPS=6273 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 1852 return 9.89 success 0.56 fse 20.5
+iteration=644/763 global_step=168820736 SPS=6273 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1792 return 12.09 success 0.60 fse 21.5
+iteration=645/763 global_step=169082880 SPS=6273 rollout 34.5 s update 6.8 s mem 6.5/15.7 GB episodes 1831 return 12.01 success 0.60 fse 21.3
+iteration=646/763 global_step=169345024 SPS=6273 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1828 return 11.79 success 0.59 fse 21.2
+iteration=647/763 global_step=169607168 SPS=6273 rollout 35.9 s update 6.8 s mem 6.5/15.7 GB episodes 1847 return 10.85 success 0.59 fse 21.5
+iteration=648/763 global_step=169869312 SPS=6272 rollout 36.3 s update 6.8 s mem 6.5/15.7 GB episodes 1825 return 11.52 success 0.59 fse 21.1
+iteration=649/763 global_step=170131456 SPS=6272 rollout 36.5 s update 6.8 s mem 6.5/15.7 GB episodes 1831 return 13.33 success 0.60 fse 21.0
+iteration=650/763 global_step=170393600 SPS=6272 rollout 35.5 s update 6.8 s mem 6.5/15.7 GB episodes 1819 return 10.79 success 0.58 fse 21.0
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00650.pt
+iteration=651/763 global_step=170655744 SPS=6272 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 1873 return 8.94 success 0.56 fse 20.7
+iteration=652/763 global_step=170917888 SPS=6272 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 1843 return 12.54 success 0.60 fse 21.1
+iteration=653/763 global_step=171180032 SPS=6272 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1846 return 9.69 success 0.57 fse 21.1
+iteration=654/763 global_step=171442176 SPS=6272 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1848 return 8.96 success 0.56 fse 20.8
+iteration=655/763 global_step=171704320 SPS=6272 rollout 34.9 s update 6.9 s mem 6.5/15.7 GB episodes 1857 return 10.96 success 0.59 fse 21.3
+iteration=656/763 global_step=171966464 SPS=6272 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1848 return 11.62 success 0.59 fse 21.0
+iteration=657/763 global_step=172228608 SPS=6272 rollout 34.8 s update 6.9 s mem 6.5/15.7 GB episodes 1891 return 9.21 success 0.57 fse 20.9
+iteration=658/763 global_step=172490752 SPS=6272 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1778 return 11.09 success 0.59 fse 21.3
+iteration=659/763 global_step=172752896 SPS=6272 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1813 return 11.96 success 0.61 fse 21.9
+iteration=660/763 global_step=173015040 SPS=6272 rollout 34.3 s update 7.2 s mem 6.5/15.7 GB episodes 1844 return 10.80 success 0.58 fse 21.1
+iteration=661/763 global_step=173277184 SPS=6272 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1838 return 10.18 success 0.57 fse 20.8
+iteration=662/763 global_step=173539328 SPS=6272 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1842 return 10.00 success 0.57 fse 20.9
+iteration=663/763 global_step=173801472 SPS=6273 rollout 34.1 s update 6.9 s mem 6.5/15.7 GB episodes 1843 return 10.89 success 0.58 fse 20.9
+iteration=664/763 global_step=174063616 SPS=6273 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1830 return 11.22 success 0.59 fse 21.2
+iteration=665/763 global_step=174325760 SPS=6273 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1842 return 11.51 success 0.59 fse 21.3
+iteration=666/763 global_step=174587904 SPS=6273 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1817 return 11.59 success 0.60 fse 21.8
+iteration=667/763 global_step=174850048 SPS=6273 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1785 return 12.31 success 0.61 fse 21.7
+iteration=668/763 global_step=175112192 SPS=6273 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1807 return 13.05 success 0.61 fse 21.5
+iteration=669/763 global_step=175374336 SPS=6273 rollout 35.4 s update 7.0 s mem 6.5/15.7 GB episodes 1849 return 12.57 success 0.60 fse 21.1
+iteration=670/763 global_step=175636480 SPS=6273 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1794 return 12.75 success 0.61 fse 21.7
+iteration=671/763 global_step=175898624 SPS=6273 rollout 34.1 s update 7.1 s mem 6.5/15.7 GB episodes 1805 return 12.40 success 0.60 fse 21.4
+iteration=672/763 global_step=176160768 SPS=6273 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 1835 return 12.30 success 0.60 fse 21.5
+iteration=673/763 global_step=176422912 SPS=6273 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1766 return 12.23 success 0.60 fse 21.6
+iteration=674/763 global_step=176685056 SPS=6273 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1819 return 11.60 success 0.59 fse 21.3
+iteration=675/763 global_step=176947200 SPS=6273 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1870 return 10.37 success 0.58 fse 21.2
+iteration=676/763 global_step=177209344 SPS=6274 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1843 return 12.32 success 0.60 fse 21.0
+iteration=677/763 global_step=177471488 SPS=6274 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1801 return 12.47 success 0.61 fse 21.8
+iteration=678/763 global_step=177733632 SPS=6274 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1822 return 11.51 success 0.60 fse 21.7
+iteration=679/763 global_step=177995776 SPS=6274 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1859 return 11.37 success 0.59 fse 20.9
+iteration=680/763 global_step=178257920 SPS=6274 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1849 return 10.11 success 0.57 fse 20.8
+iteration=681/763 global_step=178520064 SPS=6274 rollout 34.1 s update 7.0 s mem 6.5/15.7 GB episodes 1821 return 11.08 success 0.58 fse 21.1
+iteration=682/763 global_step=178782208 SPS=6274 rollout 34.0 s update 7.0 s mem 6.5/15.7 GB episodes 1844 return 12.03 success 0.60 fse 21.4
+iteration=683/763 global_step=179044352 SPS=6274 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1820 return 12.06 success 0.60 fse 21.6
+iteration=684/763 global_step=179306496 SPS=6274 rollout 34.2 s update 7.2 s mem 6.5/15.7 GB episodes 1810 return 11.38 success 0.59 fse 21.5
+iteration=685/763 global_step=179568640 SPS=6274 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1843 return 11.85 success 0.59 fse 21.2
+iteration=686/763 global_step=179830784 SPS=6274 rollout 35.1 s update 6.9 s mem 6.5/15.7 GB episodes 1829 return 12.09 success 0.60 fse 21.4
+iteration=687/763 global_step=180092928 SPS=6274 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1792 return 12.14 success 0.60 fse 21.6
+iteration=688/763 global_step=180355072 SPS=6274 rollout 34.7 s update 6.9 s mem 6.5/15.7 GB episodes 1876 return 11.32 success 0.59 fse 21.2
+iteration=689/763 global_step=180617216 SPS=6274 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1826 return 11.32 success 0.59 fse 21.1
+iteration=690/763 global_step=180879360 SPS=6275 rollout 34.6 s update 6.9 s mem 6.5/15.7 GB episodes 1864 return 10.97 success 0.58 fse 21.1
+iteration=691/763 global_step=181141504 SPS=6274 rollout 35.0 s update 6.9 s mem 6.5/15.7 GB episodes 1861 return 10.69 success 0.58 fse 21.0
+iteration=692/763 global_step=181403648 SPS=6275 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1798 return 12.64 success 0.60 fse 21.2
+iteration=693/763 global_step=181665792 SPS=6275 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1917 return 9.30 success 0.56 fse 20.6
+iteration=694/763 global_step=181927936 SPS=6275 rollout 34.9 s update 7.0 s mem 6.5/15.7 GB episodes 1852 return 10.19 success 0.57 fse 20.5
+iteration=695/763 global_step=182190080 SPS=6275 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1831 return 12.29 success 0.60 fse 21.1
+iteration=696/763 global_step=182452224 SPS=6275 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1885 return 11.92 success 0.58 fse 20.4
+iteration=697/763 global_step=182714368 SPS=6275 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1847 return 11.36 success 0.58 fse 20.4
+iteration=698/763 global_step=182976512 SPS=6275 rollout 34.3 s update 7.2 s mem 6.5/15.7 GB episodes 1845 return 11.87 success 0.59 fse 20.7
+iteration=699/763 global_step=183238656 SPS=6274 rollout 35.6 s update 7.0 s mem 6.5/15.7 GB episodes 1891 return 10.04 success 0.57 fse 20.6
+iteration=700/763 global_step=183500800 SPS=6274 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 1832 return 10.66 success 0.57 fse 20.7
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00700.pt
+iteration=701/763 global_step=183762944 SPS=6274 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1823 return 10.53 success 0.58 fse 21.0
+iteration=702/763 global_step=184025088 SPS=6274 rollout 34.5 s update 7.1 s mem 6.5/15.7 GB episodes 1861 return 13.57 success 0.61 fse 21.3
+iteration=703/763 global_step=184287232 SPS=6274 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1810 return 11.86 success 0.59 fse 20.7
+iteration=704/763 global_step=184549376 SPS=6275 rollout 34.4 s update 7.1 s mem 6.5/15.7 GB episodes 1817 return 13.21 success 0.61 fse 21.1
+iteration=705/763 global_step=184811520 SPS=6275 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1874 return 10.97 success 0.58 fse 20.9
+iteration=706/763 global_step=185073664 SPS=6274 rollout 34.8 s update 7.0 s mem 6.5/15.7 GB episodes 1833 return 9.74 success 0.56 fse 20.6
+iteration=707/763 global_step=185335808 SPS=6274 rollout 34.9 s update 7.0 s mem 6.5/15.7 GB episodes 1810 return 11.63 success 0.59 fse 20.8
+iteration=708/763 global_step=185597952 SPS=6274 rollout 35.1 s update 7.0 s mem 6.5/15.7 GB episodes 1872 return 13.68 success 0.61 fse 21.0
+iteration=709/763 global_step=185860096 SPS=6274 rollout 34.9 s update 7.2 s mem 6.5/15.7 GB episodes 1834 return 11.86 success 0.59 fse 20.7
+iteration=710/763 global_step=186122240 SPS=6274 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1808 return 12.79 success 0.60 fse 21.0
+iteration=711/763 global_step=186384384 SPS=6274 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1809 return 13.08 success 0.61 fse 21.3
+iteration=712/763 global_step=186646528 SPS=6274 rollout 35.0 s update 7.0 s mem 6.5/15.7 GB episodes 1816 return 11.80 success 0.59 fse 20.9
+iteration=713/763 global_step=186908672 SPS=6274 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1884 return 11.23 success 0.58 fse 20.9
+iteration=714/763 global_step=187170816 SPS=6274 rollout 34.7 s update 7.0 s mem 6.5/15.7 GB episodes 1786 return 11.71 success 0.59 fse 21.3
+iteration=715/763 global_step=187432960 SPS=6274 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1835 return 11.09 success 0.58 fse 20.8
+iteration=716/763 global_step=187695104 SPS=6274 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1863 return 11.37 success 0.58 fse 20.9
+iteration=717/763 global_step=187957248 SPS=6274 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1844 return 11.44 success 0.58 fse 20.8
+iteration=718/763 global_step=188219392 SPS=6274 rollout 34.6 s update 7.1 s mem 6.5/15.7 GB episodes 1850 return 11.87 success 0.59 fse 20.9
+iteration=719/763 global_step=188481536 SPS=6274 rollout 35.2 s update 7.1 s mem 6.5/15.7 GB episodes 1836 return 11.20 success 0.58 fse 20.6
+iteration=720/763 global_step=188743680 SPS=6274 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1825 return 12.17 success 0.59 fse 20.7
+iteration=721/763 global_step=189005824 SPS=6274 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1833 return 12.49 success 0.60 fse 21.4
+iteration=722/763 global_step=189267968 SPS=6274 rollout 34.2 s update 7.2 s mem 6.5/15.7 GB episodes 1834 return 11.71 success 0.59 fse 21.2
+iteration=723/763 global_step=189530112 SPS=6275 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1818 return 11.97 success 0.59 fse 21.0
+iteration=724/763 global_step=189792256 SPS=6275 rollout 34.4 s update 7.0 s mem 6.5/15.7 GB episodes 1891 return 8.48 success 0.56 fse 20.8
+iteration=725/763 global_step=190054400 SPS=6275 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1826 return 10.46 success 0.58 fse 20.9
+iteration=726/763 global_step=190316544 SPS=6275 rollout 34.6 s update 7.0 s mem 6.5/15.7 GB episodes 1844 return 12.65 success 0.60 fse 21.1
+iteration=727/763 global_step=190578688 SPS=6275 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1819 return 12.48 success 0.60 fse 20.9
+iteration=728/763 global_step=190840832 SPS=6275 rollout 35.3 s update 6.9 s mem 6.5/15.7 GB episodes 1836 return 11.81 success 0.59 fse 20.8
+iteration=729/763 global_step=191102976 SPS=6275 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1817 return 12.48 success 0.60 fse 21.4
+iteration=730/763 global_step=191365120 SPS=6275 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1832 return 9.99 success 0.58 fse 21.2
+iteration=731/763 global_step=191627264 SPS=6275 rollout 35.5 s update 6.9 s mem 6.5/15.7 GB episodes 1821 return 10.44 success 0.58 fse 21.4
+iteration=732/763 global_step=191889408 SPS=6275 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1822 return 10.89 success 0.58 fse 21.2
+iteration=733/763 global_step=192151552 SPS=6275 rollout 35.2 s update 6.9 s mem 6.5/15.7 GB episodes 1817 return 12.31 success 0.60 fse 21.2
+iteration=734/763 global_step=192413696 SPS=6275 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1805 return 11.56 success 0.59 fse 21.5
+iteration=735/763 global_step=192675840 SPS=6275 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1860 return 11.23 success 0.59 fse 21.4
+iteration=736/763 global_step=192937984 SPS=6275 rollout 34.3 s update 7.2 s mem 6.5/15.7 GB episodes 1810 return 11.76 success 0.59 fse 21.3
+iteration=737/763 global_step=193200128 SPS=6275 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1823 return 12.81 success 0.60 fse 21.2
+iteration=738/763 global_step=193462272 SPS=6275 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1823 return 12.01 success 0.59 fse 21.2
+iteration=739/763 global_step=193724416 SPS=6275 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1869 return 11.87 success 0.59 fse 21.1
+iteration=740/763 global_step=193986560 SPS=6275 rollout 34.3 s update 6.9 s mem 6.5/15.7 GB episodes 1808 return 11.83 success 0.59 fse 21.1
+iteration=741/763 global_step=194248704 SPS=6275 rollout 34.5 s update 7.0 s mem 6.5/15.7 GB episodes 1848 return 12.52 success 0.60 fse 20.9
+iteration=742/763 global_step=194510848 SPS=6275 rollout 34.4 s update 6.9 s mem 6.5/15.7 GB episodes 1807 return 11.48 success 0.59 fse 21.0
+iteration=743/763 global_step=194772992 SPS=6275 rollout 34.2 s update 7.0 s mem 6.5/15.7 GB episodes 1826 return 12.65 success 0.60 fse 21.4
+iteration=744/763 global_step=195035136 SPS=6275 rollout 34.3 s update 7.0 s mem 6.5/15.7 GB episodes 1876 return 11.77 success 0.58 fse 20.6
+iteration=745/763 global_step=195297280 SPS=6275 rollout 35.8 s update 7.0 s mem 6.5/15.7 GB episodes 1848 return 9.54 success 0.56 fse 20.7
+iteration=746/763 global_step=195559424 SPS=6275 rollout 37.0 s update 6.9 s mem 6.5/15.7 GB episodes 1850 return 10.82 success 0.59 fse 21.2
+iteration=747/763 global_step=195821568 SPS=6275 rollout 35.3 s update 7.0 s mem 6.5/15.7 GB episodes 1836 return 10.88 success 0.58 fse 21.1
+iteration=748/763 global_step=196083712 SPS=6275 rollout 34.5 s update 6.8 s mem 6.5/15.7 GB episodes 1836 return 11.87 success 0.60 fse 21.6
+iteration=749/763 global_step=196345856 SPS=6275 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 1795 return 11.42 success 0.59 fse 21.4
+iteration=750/763 global_step=196608000 SPS=6275 rollout 34.5 s update 6.9 s mem 6.5/15.7 GB episodes 1804 return 11.92 success 0.60 fse 21.6
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00750.pt
+iteration=751/763 global_step=196870144 SPS=6275 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 1816 return 13.67 success 0.61 fse 21.2
+iteration=752/763 global_step=197132288 SPS=6275 rollout 34.3 s update 6.8 s mem 6.5/15.7 GB episodes 1798 return 13.82 success 0.61 fse 21.2
+iteration=753/763 global_step=197394432 SPS=6275 rollout 34.1 s update 6.8 s mem 6.5/15.7 GB episodes 1843 return 10.69 success 0.58 fse 20.9
+iteration=754/763 global_step=197656576 SPS=6275 rollout 34.2 s update 6.9 s mem 6.5/15.7 GB episodes 1838 return 12.57 success 0.60 fse 20.9
+iteration=755/763 global_step=197918720 SPS=6275 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1848 return 11.50 success 0.58 fse 20.6
+iteration=756/763 global_step=198180864 SPS=6275 rollout 34.4 s update 6.8 s mem 6.5/15.7 GB episodes 1871 return 9.70 success 0.57 fse 20.9
+iteration=757/763 global_step=198443008 SPS=6276 rollout 33.7 s update 6.8 s mem 6.5/15.7 GB episodes 1823 return 12.38 success 0.60 fse 21.0
+iteration=758/763 global_step=198705152 SPS=6276 rollout 34.2 s update 6.8 s mem 6.5/15.7 GB episodes 1782 return 12.83 success 0.59 fse 20.6
+iteration=759/763 global_step=198967296 SPS=6276 rollout 34.1 s update 6.7 s mem 6.5/15.7 GB episodes 1794 return 14.03 success 0.61 fse 21.2
+iteration=760/763 global_step=199229440 SPS=6276 rollout 33.8 s update 6.9 s mem 6.5/15.7 GB episodes 1841 return 12.09 success 0.59 fse 20.9
+iteration=761/763 global_step=199491584 SPS=6276 rollout 34.2 s update 6.7 s mem 6.5/15.7 GB episodes 1850 return 11.85 success 0.59 fse 20.6
+iteration=762/763 global_step=199753728 SPS=6277 rollout 34.2 s update 6.6 s mem 6.5/15.7 GB episodes 1839 return 11.96 success 0.59 fse 20.7
+iteration=763/763 global_step=200015872 SPS=6277 rollout 34.0 s update 6.6 s mem 6.5/15.7 GB episodes 1811 return 13.33 success 0.60 fse 20.9
+  checkpoint -> /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00763.pt
+[STS-TRAIN] done; NAV05 unchanged: True; final checkpoint /md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_14-35-22_ppo_lstm_n1024_s1_fc1.5/checkpoints/model_00763.pt
+[isaacrun] exit code 0

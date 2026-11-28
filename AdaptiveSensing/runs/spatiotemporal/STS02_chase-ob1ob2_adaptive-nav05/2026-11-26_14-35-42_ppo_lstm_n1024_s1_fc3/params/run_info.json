@@ -1,0 +1,85 @@
+{
+ "exp_id": "STS02_chase-ob1ob2_adaptive-nav05",
+ "task": "STNav-TB4-Corridor-Lidar3D-v0",
+ "run_name": "ppo_lstm_n1024_s1_fc3",
+ "command": [
+  "AdaptiveSensing/scripts/spatiotemporal/train_spatiotemporal_ppo.py",
+  "--headless",
+  "--config",
+  "AdaptiveSensing/configs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05.yaml",
+  "--sweep_index",
+  "6"
+ ],
+ "host": "ece-focus-xg01",
+ "sections": {
+  "names": [
+   "left",
+   "center",
+   "right"
+  ],
+  "columns": [
+   [
+    0,
+    46
+   ],
+   [
+    46,
+    93
+   ],
+   [
+    93,
+    139
+   ]
+  ],
+  "n_columns": [
+   46,
+   47,
+   46
+  ],
+  "image_columns": 139,
+  "rays": [
+   1564,
+   1598,
+   1564
+  ],
+  "total_rays": 4726,
+  "weights": [
+   0.33093525179856115,
+   0.3381294964028777,
+   0.33093525179856115
+  ],
+  "column_order": "column 0 = leftmost (largest azimuth); sections left to right",
+  "fse": "full-scan equivalents = rays acquired (reset scan included) / total_rays = sum_s w_s n_s"
+ },
+ "aux_layout": [
+  "fps_ratio_left",
+  "fps_ratio_center",
+  "fps_ratio_right",
+  "obs_age_ratio_left",
+  "obs_age_ratio_center",
+  "obs_age_ratio_right",
+  "frame_ratio_left",
+  "frame_ratio_center",
+  "frame_ratio_right"
+ ],
+ "cuda_visible_devices": "6",
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "c624260e09fa4ea2bbdbff6a72bb583eda2c7b8f",
+  "branch": "main",
+  "dirty": true
+ },
+ "nav_checkpoint": {
+  "path": "Navigation/runs_3d/NAV05_chase-ob1ob2_lidar3d-r4_cnn-from-nav04/2026-11-23_20-21-14_ppo_cnn_n4096_s42/model_1499.pt",
+  "sha256": "985570ae639b6b7bae4eb0337253d813a3ee72706acf60f1f0ad7a0f93413ebf"
+ },
+ "num_envs": 1024,
+ "num_steps": 256,
+ "batch_size": 262144,
+ "num_iterations": 763,
+ "versions": {
+  "rsl-rl-lib": "5.0.1",
+  "torch": "2.7.0+cu128",
+  "isaaclab": "0.54.4"
+ }
+}

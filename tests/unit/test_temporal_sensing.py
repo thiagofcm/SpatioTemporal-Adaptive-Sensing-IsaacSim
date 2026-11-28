@@ -1,4 +1,4 @@
-"""TemporalSensing (AdaptiveSensing/training/temporal_sensing.py) on a torch-only stand-in for the Isaac Lab env:
+"""TemporalSensing (AdaptiveSensing/training/temporal/temporal_sensing.py) on a torch-only stand-in for the Isaac Lab env:
 the corridor_env native-scan scheduler (4 Hz, period 0.25 s, scans at the 5 Hz control instants), DirectRLEnv
 step / auto-reset order (rewards and outcome before the reset, returned observation = next episode's reset
 observation), RslRlVecEnvWrapper outputs. Each image carries (scan tick, episode id) so attribution is checked.
@@ -14,7 +14,7 @@ from tensordict import TensorDict
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from AdaptiveSensing.training.temporal_sensing import TemporalSensing  # noqa: E402
+from AdaptiveSensing.training.temporal.temporal_sensing import TemporalSensing  # noqa: E402
 
 FPS = [0.2, 0.5, 1.0, 2.0, 4.0]
 PERIODS = [500, 200, 100, 50, 25]

@@ -8,8 +8,8 @@ Sources read for this plan:
 * Reference: `~/adaptive_sensor_policy`, branch `spatiotemporal` (checked out, commit `d58be3fadb`):
   `envs/turtlebot_var_scan_rate.py`, `AdaptiveFPS/scripts/train_adaptive_fps_ppo.py`, `docs/spatiotemporal_ppo.md`,
   `AdaptiveFPS/config/spatiotemporal/ST0*.yaml`, `AdaptiveFPS/evaluation/*`.
-* Current: `AdaptiveSensing/evaluation/scan_gate.py`, `AdaptiveSensing/training/{temporal_sensing,sensing_agent,
-  recurrent_ppo}.py`, `AdaptiveSensing/scripts/train_temporal_ppo.py`, the TMP02 config and card,
+* Current: `AdaptiveSensing/evaluation/temporal/scan_gate.py`, `AdaptiveSensing/training/{temporal_sensing,sensing_agent,
+  recurrent_ppo}.py`, `AdaptiveSensing/scripts/temporal/train_temporal_ppo.py`, the TMP02 config and card,
   `source/st_nav/st_nav/tasks/nav2d/corridor_env.py`, `source/st_nav/st_nav/sensors/{lidar,ray_tables}.py`.
 
 ---
@@ -405,9 +405,9 @@ at 4 Hz. NAV05 stays frozen, as required. Retraining navigation on asynchronous 
 
 ### 6.1 Isolation rules
 
-* **No edits** to anything TMP02 imports: `AdaptiveSensing/evaluation/scan_gate.py`,
+* **No edits** to anything TMP02 imports: `AdaptiveSensing/evaluation/temporal/scan_gate.py`,
   `AdaptiveSensing/training/{temporal_sensing,sensing_agent,recurrent_ppo}.py`,
-  `AdaptiveSensing/scripts/train_temporal_ppo.py`, `tools/experiments.py`, `source/st_nav/**`. Python has already
+  `AdaptiveSensing/scripts/temporal/train_temporal_ppo.py`, `tools/experiments.py`, `source/st_nav/**`. Python has already
   loaded these modules in the running processes, but `--resume` would load the edited files from disk.
 * GPUs 6 and 7 only, until TMP02 finishes.
 * All STS outputs go under `AdaptiveSensing/{configs,runs,eval}/spatiotemporal/<STS ID>/`.
@@ -421,34 +421,35 @@ at 4 Hz. NAV05 stays frozen, as required. Retraining navigation on asynchronous 
 
 ### 6.3 New files
 
+As implemented (2026-11-26). The temporal and spatiotemporal approaches are **independent implementations** with the
+same structure: the spatiotemporal code was written from the temporal code as a template and imports nothing from it
+(no subclassing, no shared algorithm modules; the agent below is a complete CNN-LSTM, not a `SensingAgent` subclass as
+first proposed in 3.1). Shared: the simulation (`st_nav`), `Navigation/`, `tools/`, and the frozen NAV05 loading
+helpers in `AdaptiveSensing/common/nav_policy.py`. The planned `ratio_mode` switch and the in-process `--factorial`
+loop were not implemented (joint clipping only, as decided; STS01 runs one process per configuration).
+
 ```
-AdaptiveSensing/evaluation/sections.py                SectionLayout: sections from the env's grid_col (contiguous column
-                                                      ranges, 46/47/46 default), col->section index, ray counts, weights w_s,
-                                                      checks (disjoint, complete, S = 1 -> whole image). Kit-free.
-AdaptiveSensing/evaluation/section_scan_gate.py       SectionScanGate (N, S): reset / step / set_rate / hz_in_force / fse;
-                                                      composite image update with the column mask. Kit-free.
-AdaptiveSensing/training/spatiotemporal_sensing.py    SpatiotemporalSensing: obs (image, 9 aux), step(action (N, 3)) ->
-                                                      reward, masks (N, 3), per-section episode counters; reuses NAV05 helpers.
-AdaptiveSensing/training/spatiotemporal_agent.py      SectionSensingAgent(SensingAgent): (B, 3, 5) logits, per-section
-                                                      log-prob / entropy, deterministic argmax per section.
-AdaptiveSensing/training/spatiotemporal_ppo.py        section_minibatch_update (section 3.3; ratio_mode joint | per_section;
-                                                      chunked accumulation with minibatch-level denominators); compute_gae imported.
-AdaptiveSensing/scripts/train_spatiotemporal_ppo.py   trainer (accepts STS IDs only; storage (T, N, 3); per-section logs; resume)
-AdaptiveSensing/scripts/evaluate_fixed_sections.py    STS01: --sections fL fC fR | --factorial 0.2 0.5 1 2 4 (configurations
-                                                      looped in one process, one env setup); ref_chase_c10; evaluate_fixed_rate.py format
-                                                      + per-section columns
-AdaptiveSensing/scripts/evaluate_spatiotemporal.py    STS02 checkpoints (argmax per section, LSTM reset per episode), same protocol
+AdaptiveSensing/
+├── common/nav_policy.py                          frozen NAV05: run settings, inference policy (shared)
+├── evaluation/temporal/        scan_gate.py, metrics.py
+├── evaluation/spatiotemporal/  scan_gate.py (SectionScanGate), metrics.py, sections.py (SectionLayout), recorder.py
+├── training/temporal/          temporal_sensing.py, sensing_agent.py, recurrent_ppo.py
+├── training/spatiotemporal/    spatiotemporal_sensing.py, sensing_agent.py (SectionSensingAgent),
+│                               recurrent_ppo.py (compute_gae, section_minibatch_update)
+├── scripts/temporal/           train_temporal_ppo.py, evaluate_fixed_rate.py, evaluate_adaptive.py,
+│                               frame_cost_calibration.py, profile_temporal_rollout.py, regenerate_eval_tables.py
+└── scripts/spatiotemporal/     train_spatiotemporal_ppo.py, evaluate_fixed_sections.py, evaluate_adaptive.py,
+                                run_sts01_factorial.py
 AdaptiveSensing/configs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05.yaml
 AdaptiveSensing/eval/spatiotemporal/STS01_.../README.md, STS02_.../README.md     experiment cards
-tests/unit/test_sections.py, test_section_scan_gate.py, test_spatiotemporal_sensing.py,
-tests/unit/test_spatiotemporal_agent.py, test_spatiotemporal_ppo.py
-tests/sim/sts_validation.py                           simulator checks (6.4, S1-S3)
-docs/EXPERIMENTS.md                                   two registry rows (documentation only)
+tests/unit/test_section_scan_gate.py, test_section_metrics.py, test_spatiotemporal_sensing.py,
+tests/unit/test_spatiotemporal_agent_ppo.py      (import the temporal code only as reference for equivalence checks)
+tests/sim/sts01_vs_tmp01.py, sts01_recording_check.py, sts02_validation.py, sts02_vs_sts01.py
 ```
 
 ### 6.4 Steps, each with its validation gate
 
-1. **Layout and gate (Kit-free).** `sections.py` and `section_scan_gate.py`.
+1. **Layout and gate (Kit-free).** `sections.py` and `evaluation/spatiotemporal/scan_gate.py`.
    * U1: the ray-table-derived layout gives 46/47/46 with rays 1564/1598/1564, and Σw = 1.
    * U2: on random action and native-time sequences, each section equals a literal per-section re-implementation of
      the real-robot gate (`real_eval_adaptive.py`), the same literal rule TMP02 is tested against.

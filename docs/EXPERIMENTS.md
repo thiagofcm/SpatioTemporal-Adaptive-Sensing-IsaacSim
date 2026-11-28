@@ -14,9 +14,10 @@ scripts import.
 | [NAV03_chase-ob1ob2_dr](../Navigation/eval/NAV03_chase-ob1ob2_dr/README.md) | Navigation | evaluating | Can PPO navigate the dynamic corridor with two moving obstacles (OB1 + OB2; speed / path-y DR)? | [config](../Navigation/configs/NAV03_chase-ob1ob2_dr.yaml) |
 | [NAV04_static_lidar3d-r4_cnn](../Navigation/eval_3d/NAV04_static_lidar3d-r4_cnn/README.md) | Navigation (3D) | prepared | Can PPO with a CNN on the fixed 3D LiDAR range image (R4 mount, 4 Hz) learn the NAV01 task? | [config](../Navigation/configs_3d/NAV04_static_lidar3d-r4_cnn.yaml) |
 | [NAV05_chase-ob1ob2_lidar3d-r4_cnn-from-nav04](../Navigation/eval_3d/NAV05_chase-ob1ob2_lidar3d-r4_cnn-from-nav04/README.md) | Navigation (3D) | prepared | Warm-started from NAV04 model_499, can the 3D-LiDAR CNN policy learn the NAV03 task (OB1 + OB2 moving)? | [config](../Navigation/configs_3d/NAV05_chase-ob1ob2_lidar3d-r4_cnn-from-nav04.yaml) |
-| [TMP01_chase-ob1ob2_fixed-rate-nav05](../AdaptiveSensing/eval/temporal/TMP01_chase-ob1ob2_fixed-rate-nav05/README.md) | AdaptiveSensing (temporal) | done | How does the frozen NAV05 policy degrade when the 4 Hz LiDAR is gated to 4 / 2 / 1 / 0.5 / 0.2 Hz (real-robot scan gate)? | none (`evaluate_fixed_rate.py --fixed <hz>`) |
+| [TMP01_chase-ob1ob2_fixed-rate-nav05](../AdaptiveSensing/eval/temporal/TMP01_chase-ob1ob2_fixed-rate-nav05/README.md) | AdaptiveSensing (temporal) | done | How does the frozen NAV05 policy degrade when the 4 Hz LiDAR is gated to 4 / 2 / 1 / 0.5 / 0.2 Hz (real-robot scan gate)? | none (`scripts/temporal/evaluate_fixed_rate.py --fixed <hz>`) |
 | [TMP02_chase-ob1ob2_adaptive-nav05](../AdaptiveSensing/eval/temporal/TMP02_chase-ob1ob2_adaptive-nav05/README.md) | AdaptiveSensing (temporal) | implemented, not trained | Can a recurrent sensing policy choose the LiDAR rate (0.2-4 Hz) of the frozen NAV05 policy to save frames while keeping navigation performance? | `AdaptiveSensing/configs/temporal/TMP02_chase-ob1ob2_adaptive-nav05.yaml` |
-| [STS01_chase-ob1ob2_fixed-sections-nav05](../AdaptiveSensing/eval/spatiotemporal/STS01_chase-ob1ob2_fixed-sections-nav05/README.md) | AdaptiveSensing (spatiotemporal) | done | How does the frozen NAV05 policy behave when the left / center / right sections of the 3D range image are gated independently at constant rates (all 125 combinations of 0.2-4 Hz)? | none (`evaluate_fixed_sections.py --sections <fL> <fC> <fR>`) |
+| [STS01_chase-ob1ob2_fixed-sections-nav05](../AdaptiveSensing/eval/spatiotemporal/STS01_chase-ob1ob2_fixed-sections-nav05/README.md) | AdaptiveSensing (spatiotemporal) | done | How does the frozen NAV05 policy behave when the left / center / right sections of the 3D range image are gated independently at constant rates (all 125 combinations of 0.2-4 Hz)? | none (`spatiotemporal/evaluate_fixed_sections.py --sections <fL> <fC> <fR>`) |
+| [STS02_chase-ob1ob2_adaptive-nav05](../AdaptiveSensing/eval/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/README.md) | AdaptiveSensing (spatiotemporal) | implemented, not trained | Can a recurrent policy choose the rate (0.2-4 Hz) of each of the three range-image sections for the frozen NAV05 policy, to save full-scan equivalents while keeping navigation performance? | `AdaptiveSensing/configs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05.yaml` |
 
 **3D-LiDAR experiments (M8)** use their own scripts and roots, separate from the 2D pipeline: `Navigation/scripts/train_3d.py`,
 `evaluate_3d.py`, configs in `Navigation/configs_3d/`, runs in `Navigation/runs_3d/<ID>/`, evaluations in
@@ -69,6 +70,25 @@ Navigation/
 models/navigation/<ID>_<ckpt>.pt + .json  navigation policies promoted for reuse by AdaptiveSensing
 ```
 
+**AdaptiveSensing code** follows the same `<mode>/` split, and the sensing approaches are independent
+implementations with the same structure (the spatiotemporal code was written from the temporal code as a template and
+imports nothing from it; changing one never affects the other):
+
+```
+AdaptiveSensing/
+├── common/nav_policy.py         frozen NAV05 (run settings, inference policy): the only AdaptiveSensing module shared
+├── evaluation/<mode>/           temporal: scan_gate.py, metrics.py
+│                                spatiotemporal: scan_gate.py, metrics.py, sections.py, recorder.py
+├── training/<mode>/             temporal: temporal_sensing.py, sensing_agent.py, recurrent_ppo.py
+│                                spatiotemporal: spatiotemporal_sensing.py, sensing_agent.py, recurrent_ppo.py
+└── scripts/<mode>/              temporal: train_temporal_ppo.py, evaluate_fixed_rate.py, evaluate_adaptive.py,
+                                           frame_cost_calibration.py, profile_temporal_rollout.py, regenerate_eval_tables.py
+                                 spatiotemporal: train_spatiotemporal_ppo.py, evaluate_fixed_sections.py,
+                                           evaluate_adaptive.py, run_sts01_factorial.py
+```
+Shared infrastructure: the simulation (`source/st_nav`), `Navigation/` (recorder), `tools/`. Tests that compare the two
+approaches (equivalence checks) import both; the implementations do not.
+
 * **`<protocol>`:** a named evaluation protocol defined in `Navigation/scripts/evaluate.py` (`PROTOCOLS`). It fixes
   episodes, seeds, goal and timeout, so all policies in one protocol folder are directly comparable.
   * `ref_static_c10`: the reference protocol. 100 episodes; obstacles from reference seeds 3000+i (held out from
@@ -105,6 +125,28 @@ by range, plus a top-down map, the range image the policy received and the ray-c
 ```bash
 python tools/make_pov_video.py <eval_dir>/episode_0005                  # -> episode_0005/episode_0005_pov.mp4
 python tools/make_pov_video.py --eval <eval_dir> --episodes 5 7 42      # one video per episode
+```
+
+`tools/make_sections_pov_video.py` (section-gated STS recordings only) shows the spatiotemporal sensing at work: the
+LiDAR point of view at the current pose with the sections as vertical bands and the composite point cloud the
+navigation policy receives (each section = its last accepted scan, drawn where it was measured, so held sections drift
+against the scene); band state (SCAN this step / held + age) and header (rate in force / selected); a top-down map
+with one field-of-view wedge per section; per-section timelines of the rates in force and selected and the
+acquisitions. The rates come from lidar.npz `row_section_hz_selected` / `row_section_hz_in_force`.
+
+```bash
+python tools/make_sections_pov_video.py <eval_dir>/episode_0012       # -> episode_0012/episode_0012_sections_pov.mp4
+python tools/make_sections_pov_video.py --eval <eval_dir> --episodes 3 12 40
+```
+
+The same information as three separate outputs (STS recordings only):
+
+```bash
+# LiDAR point of view rendered by Isaac Sim (RTX camera at the sensor pose) with the section overlay and point cloud
+bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/spatiotemporal/render_sections_pov_isaac.py --headless \
+    --enable_cameras <eval_dir>/episode_0012                         # -> episode_0012_sections_isaac_pov.mp4
+python tools/make_sections_map_video.py <eval_dir>/episode_0012       # top-down map    -> episode_0012_sections_map.mp4
+python tools/plot_section_rates.py <eval_dir>/episode_0012            # rate timelines  -> episode_0012_section_rates.png
 ```
 
 `tools/make_cloud_video.py` (3D only) draws the point cloud actually captured (observed ranges rebuilt as

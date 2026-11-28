@@ -1,1 +1,1 @@
-"""AdaptiveSensing training: temporal sensing wrapper, recurrent sensing agent, recurrent PPO (TMP02)."""
+"""AdaptiveSensing training code, one package per sensing approach: temporal/, spatiotemporal/ (independent)."""

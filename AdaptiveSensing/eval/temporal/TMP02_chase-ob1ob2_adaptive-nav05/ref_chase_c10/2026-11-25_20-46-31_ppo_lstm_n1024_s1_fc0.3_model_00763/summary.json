@@ -1,7 +1,7 @@
 {
  "summary": {
   "run_name": "2026-11-25_20-46-31_ppo_lstm_n1024_s1_fc0.3_model_00763",
-  "mean_fps": 1.13165442,
+  "mean_fps": 0.9692942125,
   "n_episodes": 100,
   "success_rate": 0.8,
   "mean_adaptive_return": 55.47163,
@@ -13,8 +13,8 @@
   "mean_final_goal_distance_m": 1.1068939999999998,
   "mean_distance_traveled_m": 6.27506,
   "std_distance_traveled_m": 2.068158068523777,
-  "mean_frame_count": 31.08,
-  "std_frame_count": 10.130824250770516,
+  "mean_frame_count": 33.3625,
+  "std_frame_count": 8.822193250547167,
   "n_success": 80,
   "n_collision": 20,
   "n_timeout": 0,

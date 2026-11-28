@@ -1,4 +1,4 @@
-"""Sensing agent (AdaptiveSensing/training/sensing_agent.py) and recurrent PPO update (recurrent_ppo.py) against the
+"""Sensing agent (AdaptiveSensing/training/temporal/sensing_agent.py) and recurrent PPO update (recurrent_ppo.py) against the
 reference temporal trainer (adaptive_sensor_policy@dc5b53f AdaptiveFPS/scripts/train_adaptive_fps_ppo.py).
 
 Checks: CNN architecture = NAV05 encoder (parameter shapes, layer order; weights NOT taken from NAV05), LSTM reset by
@@ -16,8 +16,8 @@ import torch.nn as nn
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from AdaptiveSensing.training.recurrent_ppo import compute_gae, minibatch_update  # noqa: E402
-from AdaptiveSensing.training.sensing_agent import SensingAgent  # noqa: E402
+from AdaptiveSensing.training.temporal.recurrent_ppo import compute_gae, minibatch_update  # noqa: E402
+from AdaptiveSensing.training.temporal.sensing_agent import SensingAgent  # noqa: E402
 
 NAV05 = os.path.join(ROOT, "Navigation/runs_3d/NAV05_chase-ob1ob2_lidar3d-r4_cnn-from-nav04/2026-11-23_20-21-14_ppo_cnn_"
                      "n4096_s42/model_1499.pt")

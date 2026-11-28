@@ -1,0 +1,117 @@
+{
+ "mode": "random",
+ "sections": {
+  "names": [
+   "left",
+   "center",
+   "right"
+  ],
+  "columns": [
+   [
+    0,
+    46
+   ],
+   [
+    46,
+    93
+   ],
+   [
+    93,
+    139
+   ]
+  ],
+  "n_columns": [
+   46,
+   47,
+   46
+  ],
+  "image_columns": 139,
+  "rays": [
+   1564,
+   1598,
+   1564
+  ],
+  "total_rays": 4726,
+  "weights": [
+   0.33093525179856115,
+   0.3381294964028777,
+   0.33093525179856115
+  ],
+  "column_order": "column 0 = leftmost (largest azimuth); sections left to right",
+  "fse": "full-scan equivalents = rays acquired (reset scan included) / total_rays = sum_s w_s n_s"
+ },
+ "checks": {
+  "ticks": 120000,
+  "episodes_completed": 3374,
+  "partial_acquisition_ticks": 29444,
+  "budget_penalties": 906,
+  "applied_decisions_per_section": [
+   15685,
+   15669,
+   15778
+  ],
+  "native_intervals_ticks": [
+   20,
+   40
+  ],
+  "violations": {
+   "rule": 0,
+   "native_interval": 0,
+   "reward": 0,
+   "fse": 0,
+   "acq": 0,
+   "return": 0,
+   "budget_penalty": 0,
+   "reset_obs": 0,
+   "fps_ratio": 0,
+   "age_ratio": 0,
+   "frame_ratio": 0,
+   "fse_from_ratios": 0,
+   "mask_without_native": 0
+  },
+  "composite": {
+   "image_section_mismatch": 0,
+   "image_scan_not_in_history": 0
+  },
+  "applied_action_hist": {
+   "left": [
+    3027,
+    3218,
+    3164,
+    3148,
+    3128
+   ],
+   "center": [
+    3131,
+    3025,
+    3146,
+    3113,
+    3254
+   ],
+   "right": [
+    3051,
+    3103,
+    3272,
+    3195,
+    3157
+   ]
+  },
+  "nav05_state_unchanged": true
+ },
+ "pass": true,
+ "command": [
+  "tests/sim/sts02_validation.py",
+  "--headless",
+  "--random",
+  "--budget",
+  "6",
+  "--tag",
+  "budget6"
+ ],
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "c624260e09fa4ea2bbdbff6a72bb583eda2c7b8f",
+  "branch": "main",
+  "dirty": true
+ }
+}

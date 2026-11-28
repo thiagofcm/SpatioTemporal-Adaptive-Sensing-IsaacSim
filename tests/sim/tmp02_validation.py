@@ -1,4 +1,4 @@
-"""TMP02 simulator validation of the temporal sensing wrapper (AdaptiveSensing/training/temporal_sensing.py) in the real
+"""TMP02 simulator validation of the temporal sensing wrapper (AdaptiveSensing/training/temporal/temporal_sensing.py) in the real
 Isaac Lab env with the frozen NAV05 policy, on the TMP01 evaluation protocol (ref_chase_c10: 100 envs, same start
 poses, goal, seeds, 70 s).
 
@@ -52,7 +52,8 @@ import st_nav.tasks.nav2d  # noqa: E402,F401
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper  # noqa: E402
 from st_nav.scenes import corridor_static_random as S  # noqa: E402
 from st_nav.tasks.nav2d.corridor_env import OUTCOME_NAMES  # noqa: E402
-from AdaptiveSensing.training.temporal_sensing import TemporalSensing, load_nav_policy, nav_run_cfgs  # noqa: E402
+from AdaptiveSensing.common.nav_policy import load_nav_policy, nav_run_cfgs  # noqa: E402
+from AdaptiveSensing.training.temporal.temporal_sensing import TemporalSensing  # noqa: E402
 
 dev = args.device
 ck = os.path.join(ROOT, NAV05)

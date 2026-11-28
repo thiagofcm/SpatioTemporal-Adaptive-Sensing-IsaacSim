@@ -70,7 +70,8 @@ import torch  # noqa: E402
 
 import st_nav.tasks.nav2d  # noqa: E402,F401
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper  # noqa: E402
-from AdaptiveSensing.training.temporal_sensing import TemporalSensing, load_nav_policy, nav_run_cfgs  # noqa: E402
+from AdaptiveSensing.common.nav_policy import load_nav_policy, nav_run_cfgs  # noqa: E402
+from AdaptiveSensing.training.temporal.temporal_sensing import TemporalSensing  # noqa: E402
 
 fp = () if cli.fast_path == "none" else tuple(x.strip() for x in cli.fast_path.split(","))
 exp = X.load_config(os.path.join(ROOT, CONFIG))

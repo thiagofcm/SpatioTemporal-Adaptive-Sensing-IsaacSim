@@ -1,5 +1,5 @@
-"""STS01 tables (AdaptiveSensing/evaluation/section_metrics.py) against the temporal reference-schema tables
-(AdaptiveSensing/evaluation/metrics.py), on the stored TMP01 recordings (skipped when absent):
+"""STS01 tables (AdaptiveSensing/evaluation/spatiotemporal/metrics.py) against the temporal reference-schema tables
+(AdaptiveSensing/evaluation/temporal/metrics.py), on the stored TMP01 recordings (skipped when absent):
   * in-memory collision type / clearance = metrics.collision_type on the episode files
   * a synchronized episode row = metrics.episode_row (every reference column except policy_type)
   * FSE accounting: integer FSE when synchronized, ray-weighted otherwise; adaptive return with FSE
@@ -14,8 +14,8 @@ import pytest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from AdaptiveSensing.evaluation import metrics as M  # noqa: E402
-from AdaptiveSensing.evaluation import section_metrics as SM  # noqa: E402
+from AdaptiveSensing.evaluation.temporal import metrics as M  # noqa: E402
+from AdaptiveSensing.evaluation.spatiotemporal import metrics as SM  # noqa: E402
 
 TMP01 = os.path.join(ROOT, "AdaptiveSensing/eval/temporal/TMP01_chase-ob1ob2_fixed-rate-nav05/ref_chase_c10/"
                            "2026-11-23_20-21-14_ppo_cnn_n4096_s42_model_1499_fixed1Hz")
@@ -76,3 +76,28 @@ def test_fse_and_adaptive_return():
     assert mixed["fixed_fps"] == "" and mixed["episode_frame_count"] == round(fse, 6)
     assert mixed["mean_fps"] == round(w[0] * 4 + w[1] * 1 + w[2] * 0.2, 6)
     assert mixed["adaptive_return"] == round(10.0 - 0.5 * (fse - 1), 3)
+
+
+def test_summaries_consumption_over_successes_only():
+    from AdaptiveSensing.evaluation.spatiotemporal import metrics as SMX
+    g = np.random.default_rng(1)
+    rows = []
+    for i in range(9):
+        oc = ["success", "collision", "timeout"][i % 3]
+        acq = [int(x) for x in g.integers(1, 60, 3)]
+        rows.append({"episode": i, "mean_fps": float(g.uniform(0.2, 4)), "success": str(oc == "success"),
+                     "outcome": oc, "adaptive_return": float(g.normal()), "nav_return": float(g.normal()),
+                     "n_steps": int(g.integers(5, 350)), "final_goal_distance_m": float(g.uniform()),
+                     "distance_traveled_m": float(g.uniform(0, 8)), "episode_frame_count": float(np.mean(acq)),
+                     "policy_type": "adaptive", "frame_cost": 0.6, "budget": 500,
+                     "section_mean_fps": SMX.section_tuple(g.uniform(0.2, 4, 3)), "section_frame_count": SMX.section_tuple(acq)})
+    s = SMX.summarize_adaptive(rows, "run")
+    succ = [r for r in rows if r["success"] == "True"]
+    assert s["mean_frame_count"] == float(np.mean([r["episode_frame_count"] for r in succ]))
+    assert s["mean_fps"] == float(np.mean([r["mean_fps"] for r in succ]))
+    assert s["mean_n_steps"] == float(np.mean([r["n_steps"] for r in rows]))
+    import ast
+    want = np.mean([ast.literal_eval(r["section_frame_count"]) for r in succ], axis=0)
+    assert s["section_mean_frame_count"] == SMX.section_tuple(want)
+    none = SMX.summarize_adaptive([r for r in rows if r["success"] != "True"], "none")
+    assert np.isnan(none["mean_fps"]) and np.isnan(none["mean_frame_count"]) and "nan" in none["section_mean_fps"]

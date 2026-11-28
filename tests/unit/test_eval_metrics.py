@@ -1,4 +1,4 @@
-"""Evaluation tables (AdaptiveSensing/evaluation/metrics.py) against the reference definitions
+"""Evaluation tables (AdaptiveSensing/evaluation/temporal/metrics.py) against the reference definitions
 (adaptive_sensor_policy@dc5b53f eval_adaptive_fps.py: EPISODE_FIELDS, SUMMARY_FIELDS, summarize, update_summary)."""
 import csv
 import os
@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from AdaptiveSensing.evaluation import metrics as M  # noqa: E402
+from AdaptiveSensing.evaluation.temporal import metrics as M  # noqa: E402
 
 
 def test_schema_columns():
@@ -46,7 +46,12 @@ def test_summarize_reference_definitions():
     s = M.summarize(rows, "run")
     col = lambda k: np.array([float(r[k]) for r in rows])  # noqa: E731
     assert s["std_nav_return"] == float(col("nav_return").std())                       # population std (np.std)
-    assert s["mean_frame_count"] == float(col("episode_frame_count").mean())
+    succ = [r for r in rows if r["success"]]                                            # consumption: successes only
+    cs = lambda k: np.array([float(r[k]) for r in succ])  # noqa: E731
+    assert s["mean_frame_count"] == float(cs("episode_frame_count").mean())
+    assert s["std_frame_count"] == float(cs("episode_frame_count").std())
+    assert s["mean_fps"] == float(cs("mean_fps").mean())
+    assert s["mean_n_steps"] == float(col("n_steps").mean())                            # the rest: all episodes
     assert (s["n_success"], s["n_collision"], s["n_timeout"]) == (3, 2, 2)
     assert s["success_rate"] == 3 / 7 and list(s) == M.SUMMARY_FIELDS
 
@@ -60,3 +65,17 @@ def test_update_summary_replaces_and_sorts(tmp_path):
         M.update_summary_csv(p, s)
     got = list(csv.DictReader(open(p)))
     assert [(r["run_name"], float(r["mean_fps"])) for r in got] == [("c", 0.5), ("b", 1.0), ("a", 4.0)]
+
+
+def test_summarize_without_success_is_nan_and_sorted_last(tmp_path):
+    rows = [r for r in _rows() if not r["success"]]
+    s = M.summarize(rows, "none")
+    assert np.isnan(s["mean_fps"]) and np.isnan(s["mean_frame_count"]) and s["success_rate"] == 0
+    p = str(tmp_path / "summary.csv")
+    M.update_summary_csv(p, s)
+    ok = M.summarize(_rows(), "ok")
+    M.update_summary_csv(p, ok)
+    assert [r["run_name"] for r in csv.DictReader(open(p))] == ["ok", "none"]
+    fixed = [{**r, "policy_type": "fixed", "mean_fps": 0.5} for r in rows]           # fixed rate: kept (a setting)
+    sf = M.summarize(fixed, "fixed")
+    assert sf["mean_fps"] == 0.5 and np.isnan(sf["mean_frame_count"])

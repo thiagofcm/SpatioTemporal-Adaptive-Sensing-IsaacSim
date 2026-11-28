@@ -22,13 +22,13 @@ needed to close on a moving obstacle.
 
 **Sensing.** Unchanged env: native LiDAR at 4 Hz (`lidar3d.period_s = 0.25`; scans taken at the 5 Hz control instants
 and held in between, so native intervals are 0.2 / 0.4 s), policy at 5 Hz. The real-robot gate
-(`AdaptiveSensing/evaluation/scan_gate.py`) sees every genuinely new native scan: the reset scan is always forwarded
+(`AdaptiveSensing/evaluation/temporal/scan_gate.py`) sees every genuinely new native scan: the reset scan is always forwarded
 (`next_sample_time = t0 + period`); afterwards a scan is forwarded when `t >= next_sample_time`, then
 `next_sample_time += period` until it is past `t`. Forwarded scans replace `last_sampled_obs`; the policy receives
 `{"policy": the env's current navigation features, "lidar": last_sampled_obs}`.
 
-**Evaluation tables** (schema of the reference evaluator, `AdaptiveSensing/evaluation/metrics.py`; regenerated from the
-recordings on 2026-11-26 by `AdaptiveSensing/scripts/regenerate_eval_tables.py`, no simulation; previous tables in
+**Evaluation tables** (schema of the reference evaluator, `AdaptiveSensing/evaluation/temporal/metrics.py`; regenerated from the
+recordings on 2026-11-26 by `AdaptiveSensing/scripts/temporal/regenerate_eval_tables.py`, no simulation; previous tables in
 `legacy_v1/` of every evaluation and protocol folder): `episodes.csv` = episode, seed (counter-based episode seed),
 policy_type, fixed_fps, mean_fps (rate in force averaged over control steps = the fixed rate), success, outcome
 (success / collision / timeout; collision = safety violation incl. physical contact), collision_type (wall / obstacle),
@@ -44,7 +44,7 @@ observed, so episodes that end between two forwarded scans make the measured rat
 ## Commands
 
 ```bash
-bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/evaluate_fixed_rate.py --headless --fixed 4   # also 2, 1, 0.5, 0.2
+bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/temporal/evaluate_fixed_rate.py --headless --fixed 4   # also 2, 1, 0.5, 0.2
 python tests/sim/compare_eval_recordings.py <NAV05 eval_3d dir> <fixed4Hz dir>                     # 4 Hz = baseline
 ```
 

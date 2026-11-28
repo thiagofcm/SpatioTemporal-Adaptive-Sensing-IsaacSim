@@ -40,8 +40,10 @@ def draw_goal(ax, meta: dict):
 
 
 def episode_title(meta: dict) -> str:
-    return (f"{ED.episode_dir_name(meta['episode_index'])}: {meta['outcome']}, {meta['duration_s']:.1f} s, "
-            f"min clr {meta['min_clearance_m']:.3f} m")
+    # AdaptiveSensing spatiotemporal recordings omit duration_s / min_clearance_m: duration from n_steps, no clearance
+    dur = meta.get("duration_s", int(meta["n_steps"]) * float(meta["control"]["control_dt_s"]))
+    clr = f", min clr {meta['min_clearance_m']:.3f} m" if "min_clearance_m" in meta else ""
+    return f"{ED.episode_dir_name(meta['episode_index'])}: {meta['outcome']}, {dur:.1f} s{clr}"
 
 
 def wrap(a):

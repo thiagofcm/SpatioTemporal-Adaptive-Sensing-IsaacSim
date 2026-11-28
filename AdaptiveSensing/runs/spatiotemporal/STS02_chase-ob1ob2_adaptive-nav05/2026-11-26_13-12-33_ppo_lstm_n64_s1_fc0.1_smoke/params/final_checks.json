@@ -1,0 +1,5 @@
+{
+ "nav05_state_unchanged": true,
+ "final_checkpoint": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/AdaptiveSensing/runs/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/2026-11-26_13-12-33_ppo_lstm_n64_s1_fc0.1_smoke/checkpoints/model_00002.pt",
+ "global_step": 8192
+}

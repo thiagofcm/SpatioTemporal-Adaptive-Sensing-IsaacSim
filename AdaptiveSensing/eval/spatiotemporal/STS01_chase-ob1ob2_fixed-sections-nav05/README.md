@@ -15,18 +15,18 @@ consumption suggests. This sets the baselines (success vs full-scan equivalents)
 |---|---|
 | Created | 2026-11-26 |
 | Git commit at creation | `d7abde6` (plus uncommitted TMP01 / TMP02 / STS01 work) |
-| Config | none: `AdaptiveSensing/scripts/evaluate_fixed_sections.py --sections <fL> <fC> <fR>`; factorial driver `AdaptiveSensing/scripts/run_sts01_factorial.py` |
+| Config | none: `AdaptiveSensing/scripts/spatiotemporal/evaluate_fixed_sections.py --sections <fL> <fC> <fR>`; factorial driver `AdaptiveSensing/scripts/spatiotemporal/run_sts01_factorial.py` |
 | Evaluations | `AdaptiveSensing/eval/spatiotemporal/STS01_chase-ob1ob2_fixed-sections-nav05/ref_chase_c10/<NAV05 run>_model_1499_sections<fL>-<fC>-<fR>Hz/` |
 | Navigation policy (frozen) | NAV05 `model_1499.pt` (as TMP01 / TMP02) |
 | Differs from previous experiment | TMP01 with one gate per horizontal section instead of one for the whole scan |
 | Reference equivalent | ST00_fixed-sector-factorial in `~/adaptive_sensor_policy` (branch `spatiotemporal`) |
 | Plan | [docs/spatiotemporal_sensing_plan.md](../../../../docs/spatiotemporal_sensing_plan.md) |
 
-**Sections** (`AdaptiveSensing/evaluation/sections.py`, derived from the env's ray table): columns 0-45 / 46-92 /
+**Sections** (`AdaptiveSensing/evaluation/spatiotemporal/sections.py`, derived from the env's ray table): columns 0-45 / 46-92 /
 93-138 (left / center / right; column 0 = +14 deg) = 1,564 / 1,598 / 1,564 rays of 4,726; weights 0.33094 / 0.33813 /
 0.33094.
 
-**Sensing** (`AdaptiveSensing/evaluation/section_scan_gate.py`). Env unchanged (native LiDAR 4 Hz at the 5 Hz
+**Sensing** (`AdaptiveSensing/evaluation/spatiotemporal/scan_gate.py`). Env unchanged (native LiDAR 4 Hz at the 5 Hz
 control instants, held in between; control 5 Hz). Every new native scan goes through the real-robot gate of each
 section independently: section s accepts it when t >= next_sample_time[s] (then its deadline advances by whole periods
 on the lattice t0 + m / f_s); only the accepting sections' columns of the held image are replaced; the others keep
@@ -42,17 +42,17 @@ seeds 4000-4099, goal C10 (-2, -2), env seed 42 (counter-based episode seeds), 7
 process per configuration (identical conditions to the TMP01 per-rate runs).
 
 **Outputs** (no per-episode recordings for the factorial; `--record` adds them): per configuration `episodes.csv`
-(reference schema of `AdaptiveSensing/evaluation/metrics.py` + section columns: `hz_/acq_/mean_interval_s_/
+(reference schema of `AdaptiveSensing/evaluation/temporal/metrics.py` + section columns: `hz_/acq_/mean_interval_s_/
 mean_obs_age_s_/max_obs_age_s_<section>`, `accepted_scans`, `native_scans`, ray-weighted `mean_obs_age_s`,
 `max_obs_age_s`, `start_pose_index`, obstacle speeds / path y; `episode_frame_count` = FSE), `summary.json` (incl. the
 in-run checks and timing), `run_config.json`; one row per configuration in `ref_chase_c10/summary.csv`
-(`AdaptiveSensing/evaluation/section_metrics.py`).
+(`AdaptiveSensing/evaluation/spatiotemporal/metrics.py`).
 
 ## Commands
 
 ```bash
-bin/isaacrun -g 6 -- python AdaptiveSensing/scripts/evaluate_fixed_sections.py --headless --sections 4 1 0.2 [--record]
-python AdaptiveSensing/scripts/run_sts01_factorial.py --gpus 6 7          # all 125, resumable (skips finished ones)
+bin/isaacrun -g 6 -- python AdaptiveSensing/scripts/spatiotemporal/evaluate_fixed_sections.py --headless --sections 4 1 0.2 [--record]
+python AdaptiveSensing/scripts/spatiotemporal/run_sts01_factorial.py --gpus 6 7          # all 125, resumable (skips finished ones)
 python tests/sim/sts01_vs_tmp01.py <synchronized run dir> [<tmp01 run dir>]   # vs the TMP01 recording
 python tests/sim/sts01_recording_check.py <run dir made with --record>
 ```

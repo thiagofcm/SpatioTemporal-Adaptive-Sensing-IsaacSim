@@ -1,5 +1,5 @@
-"""STS01: section layout (AdaptiveSensing/evaluation/sections.py) and per-section scan gate
-(AdaptiveSensing/evaluation/section_scan_gate.py).
+"""STS01: section layout (AdaptiveSensing/evaluation/spatiotemporal/sections.py) and per-section scan gate
+(AdaptiveSensing/evaluation/spatiotemporal/scan_gate.py).
 
   * layout from the real ray table: 46 / 47 / 46 columns -> 1,564 / 1,598 / 1,564 rays, independent of the ray order
   * every section = the literal real-robot gate (real_eval_fixed.py) at its own rate, for all 125 rate combinations
@@ -18,9 +18,9 @@ import torch
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(__file__))
-from AdaptiveSensing.evaluation.scan_gate import ScanGate  # noqa: E402
-from AdaptiveSensing.evaluation.section_scan_gate import SectionScanGate  # noqa: E402
-from AdaptiveSensing.evaluation.sections import SectionLayout  # noqa: E402
+from AdaptiveSensing.evaluation.temporal.scan_gate import ScanGate  # noqa: E402
+from AdaptiveSensing.evaluation.spatiotemporal.scan_gate import SectionScanGate  # noqa: E402
+from AdaptiveSensing.evaluation.spatiotemporal.sections import SectionLayout  # noqa: E402
 from st_nav.sensors.ray_tables import RAY_ORDERS, grid_pattern  # noqa: E402
 from test_scan_gate import DT, native_scan_ticks, real_adaptive_gate, real_gate  # noqa: E402
 

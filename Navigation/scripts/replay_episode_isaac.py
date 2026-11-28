@@ -16,6 +16,9 @@ Not shown: wheel rotation and body pitch / roll (not recorded); the base is plac
 camera images at the world points where it was measured (held between acquisitions, so a stale scan stays where the
 scene was), coloured by range; projected with each camera's intrinsics / pose and depth-tested against the rendered
 depth (hidden points are not drawn). Overlay: scan acquired at this step / held, and its age. Output <episode>_isaac_lidar.mp4.
+Section-gated recordings (AdaptiveSensing STS, lidar.npz row_section_scan_index): the composite observation is
+drawn instead, each section's rays from the scan that section last accepted (at that scan's pose); overlay per section:
+ACQ (acquired at this step) or the age of the held section scan.
 """
 import argparse
 import math
@@ -226,6 +229,28 @@ def draw_points(cam, img, P, rng, px, depth_test=True):
     return len(idx)
 
 
+SECTIONED = "row_section_scan_index" in ep["lidar"]                  # section-gated recording (AdaptiveSensing STS)
+
+
+def section_lidar_state(r):
+    """Section-gated recording: the composite observation at row r (each section's rays from the scan that section
+    last accepted, at that scan's pose): (points, ranges, overlay line) or None."""
+    L = ep["lidar"]
+    P, R, parts = [], [], []
+    for s, (sc_i, nm) in enumerate(zip(L["row_section_scan_index"][r], L["section_names"])):
+        if sc_i < 0:
+            parts.append(f"{nm} -")
+            continue
+        sc = ED.lidar_scan(ep, int(sc_i))
+        m = (L["ray_section"] == s) & sc["hit"]
+        P.append(sc["points"][m]); R.append(sc["ranges"][m])
+        acq = int(L["scan_step"][sc_i]) == r
+        parts.append(f"{nm} ACQ" if acq else f"{nm} {float(T['t_sim'][r]) - sc['t_sim']:3.1f}s")
+    if not P:
+        return None
+    return np.concatenate(P), np.concatenate(R), "LiDAR sections (ACQ / held age): " + "  ".join(parts)
+
+
 def lidar_state(r):
     """Scan in the policy's observation at row r: (points, ranges, acquired at this step, age s) or None."""
     s = ED.scan_index(ep, r)
@@ -263,8 +288,14 @@ try:
         a, b = rgb(cam_c), rgb(cam_t)
         lid_line = []
         if args.lidar_points:
-            st = lidar_state(r)
-            if st is not None:
+            st = section_lidar_state(r) if SECTIONED else lidar_state(r)
+            if st is not None and SECTIONED:
+                P, rr, line = st
+                draw_points(cam_c, a, P, rr, args.point_px)
+                if args.lidar_views == "both":
+                    draw_points(cam_t, b, P, rr, max(args.point_px - 1, 1), depth_test=False)
+                lid_line = [line]
+            elif st is not None:
                 P, rr, fresh, age = st
                 draw_points(cam_c, a, P, rr, args.point_px)
                 if args.lidar_views == "both":

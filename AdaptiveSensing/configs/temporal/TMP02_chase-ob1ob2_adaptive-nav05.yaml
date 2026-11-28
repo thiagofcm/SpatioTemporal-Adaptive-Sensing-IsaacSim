@@ -14,8 +14,8 @@
 # The env section is NAV05's (scene, DR, sensor, reward) except num_envs; the trainer refuses to run if the settings
 # that define NAV05's input (sensor, image layout, normalizations, timing) differ from NAV05's training run.
 #
-# Resume a member: the same command + --resume auto (latest checkpoint; see AdaptiveSensing/scripts/train_temporal_ppo.py).
-# Train one sweep member:  bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/train_temporal_ppo.py --headless \
+# Resume a member: the same command + --resume auto (latest checkpoint; see AdaptiveSensing/scripts/temporal/train_temporal_ppo.py).
+# Train one sweep member:  bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/temporal/train_temporal_ppo.py --headless \
 #     --config AdaptiveSensing/configs/temporal/TMP02_chase-ob1ob2_adaptive-nav05.yaml --sweep_index <i>
 exp_id: TMP02_chase-ob1ob2_adaptive-nav05
 task: STNav-TB4-Corridor-Lidar3D-v0

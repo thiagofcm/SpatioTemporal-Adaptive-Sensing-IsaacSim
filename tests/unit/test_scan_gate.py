@@ -1,4 +1,4 @@
-"""FixedRateScanGate (AdaptiveSensing/evaluation/scan_gate.py) against a literal transcription of the real-robot gate
+"""FixedRateScanGate (AdaptiveSensing/evaluation/temporal/scan_gate.py) against a literal transcription of the real-robot gate
 (real_eval_fixed.py `_on_raw_scan`) on the Isaac Lab native timing: 4 Hz LiDAR held between 5 Hz control steps."""
 import os
 import sys
@@ -7,7 +7,7 @@ import torch
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from AdaptiveSensing.evaluation.scan_gate import FixedRateScanGate  # noqa: E402
+from AdaptiveSensing.evaluation.temporal.scan_gate import FixedRateScanGate  # noqa: E402
 
 DT = 0.01                  # physics step
 CTRL = 20                  # physics ticks per control step (5 Hz)
@@ -148,7 +148,7 @@ def real_adaptive_gate(scan_ticks_per_tick, actions, periods, reset_period):
 
 
 def test_set_rate_matches_real_adaptive_gate():
-    from AdaptiveSensing.evaluation.scan_gate import ScanGate
+    from AdaptiveSensing.evaluation.temporal.scan_gate import ScanGate
     periods = [500, 200, 100, 50, 25]                  # 0.2, 0.5, 1, 2, 4 Hz
     ticks = native_scan_ticks(350)
     g_rng = torch.Generator().manual_seed(0)
@@ -168,7 +168,7 @@ def test_set_rate_matches_real_adaptive_gate():
 
 def test_constant_rate_equals_fixed_gate():
     """set_rate with the rate in force never changes the schedule (the TMP01 fixed-rate gate)."""
-    from AdaptiveSensing.evaluation.scan_gate import ScanGate
+    from AdaptiveSensing.evaluation.temporal.scan_gate import ScanGate
     ticks = native_scan_ticks(350)
     for hz in (4, 2, 1, 0.5, 0.2):
         g = ScanGate(1, hz, DT)
@@ -184,7 +184,7 @@ def test_constant_rate_equals_fixed_gate():
 
 
 def test_rate_change_reanchors_and_reset_restores():
-    from AdaptiveSensing.evaluation.scan_gate import ScanGate
+    from AdaptiveSensing.evaluation.temporal.scan_gate import ScanGate
     g = ScanGate(2, 4, DT)
     g.reset(torch.tensor([0, 1]), torch.zeros(2, 1), torch.zeros(2))
     _, fwd = g.step(torch.zeros(2, 1), torch.tensor([0.4, 0.4]))           # both forward at tick 40

@@ -15,12 +15,12 @@ when nothing moves nearby and keeps it high near obstacles can save a large shar
 | Created | 2026-11-25 |
 | Git commit at creation | `0b4e5ad` (plus uncommitted M8 / TMP01 / TMP02 work) |
 | Config | `AdaptiveSensing/configs/temporal/TMP02_chase-ob1ob2_adaptive-nav05.yaml` (scene = NAV05's; env fast path on; 1024 envs x 256 steps = 262,144 transitions per iteration, 8 minibatches of 128 envs, 4 epochs, 200 M steps = 762 iterations; other PPO settings as the reference; sweep over `agent.frame_cost`) |
-| Trainer | `AdaptiveSensing/scripts/train_temporal_ppo.py` (`--sweep_index i`: one sweep member per process) |
+| Trainer | `AdaptiveSensing/scripts/temporal/train_temporal_ppo.py` (`--sweep_index i`: one sweep member per process) |
 | Navigation policy (frozen) | NAV05 `model_1499.pt` (as TMP01) |
 | Runs | `AdaptiveSensing/runs/temporal/TMP02_chase-ob1ob2_adaptive-nav05/<date>_ppo_lstm_n1024_s1_fc<cost>/` |
 | Reference equivalent | adaptive_sensor_policy@dc5b53f `AdaptiveFPS/scripts/train_adaptive_fps_ppo.py` + `envs/turtlebot_var_scan_rate.py` (native-LiDAR mode, OB1 + OB2 config); real robot Sim2Real `real_eval_adaptive.py` |
 
-**Sensing timing** (`AdaptiveSensing/training/temporal_sensing.py`). Env unchanged: native LiDAR 4 Hz (scans at the
+**Sensing timing** (`AdaptiveSensing/training/temporal/temporal_sensing.py`). Env unchanged: native LiDAR 4 Hz (scans at the
 5 Hz control instants), control 5 Hz. At every control instant t_k:
 1. the sensing policy acts on the held scan *before* the scan of t_k is gated, plus `fps_ratio = fps / 4`,
    `obs_age_ratio = clip(steps_since / 25, 0, 1)` and `frame_ratio = clip(frames / budget, 0, 1)`; the LSTM steps
@@ -53,9 +53,19 @@ ticks only; value loss on all ticks), minibatches split into env chunks with acc
 
 ## Commands
 
+Code (since 2026-11-26): `AdaptiveSensing/{scripts,training,evaluation}/temporal/` (moved unchanged from the top level of
+those folders after the TMP02 runs had finished; NAV05 loading in `AdaptiveSensing/common/nav_policy.py`). The
+spatiotemporal code is independent of it. Checked after the move: all 96 checkpoints of the six runs load; the fc0
+`model_00763` evaluation with the moved code equals the stored one (every episodes.csv column, trajectory.csv and
+steps.csv of all 100 episodes); `--resume` of a copy of that run restores the model bitwise (Adam 24,416 steps,
+episode counters continue) and stops ("nothing to do"); `tmp02_validation.py --fixed 1` = TMP01; temporal agent,
+update and wrapper bitwise equal to the pre-move code on CPU.
+
 ```bash
-bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/train_temporal_ppo.py --headless \
-    --config AdaptiveSensing/configs/temporal/TMP02_chase-ob1ob2_adaptive-nav05.yaml --sweep_index <i>
+bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/temporal/train_temporal_ppo.py --headless \
+    --config AdaptiveSensing/configs/temporal/TMP02_chase-ob1ob2_adaptive-nav05.yaml --sweep_index <i> [--resume auto]
+bin/isaacrun -g <gpu> -- python AdaptiveSensing/scripts/temporal/evaluate_adaptive.py --headless \
+    --checkpoint <run>/checkpoints/model_00763.pt
 bin/isaacrun -g <gpu> -- python tests/sim/tmp02_validation.py --headless --fixed <hz>     # vs TMP01 (4, 1, 0.5, 0.2)
 bin/isaacrun -g <gpu> -- python tests/sim/tmp02_validation.py --headless --fixed 2 \
     --compare_dir AdaptiveSensing/eval/temporal/TMP01_chase-ob1ob2_fixed-rate-nav05/reproducibility/fixed2Hz_reruns/rerun1_gpu1
@@ -99,7 +109,7 @@ identified. Details and outputs: TMP01 card, "Reproducibility note".
 
 ## Performance profiling (2026-11-25)
 
-`AdaptiveSensing/scripts/profile_temporal_rollout.py` (trainer's rollout code path, untrained policy, frame_cost 0;
+`AdaptiveSensing/scripts/temporal/profile_temporal_rollout.py` (trainer's rollout code path, untrained policy, frame_cost 0;
 one RTX A6000 per run, runs one after the other unless stated). Results: `profiling/profile_n<N>[_<tag>].json`,
 console output in `profiling/console/`.
 
@@ -186,7 +196,7 @@ rollout, 22.4 GB in the first update, 10.9 GB afterwards. Estimated training tim
 
 ## Frame-cost calibration on the fixed rates (2026-11-25)
 
-`AdaptiveSensing/scripts/frame_cost_calibration.py` on the TMP01 recordings (`ref_chase_c10`, 100 paired episodes per
+`AdaptiveSensing/scripts/temporal/frame_cost_calibration.py` on the TMP01 recordings (`ref_chase_c10`, 100 paired episodes per
 rate), no simulation: penalized return = NAV05 navigation return - frame_cost x charged acquisitions, charged =
 accepted_scans - 1 (TMP02 convention: reset scan free, scan accepted on the last control step charged, episode-end
 instant never gated). Output: `frame_cost_calibration/` (`fixed_rate_penalized_returns.csv` for costs 0, 0.025, 0.05,
@@ -240,7 +250,7 @@ iterations are for evaluation).
   `mean_obs_age_s`, `mean_reward_per_step`, `episodes`, `SPS`, `learning_rate`; `outcomes/*`; `rollout/*` (causal-tick
   fraction, selected / applied action shares); `losses/*`; `perf/*`.
 
-**Evaluation tables.** TMP02 evaluations use the reference schema of `AdaptiveSensing/evaluation/metrics.py`
+**Evaluation tables.** TMP02 evaluations use the reference schema of `AdaptiveSensing/evaluation/temporal/metrics.py`
 (`episodes.csv`, protocol `summary.csv`; adaptive_return with the policy's training frame cost by default; mean_fps =
 rate in force averaged over control steps, i.e. TemporalSensing's `fps_inforce_sum / length`), as the regenerated TMP01
 tables, so fixed-rate and adaptive rows are directly comparable.

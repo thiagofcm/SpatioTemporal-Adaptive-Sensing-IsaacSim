@@ -1,1 +1,1 @@
-"""AdaptiveSensing evaluation helpers (fixed-rate LiDAR scan gate)."""
+"""AdaptiveSensing evaluation code, one package per sensing approach: temporal/, spatiotemporal/ (independent)."""
