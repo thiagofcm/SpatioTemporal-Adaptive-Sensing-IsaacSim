@@ -58,15 +58,18 @@ X.apply_overrides(cfg, run_env, "env")
 sectioned = cfg.scene_name == "sectioned_corridor"
 if sectioned:                                                    # sec_c120 (Navigation/evaluation/sectioned_protocol.py)
     from Navigation.evaluation.sectioned_protocol import PROTOCOLS, default_protocol, layout_episodes, protocol_episodes
-    protocol = default_protocol(cfg.layout.to_layout_cfg())        # sec3_c120 (3 sections) / sec_c120 (4)
+    protocol = default_protocol(cfg.layout.to_layout_cfg())        # sec3p_c180 (3 sections) / sec_c120 (4)
     eps = protocol_episodes(cfg.layout.to_layout_cfg(), protocol)
     cfg.layout.episodes = layout_episodes(eps)
     n, timeout = len(eps), PROTOCOLS[protocol]["timeout_s"]
-    if int(cfg.lidar3d.cols) == 15:
-        from Navigation.training.dense.agent_cfg_dense import NavDenseCNNPPORunnerCfg as A
-    else:
-        from Navigation.training.sparse.agent_cfg_sparse import NavSparseCNNPPORunnerCfg as A
-    agent = A()
+    import importlib
+    AGENTS = {15: ("dense", "NavDenseCNNPPORunnerCfg"), 5: ("sparse", "NavSparseCNNPPORunnerCfg"),   # grid columns -> pipeline
+              4: ("sparse4", "NavSparse4CNNPPORunnerCfg"), 3: ("sparse3", "NavSparse3CNNPPORunnerCfg"),
+              2: ("sparse2", "NavSparse2CNNPPORunnerCfg")}
+    if int(cfg.lidar3d.cols) not in AGENTS:
+        raise SystemExit(f"no agent pipeline for a {cfg.lidar3d.cols}-column grid (known: {sorted(AGENTS)})")
+    mode, cls = AGENTS[int(cfg.lidar3d.cols)]
+    agent = getattr(importlib.import_module(f"Navigation.training.{mode}.agent_cfg_{mode}"), cls)()
 else:                                                            # ref_static_c10 / ref_chase_c10 (evaluate_3d.py)
     dynamic = cfg.scene_name != "corridor_static_random"
     protocol = "ref_chase_c10" if dynamic else "ref_static_c10"

@@ -73,6 +73,10 @@ LIDAR3D_PRESETS = {
     "r4_dense_15x10": {**_R4_COMMON, "cols": 15, "rows": 10, "placement": "endpoints"},
     # sparse: 5 x 10 = 50 rays, same rows as dense (identical elevations), 7.0 deg horizontal spacing
     "r4_sparse_5x10": {**_R4_COMMON, "cols": 5, "rows": 10, "placement": "endpoints"},
+    # spatial-resolution study (NAV22-NAV24): same rows / FoV, fewer columns (both FoV ends included)
+    "r4_sparse_4x10": {**_R4_COMMON, "cols": 4, "rows": 10, "placement": "endpoints"},   # 40 rays, 9.333 deg
+    "r4_sparse_3x10": {**_R4_COMMON, "cols": 3, "rows": 10, "placement": "endpoints"},   # 30 rays, 14.0 deg
+    "r4_sparse_2x10": {**_R4_COMMON, "cols": 2, "rows": 10, "placement": "endpoints"},   # 20 rays, 28.0 deg (FoV edges)
 }
 
 

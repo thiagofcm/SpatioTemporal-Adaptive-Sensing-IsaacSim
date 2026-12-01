@@ -13,7 +13,8 @@ episodes.csv (one row per episode, in this order)
     success               outcome == success
     outcome               success | collision | timeout (collision = the env's safety-violation termination, which
                           includes physical contact; the physical / safety distinction stays in metadata.json)
-    collision_type        nearest ground-truth surface at a collision: wall | obstacle; empty otherwise
+    collision_type        nearest ground-truth surface at a collision: wall | obstacle | pole (static poles of the
+                          sectioned corridor, world_geometry.json static_cylinders); empty otherwise
     n_steps               control steps of the episode
     adaptive_return       total sensing reward: nav_return - frame_cost * charged frames - budget penalty (charged
                           frames = episode_frame_count - 1; budget penalty once if episode_frame_count > budget)
@@ -63,7 +64,8 @@ def adaptive_return(nav_return, frame_count, frame_cost, budget, budget_penalty)
 
 def collision_type(ep_dir, footprint_radius):
     """(type, clearance) at the terminal state of an episode recording: nearest ground-truth surface among the walls
-    of its world_geometry.json and the active moving obstacles of obstacles.npz (the env's analytic geometry,
+    of its world_geometry.json, its static poles (static_cylinders, sectioned corridor) and the active moving obstacles
+    of obstacles.npz (the env's analytic geometry,
     st_nav.geometry.analytic2d). clearance = min distance - footprint radius (= trajectory.csv clearance_m)."""
     import torch
 
@@ -83,7 +85,14 @@ def collision_type(ep_dir, footprint_radius):
         circles = torch.tensor(np.stack([ob["x"][-1], ob["y"][-1], r], -1)[None], dtype=torch.float32)
         d_obs = float(circle_clearance(p, circles)[0])
     kind = "obstacle" if d_obs < d_wall else "wall"           # reference tie rule: wall unless the obstacle is nearer
-    return kind, min(d_wall, d_obs) - footprint_radius, last
+    poles = [c for c in geo.get("static_cylinders", []) if c.get("radius", 0) > 0]   # sectioned corridor (TMP03)
+    d_pole = float("inf")
+    if poles:
+        circles = torch.tensor([[[c["cx"], c["cy"], c["radius"]] for c in poles]], dtype=torch.float32)
+        d_pole = float(circle_clearance(p, circles)[0])
+        if d_pole < min(d_wall, d_obs):
+            kind = "pole"
+    return kind, min(d_wall, d_obs, d_pole) - footprint_radius, last
 
 
 def episode_row(ep_dir, *, episode, seed, policy_type, fixed_fps, mean_fps, env_outcome, n_steps, nav_return,

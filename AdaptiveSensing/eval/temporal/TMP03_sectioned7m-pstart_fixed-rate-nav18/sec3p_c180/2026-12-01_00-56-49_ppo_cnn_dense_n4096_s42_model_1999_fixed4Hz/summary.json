@@ -1,0 +1,178 @@
+{
+ "checkpoint": "Navigation/runs_3d/NAV18_sectioned7m-pstart_lidar3d-dense15x10_cnn/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42/model_1999.pt",
+ "checkpoint_sha256": "81303bf9376271e80fcad5244cfd4c781b5175c5713c94d356d29b41ecc4491e",
+ "checkpoint_iteration": 1999,
+ "protocol": "sec3p_c180",
+ "episodes": 180,
+ "timeout_s": 60.0,
+ "sensing": {
+  "requested_hz": 4.0,
+  "native_lidar_hz": 4.0,
+  "control_hz": 5.0,
+  "rays_per_scan": 150,
+  "measured_hz_pooled": 3.8997137316465054,
+  "measured_hz_mean_std": [
+   3.8063894444444446,
+   0.3805991249912903
+  ],
+  "native_hz_pooled": 3.8997137316465054,
+  "accepted_scans_total": 8626,
+  "native_scans_total": 8626,
+  "accepted_scans_per_episode_mean_std": [
+   47.922222222222224,
+   29.455136423523744
+  ],
+  "accepted_points_per_episode_mean_std": [
+   7188.333333333333,
+   4418.270463528561
+  ],
+  "interval_s_pooled_mean_std": [
+   0.25121951219512195,
+   0.08729526911304043
+  ],
+  "interval_s_min_max": [
+   0.2,
+   0.4
+  ],
+  "obs_age_s_mean": 0.04068927878843844,
+  "obs_age_s_max": 0.2
+ },
+ "success_rate": 0.9777777777777777,
+ "outcomes": {
+  "goal": 176,
+  "physical_collision": 0,
+  "safety_violation": 4,
+  "timeout": 0,
+  "running": 0
+ },
+ "rates": {
+  "goal": 0.9777777777777777,
+  "physical_collision": 0.0,
+  "safety_violation": 0.022222222222222223,
+  "timeout": 0.0
+ },
+ "return_mean_std": [
+  51.82824444444444,
+  18.685696749005704
+ ],
+ "distance_m_mean_std": [
+  2.5732666666666666,
+  1.61969930199679
+ ],
+ "duration_s_mean_std": [
+  12.03222222222222,
+  7.369551890157799
+ ],
+ "success_distance_m_mean_std": [
+  2.629244318181818,
+  1.5943082257574026
+ ],
+ "success_duration_s_mean_std": [
+  12.2875,
+  7.253076345749624
+ ],
+ "min_clearance_m_mean_min": [
+  0.16472722222222222,
+  0.0298
+ ],
+ "success_by_category": {
+  "A->A": [
+   30,
+   30
+  ],
+  "A->B": [
+   30,
+   30
+  ],
+  "B->A": [
+   30,
+   30
+  ],
+  "B->B": [
+   30,
+   30
+  ],
+  "P->A": [
+   29,
+   30
+  ],
+  "P->B": [
+   27,
+   30
+  ]
+ },
+ "success_by_group": {
+  "inter": [
+   60,
+   60
+  ],
+  "intra": [
+   60,
+   60
+  ],
+  "pole_start": [
+   56,
+   60
+  ]
+ },
+ "collision_types": {
+  "wall": 0,
+  "pole": 4,
+  "obstacle": 0
+ },
+ "checks": {
+  "layouts_as_protocol": true,
+  "max_start_placement_err_m": 2.603612756502116e-06,
+  "max_pole_placement_err_m": 2.3803710913483656e-07,
+  "checkpoint_loaded_exactly": true,
+  "policy_frozen": true,
+  "lidar_image_shape": [
+   1,
+   10,
+   15
+  ],
+  "sensing": {
+   "native_interval_violations": 0,
+   "native_intervals_ticks": [
+    20,
+    40
+   ],
+   "forward_ne_new_4hz": 0,
+   "gated_ne_native_4hz": 0,
+   "held_changed_without_forward": 0,
+   "nav_features_not_current": 0,
+   "forward_without_new_scan": 0,
+   "accepted_interval_not_multiple_of_native": 0,
+   "accepted_interval_below_period": 6283
+  }
+ },
+ "timing_s": {
+  "launch_and_setup": 14.1,
+  "episodes": 15.1,
+  "total": 31.7
+ },
+ "summary": {
+  "run_name": "2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42_model_1999_fixed4Hz",
+  "mean_fps": 4.0,
+  "n_episodes": 180,
+  "success_rate": 0.9777777777777777,
+  "mean_adaptive_return": 51.82824444444444,
+  "std_adaptive_return": 18.685696749005704,
+  "mean_nav_return": 51.82824444444444,
+  "std_nav_return": 18.685696749005704,
+  "mean_n_steps": 60.16111111111111,
+  "std_n_steps": 36.847759450789,
+  "mean_final_goal_distance_m": 0.23292833333333332,
+  "mean_distance_traveled_m": 2.5732666666666666,
+  "std_distance_traveled_m": 1.61969930199679,
+  "mean_frame_count": 48.94886363636363,
+  "std_frame_count": 28.97947351268332,
+  "n_success": 176,
+  "n_collision": 4,
+  "n_timeout": 0,
+  "policy_type": "fixed",
+  "frame_cost": 0.0,
+  "budget": 500
+ },
+ "tables_schema": "AdaptiveSensing/evaluation/temporal/metrics.py (reference schema)"
+}

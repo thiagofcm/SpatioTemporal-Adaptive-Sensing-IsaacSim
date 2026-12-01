@@ -239,6 +239,25 @@ Independent PPO policies on the sectioned corridor, one folder per mode (copies,
 Runs and evaluations use the 3D roots (`runs_3d/<ID>/`, `eval_3d/<ID>/<protocol>/`). Evaluation protocol `sec_c120`
 (`Navigation/evaluation/sectioned_protocol.py`): 12 structural configurations x 10 episodes, identical for both policies.
 
+## Spatial-resolution study (NAV22, NAV23, NAV24)
+
+Sparse 3D LiDAR with fewer columns, everything else as NAV19: the 7.0 m corridor with pole-section starts, 10 rows, the
+28° × 14° field of view, 4 Hz, entropy 0.005, no timeout penalty. Seeds 42 and 1000; evaluation `sec3p_c180`.
+Each resolution has its own preset (`LIDAR3D_PRESETS["r4_sparse_<k>x10"]`), sensor YAML
+(`configs_3d/sensors/lidar3d_r4_sparse_<k>x10.yaml`), encoder and agent configuration (`Navigation/training/sparse<k>/`),
+and training and evaluation scripts (`Navigation/scripts/sparse<k>/`). They are copies of the 5 × 10 sparse pipeline;
+the dense and sparse pipelines are unchanged.
+
+| ID | Grid | Rays | Horizontal spacing | Pole guaranteed hit within | Encoder (flatten → params) |
+|---|---|---|---|---|---|
+| NAV18 (reference) | 15 × 10 | 150 | 2.0° | 2.29 m | dense: 768 → 121,728 |
+| NAV19 (reference) | 5 × 10 | 50 | 7.0° | 0.65 m | 960 → 146,304 |
+| NAV23 | 4 × 10 | 40 | 9.33° | 0.49 m | 768 → 121,728 |
+| NAV22 | 3 × 10 | 30 | 14.0° | 0.33 m | 576 → 97,152 |
+| NAV24 | 2 × 10 | 20 | 28.0° (field-of-view edges only) | 0.16 m | 384 → 72,576 |
+
+`tests/sim/nav_checkpoint_sweep.py` selects the encoder from the number of columns: 15, 5, 4, 3 or 2.
+
 ## Configs
 
 Defaults live in the Isaac Lab configclasses registered with the config's Gym `task` (for navigation:
