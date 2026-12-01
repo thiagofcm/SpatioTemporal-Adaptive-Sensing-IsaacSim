@@ -1,0 +1,3 @@
+policy,checkpoint,episodes,success_rate,n_goal,n_physical_collision,n_safety_violation,n_timeout,return_mean,success_duration_s_mean,min_clearance_m_mean,min_clearance_m_min
+2026-11-29_16-31-58_ppo_cnn_sparse_n4096_s42_model_1200,Navigation/runs_3d/NAV09_sectioned_lidar3d-sparse5x10_cnn-ent0.001/2026-11-29_16-31-58_ppo_cnn_sparse_n4096_s42/model_1200.pt,120,0.0,0,0,15,105,9.4692,nan,0.1025925,0.0211
+2026-11-29_16-31-58_ppo_cnn_sparse_n4096_s42_model_1999,Navigation/runs_3d/NAV09_sectioned_lidar3d-sparse5x10_cnn-ent0.001/2026-11-29_16-31-58_ppo_cnn_sparse_n4096_s42/model_1999.pt,120,0.0,0,0,15,105,8.597041666666666,nan,0.09942166666666669,0.029

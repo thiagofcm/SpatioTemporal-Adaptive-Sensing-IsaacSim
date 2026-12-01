@@ -26,3 +26,15 @@ gym.register(
         "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cnn_cfg:CorridorNavCNNPPORunnerCfg",
     },
 )
+
+# Sectioned corridor (straight 6 m corridor, one predefined pole arrangement per episode; st_nav.scenes.sectioned_corridor)
+# with the same 3D LiDAR, image observations and CNN agent.
+gym.register(
+    id="STNav-TB4-SectionedCorridor-Lidar3D-v0",
+    entry_point=f"{__name__}.corridor_env:CorridorNavEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.sectioned_corridor_lidar3d_cfg:SectionedCorridorLidar3DEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cnn_cfg:CorridorNavCNNPPORunnerCfg",
+    },
+)

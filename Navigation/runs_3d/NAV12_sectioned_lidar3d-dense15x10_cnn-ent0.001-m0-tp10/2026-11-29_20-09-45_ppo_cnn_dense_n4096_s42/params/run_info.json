@@ -1,0 +1,25 @@
+{
+ "exp_id": "NAV12_sectioned_lidar3d-dense15x10_cnn-ent0.001-m0-tp10",
+ "task": "STNav-TB4-SectionedCorridor-Lidar3D-v0",
+ "run_name": "ppo_cnn_dense_n4096_s42",
+ "command": [
+  "Navigation/scripts/dense/train_dense_ppo.py",
+  "--headless",
+  "--config",
+  "Navigation/configs_3d/NAV12_sectioned_lidar3d-dense15x10_cnn-ent0.001-m0-tp10.yaml"
+ ],
+ "host": "ece-focus-xg01",
+ "cuda_visible_devices": "2",
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "31b229186721ecf7c595c14f6f02b406e81349e9",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "init_from": null,
+ "versions": {
+  "rsl-rl-lib": "5.0.1",
+  "torch": "2.7.0+cu128",
+  "isaaclab": "0.54.4"
+ }
+}

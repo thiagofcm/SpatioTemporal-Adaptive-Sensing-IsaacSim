@@ -1,0 +1,10 @@
+# Sensor selection snippet: existing 2D LiDAR (40 beams, 9 deg, 360 deg, 3.5 m, RPLIDAR mount, datasheet noise, 5 Hz).
+# Copy the `env:` entries into an experiment config; not an experiment itself. The 2D sensor uses the flat observation
+# (40 + 7) and the MLP agent: task STNav-TB4-Corridor-v0 (S-corridor scenes, Navigation/configs/ line). The sectioned
+# corridor env accepts it too (validated), but its registered task carries the CNN agent; a 2D sectioned experiment
+# needs a task / agent entry with the MLP runner (not added yet).
+env:
+  sensor: lidar2d
+  obs_layout: flat
+  lidar_noise: true
+  lidar_period_s: 0.2

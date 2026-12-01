@@ -140,6 +140,18 @@ class Lidar3DCfg:
                            noise=GaussianRangeNoiseCfg(sigma=float(self.noise_sigma), enabled=self.noise_type == "gaussian"))
 
 
+def apply_lidar3d_preset(cfg: Lidar3DCfg, name: str) -> Lidar3DCfg:
+    """Set the fields of a named preset (st_nav.sensors.ray_tables.LIDAR3D_PRESETS) on cfg (in place; returned).
+    Presets only use existing Lidar3DCfg fields, so a preset is equivalent to the same `lidar3d.<field>` overrides."""
+    from st_nav.sensors.ray_tables import LIDAR3D_PRESETS
+    if name not in LIDAR3D_PRESETS:
+        raise ValueError(f"unknown 3D LiDAR preset {name!r}; known: {sorted(LIDAR3D_PRESETS)}")
+    for k, v in LIDAR3D_PRESETS[name].items():
+        setattr(cfg, k, v)
+    cfg.azimuths_deg = cfg.elevations_deg = cfg.grid_row = cfg.grid_col = cfg.ray_table = None   # the grid is used
+    return cfg
+
+
 def load_ray_table(path: str):
     """Ray table file -> (azimuths_deg, elevations_deg, grid_row | None, grid_col | None). Columns / arrays:
     azimuth_deg, elevation_deg (sensor frame: x forward, y left, z up; azimuth CCW from +x, elevation up), optional

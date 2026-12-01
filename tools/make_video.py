@@ -50,7 +50,9 @@ def make_panel(ax, ep, lidar=True):
     V.draw_walls(ax, geo)
     V.draw_obstacle_paths(ax, geo, alpha=0.12)
     V.draw_goal(ax, meta)
-    V.setup_map(ax, geo, V.episode_title(meta) + (f"\nstart {meta['start']['index']}  " if "start" in meta else "\n") +
+    sub = (f"\nlayout {meta['layout_id']}  " if "layout_id" in meta else
+           f"\nstart {meta['start']['index']}  " if "index" in meta.get("start", {}) else "\n")
+    V.setup_map(ax, geo, V.episode_title(meta) + sub +
                 (f"OB active {meta['moving_obstacles']['active']}" if "moving_obstacles" in meta else ""), fontsize=8)
     is3d = ED.is_per_scan(ep)
     rays = LineCollection([], colors="tab:red", linewidths=0.6, alpha=0.55)

@@ -49,6 +49,9 @@ class EpisodeRecorder:
         self._orig_dones = u._get_dones
         u._get_dones = self._dones_hook
         self.walls0 = _np(c.walls)                                 # walls of every env's first episode
+        # static poles and structural layout of every env's first episode (sectioned corridor; None for other scenes)
+        self.poles0 = _np(c.pole_circles()) if hasattr(c, "pole_circles") else None
+        self.layout0 = c.layout_ids() if hasattr(c, "layout_ids") else None
         om = c.obs_model
         self.ob0 = None if om is None else {"active": om.active.cpu().numpy().copy(), "speed": _np(om.speed),
                                             "path_y": _np(om.path_y)}
@@ -159,14 +162,30 @@ class EpisodeRecorder:
     # ------------------------------------------------------------------ metadata
     def static_metadata(self, cfg) -> dict:
         u, c = self.u, self.corr
-        return build_static_metadata(cfg, c.cfg, c.lidar.cfg, c.scene_mod, u.step_dt, u.physics_dt, int(u.max_episode_length),
+        meta = build_static_metadata(cfg, c.cfg, c.lidar.cfg, c.scene_mod, u.step_dt, u.physics_dt, int(u.max_episode_length),
                                      bool(c.has_baffles), c.obs_model is not None, scan_period=u.scan_period)
+        if hasattr(c, "layout"):                                   # sectioned corridor: layout configuration, pole height
+            meta["layout"] = {"cfg": c.layout.to_dict(), "cfg_digest": c.layout.digest(), "frame": "env-local x = "
+                              f"corridor x - {c.layout.length / 2:g} m"}
+            meta["geometry_heights_m"]["pole"] = c.layout.pole_height
+            meta["terminations"]["clearance"] = "footprint clearance = distance to the nearest wall / pole - footprint radius"
+        return meta
 
     def geometry(self, e: int) -> dict:
         ob = None if self.ob0 is None else {"active": self.ob0["active"][e], "path_y": self.ob0["path_y"][e]}
-        return episode_geometry(self.corr.cfg.scene_name, self.walls0[e], self.corr.scene_mod, ob)
+        g = episode_geometry(self.corr.cfg.scene_name, self.walls0[e], self.corr.scene_mod, ob)
+        if self.poles0 is not None:
+            add_static_poles(g, self.poles0[e], self.corr)
+            g["layout_id"] = self.layout0[e]
+        return g
 
     def fixed_geometry(self) -> dict:
+        if hasattr(self.corr.scene_mod, "WALL_NAMES"):            # scenes with their own walls (sectioned corridor)
+            g = episode_geometry(self.corr.cfg.scene_name, self.walls0[0], self.corr.scene_mod)
+            g.pop("moving_obstacles")
+            add_static_poles(g, np.zeros((0, 3)), self.corr)
+            g["note"] = "fixed walls only; every episode_NNNN/world_geometry.json is the complete geometry of that episode"
+            return g
         return fixed_geometry(self.corr.cfg.scene_name)
 
     # ------------------------------------------------------------------ export
@@ -350,7 +369,8 @@ def build_static_metadata(cfg, scene_cfg, lidar_cfg, scene_mod, step_dt, physics
 def episode_geometry(scene_name, walls, scene_mod, ob=None) -> dict:
     """All walls of one episode (walls: (W, 5) [cx, cy, hx, hy, yaw]) + the moving-obstacle paths
     (ob: {"active": (K,), "path_y": (K,)} or None)."""
-    names = WALL_NAMES_FIXED + [f"Z{i + 1}" for i in range(len(walls) - len(WALL_NAMES_FIXED))]
+    names = getattr(scene_mod, "WALL_NAMES", None) or \
+        WALL_NAMES_FIXED + [f"Z{i + 1}" for i in range(len(walls) - len(WALL_NAMES_FIXED))]
     g = {"scene": scene_name, "arena_interior_half_m": SC.ARENA_INTERIOR_HALF,
          "walls": [{"name": nm, "cx": float(w[0]), "cy": float(w[1]), "length": float(2 * w[2]), "thickness": float(2 * w[3]),
                     "yaw": float(w[4])} for nm, w in zip(names, walls)], "moving_obstacles": []}
@@ -361,6 +381,16 @@ def episode_geometry(scene_name, walls, scene_mod, ob=None) -> dict:
             g["moving_obstacles"].append({"id": f"OB{j + 1}", "active": bool(ob["active"][j]), "radius": OBSTACLE_RADIUS,
                                           "path": [[o["start"][0], y], [o["end"][0], y + dy]],
                                           "reversal_start": list(o["reversal_start"]), "reversal_end": list(o["reversal_end"])})
+    return g
+
+
+def add_static_poles(g: dict, poles, corr) -> dict:
+    """Sectioned corridor: static poles (env-local [cx, cy, r], r = 0 parked) and the map extent."""
+    from st_nav.scenes import sectioned_corridor as SCOR
+    g.pop("arena_interior_half_m", None)
+    g["extent_m"] = SCOR.extent_env_local(corr.layout)
+    g["static_cylinders"] = [{"id": f"P{j + 1}", "cx": float(p[0]), "cy": float(p[1]), "radius": float(p[2]),
+                              "height": float(corr.layout.pole_height)} for j, p in enumerate(poles) if p[2] > 0]
     return g
 
 

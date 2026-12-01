@@ -56,3 +56,27 @@ def rpy_to_quat_wxyz(rpy_deg) -> tuple:
     r, p, y = (math.radians(a) / 2.0 for a in rpy_deg)
     cr, sr, cp, sp, cy, sy = math.cos(r), math.sin(r), math.cos(p), math.sin(p), math.cos(y), math.sin(y)
     return (cr * cp * cy + sr * sp * sy, sr * cp * cy - cr * sp * sy, cr * sp * cy + sr * cp * sy, cr * cp * sy - sr * sp * cy)
+
+
+# ------------------------------------------------------------------------------------------- named 3D LiDAR presets --
+# Field values of st_nav.sensors.lidar.Lidar3DCfg (apply with st_nav.sensors.lidar.apply_lidar3d_preset, or copy the
+# same keys as `env.lidar3d.<field>` overrides into an experiment YAML; Navigation/configs_3d/sensors/*.yaml).
+# All presets share the R4 mount (0, 0, 0.40) m pitched 6.75 deg down, the 28 x 14 deg FoV, 12 m range, Gaussian noise
+# sigma 1 cm and the 4 Hz period; they differ only in the ray grid.
+_R4_COMMON = {"h_fov_deg": (-14.0, 14.0), "v_fov_deg": (-7.0, 7.0), "ray_order": "row_major_top_left",
+              "mount_pos": (0.0, 0.0, 0.40), "mount_rpy_deg": (0.0, 6.75, 0.0), "range_max": 12.0, "range_min": 0.0,
+              "noise_type": "gaussian", "noise_sigma": 0.01, "period_s": 0.25, "include_floor": True}
+LIDAR3D_PRESETS = {
+    # NAV04 / NAV05 sensor: Mirrorcle raster approximation, 139 x 34 = 4726 rays at cell centres (0.201 x 0.412 deg)
+    "r4_139x34": {**_R4_COMMON, "cols": 139, "rows": 34, "placement": "cell_center"},
+    # dense: 15 x 10 = 150 rays, both FoV ends included: 2.0 deg horizontal, 1.556 deg vertical spacing
+    "r4_dense_15x10": {**_R4_COMMON, "cols": 15, "rows": 10, "placement": "endpoints"},
+    # sparse: 5 x 10 = 50 rays, same rows as dense (identical elevations), 7.0 deg horizontal spacing
+    "r4_sparse_5x10": {**_R4_COMMON, "cols": 5, "rows": 10, "placement": "endpoints"},
+}
+
+
+def lidar3d_preset_grid(name: str):
+    """(azimuths_deg, elevations_deg, grid_row, grid_col) of a named preset (no Isaac Lab needed)."""
+    p = LIDAR3D_PRESETS[name]
+    return grid_pattern(p["h_fov_deg"], p["v_fov_deg"], p["cols"], p["rows"], p["placement"], p["ray_order"])

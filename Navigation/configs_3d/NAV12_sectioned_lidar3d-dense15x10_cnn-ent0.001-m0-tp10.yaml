@@ -1,0 +1,91 @@
+# NAV12_sectioned_lidar3d-dense15x10_cnn-ent0.001-m0-tp10: = NAV10_sectioned_lidar3d-dense15x10_cnn-ent0.001-m0-tp20 with rewards.timeout_penalty 20.0 -> 10.0 (the only change; from scratch, safety_margin 0.0,
+# entropy_coef 0.001, everything else identical). Question: sensitivity of the outcome to the timeout-penalty size.
+#
+# NAV10_sectioned_lidar3d-dense15x10_cnn-ent0.001-m0-tp20: controlled experiment = NAV08_sectioned_lidar3d-dense15x10_cnn-ent0.001 with the termination margin removed and timeouts penalized
+# (question: does penalizing timeouts remove the slow, cautious driving that made most NAV08 episodes time out,
+# and does a zero margin (termination at physical contact) change how close the policy passes the poles?).
+# TWO CHANGES vs NAV08_sectioned_lidar3d-dense15x10_cnn-ent0.001: safety_margin 0.05 -> 0.0 (episodes end at physical contact, outcome physical_collision;
+# safety_violation no longer occurs), rewards.timeout_penalty 0.0 -> 20.0 (applied once on the timeout step; RSL-RL
+# still bootstraps the value at timeouts). Everything else is identical: environment, layouts, sensor, CNN, PPO
+# settings (entropy_coef 0.001), seed, iterations. Layout feasibility (layout.safety_margin) stays at 0.05.
+#
+# NAV08_sectioned_lidar3d-dense15x10_cnn-ent0.001: controlled experiment = NAV06_sectioned_lidar3d-dense15x10_cnn with the PPO entropy coefficient reduced from 0.005 to 0.001
+# (question: is the growth of the action std, which saturated the steering in NAV06, driven by the entropy bonus?).
+# EVERYTHING ELSE IS IDENTICAL to NAV06: environment, layouts, sensor, CNN, reward, PPO settings, seed, iterations.
+#
+# NAV06_sectioned_lidar3d-dense15x10_cnn: PPO from scratch with a new CNN on the dense 3D LiDAR (15 x 10 = 150 rays) in the sectioned corridor.
+#
+# Task: sectioned corridor (6 m: start | poles / empty | empty / poles | goal; zigzag / diagonal / triangle arrangements
+# with probability 1/3 each, mirror / reverse variants, section order 50/50; lateral start / goal and start yaw drawn
+# per episode). Sensor: R4 mount (0, 0, 0.40) m, pitch 6.75 deg, FoV 28 x 14 deg, 15 x 10 rays at both FoV ends,
+# 12 m, 1 cm Gaussian noise, 4 Hz (Navigation/configs_3d/sensors/lidar3d_r4_dense_15x10.yaml). Network:
+# Navigation/training/dense/ (DenseRangeEncoder -> 128 + 7 navigation features -> MLP 256-128).
+# Reference settings: NAV04 (3D LiDAR, CNN, trained from scratch): rewards, terminations, PPO hyper-parameters.
+# Deviations from NAV04 (required by the scene / sensor): scene and layout, episode_length_s 50 (6 m corridor),
+# goal_distance_norm 6.0 (max start-goal distance 5.23 m), sensor grid, image encoder, max_iterations 1500 (the CNN
+# agent default, as NAV05; NAV04 ran 500 iterations), no S-corridor start-pose / goal lists.
+# The dense (NAV06_sectioned_lidar3d-dense15x10_cnn) and sparse (NAV07_sectioned_lidar3d-sparse5x10_cnn) experiments differ only in the sensor grid and the encoder.
+#
+# Values equal to the defaults are listed on purpose: they pin the experiment.
+# Train:  bin/isaacrun -g <gpu> -- python Navigation/scripts/dense/train_dense_ppo.py --headless --config Navigation/configs_3d/NAV12_sectioned_lidar3d-dense15x10_cnn-ent0.001-m0-tp10.yaml
+exp_id: NAV12_sectioned_lidar3d-dense15x10_cnn-ent0.001-m0-tp10
+task: STNav-TB4-SectionedCorridor-Lidar3D-v0
+run_name: null                      # default: ppo_cnn_dense_n<num_envs>_s<seed>
+
+env:
+  scene.num_envs: 4096
+  scene.env_spacing: 8.0
+  episode_length_s: 50.0            # 250 control steps (5 Hz)
+  # ---- scene: sectioned corridor ----
+  scene_name: sectioned_corridor
+  wall_height: 0.6
+  layout.section_lengths: [0.8, 2.2, 2.2, 0.8]
+  layout.family_probs: [[zigzag, 0.3333333333333333], [diagonal, 0.3333333333333333], [triangle, 0.3333333333333333], [row, 0.0]]
+  layout.p_poles_first: 0.5
+  # ---- domain randomization: per-episode layout (above), lateral start / goal, start yaw ----
+  layout.start_x: 0.40
+  layout.start_y: [-0.30, 0.30]
+  layout.start_yaw_noise_deg: 10.0
+  layout.goal_x_from_end: 0.40
+  layout.goal_y: [-0.30, 0.30]
+  lidar_noise: true                 # 3D: Gaussian range noise (lidar3d.noise_type / noise_sigma)
+  # ---- sensor: dense 3D LiDAR, R4 mount ----
+  sensor: lidar3d
+  obs_layout: image
+  lidar3d.mount_pos: [0.0, 0.0, 0.40]
+  lidar3d.mount_rpy_deg: [0.0, 6.75, 0.0]
+  lidar3d.h_fov_deg: [-14.0, 14.0]
+  lidar3d.v_fov_deg: [-7.0, 7.0]
+  lidar3d.cols: 15
+  lidar3d.rows: 10
+  lidar3d.placement: endpoints
+  lidar3d.ray_order: row_major_top_left
+  lidar3d.range_max: 12.0
+  lidar3d.range_min: 0.0
+  lidar3d.noise_type: gaussian
+  lidar3d.noise_sigma: 0.01
+  lidar3d.period_s: 0.25
+  lidar3d.include_floor: true
+  # ---- observation / terminations (as NAV04, except goal_distance_norm) ----
+  goal_distance_norm: 6.0
+  goal_tolerance: 0.20
+  safety_margin: 0.0                # NAV08 / NAV09: 0.05 (change 1: terminate at physical contact)
+  # ---- reward (as NAV01 / NAV04 / NAV05) ----
+  rewards.progress_scale: 10.0
+  rewards.proximity_scale: 1.0
+  rewards.proximity_clearance: 0.15
+  rewards.time_penalty_per_s: 0.1
+  rewards.goal_reward: 30.0
+  rewards.collision_penalty: 30.0
+  rewards.timeout_penalty: 10.0     # NAV10 / NAV11: 20.0, NAV08 / NAV09: 0.0 (the only change vs NAV10 / NAV11)
+
+agent:
+  seed: 42
+  max_iterations: 2000
+  num_steps_per_env: 32
+  algorithm.learning_rate: 3.0e-4
+  algorithm.gamma: 0.99
+  algorithm.lam: 0.95
+  algorithm.entropy_coef: 0.001             # NAV06 / NAV07: 0.005 (the only change)
+
+sweep: {}

@@ -1,0 +1,22 @@
+# Sensor selection snippet: sparse 3D LiDAR: 5 x 10 = 50 rays, FoV ends included (7.0 deg horizontal, same elevations as dense).
+# Same values as st_nav.sensors.ray_tables.LIDAR3D_PRESETS['r4_sparse_5x10'] (python: apply_lidar3d_preset(cfg.lidar3d, 'r4_sparse_5x10')).
+# Copy the `env:` entries into an experiment config (Navigation/configs_3d/<ID>.yaml); not an experiment itself.
+# Works with STNav-TB4-Corridor-Lidar3D-v0 and STNav-TB4-SectionedCorridor-Lidar3D-v0 (image observation (1, rows, cols)).
+env:
+  sensor: lidar3d
+  obs_layout: image
+  lidar_noise: true
+  lidar3d.mount_pos: [0.0, 0.0, 0.4]
+  lidar3d.mount_rpy_deg: [0.0, 6.75, 0.0]
+  lidar3d.h_fov_deg: [-14.0, 14.0]
+  lidar3d.v_fov_deg: [-7.0, 7.0]
+  lidar3d.cols: 5
+  lidar3d.rows: 10
+  lidar3d.placement: endpoints
+  lidar3d.ray_order: row_major_top_left
+  lidar3d.range_max: 12.0
+  lidar3d.range_min: 0.0
+  lidar3d.noise_type: gaussian
+  lidar3d.noise_sigma: 0.01
+  lidar3d.period_s: 0.25
+  lidar3d.include_floor: true

@@ -1,0 +1,152 @@
+"""Scene runtime of `sectioned_corridor` (st_nav.scenes.sectioned_corridor): CorridorScene with fixed walls derived
+from the layout, a fixed pool of kinematic pole bodies, and per-episode layout / start / goal draws.
+
+Everything not listed here is the validated CorridorScene path (robot, command model, contact sensor, LiDAR, floor,
+episode seeds, resets, stepping).
+  * build_scene_cfg: + MAX_POLES kinematic cylinders P1..P4 (pole radius / height of the layout), tracked ray-caster
+    targets (their poses are re-read at every cast);
+  * _reset_start_goal: layout draw = st_nav.scenes.sectioned.geometry.sample_episodes(layout, episode_seed): a pure
+    function of the episode seed (crng, stream LAYOUT_STREAM), so a (seed, env, episode) always gives the same family,
+    variant, section order, poles, start and goal. Active poles are posed at (x, y, h/2); unused ones are parked at
+    the env origin, z = -2h (below the floor: no collision, never hit by the rays, which hit the floor first);
+    CorridorSceneCfg.start_poses (evaluation) still overrides the start;
+  * footprint_clearance: walls + active poles (+ moving obstacles if a subclass had any).
+Must be imported after the app is launched.
+"""
+from __future__ import annotations
+
+import torch
+
+import isaaclab.sim as sim_utils
+from isaaclab.assets import RigidObjectCfg
+from isaaclab.scene import InteractiveSceneCfg
+from isaaclab.sensors import MultiMeshRayCasterCfg
+
+from st_nav.envs.corridor_scene import CorridorScene
+from st_nav.geometry.analytic2d import circle_clearance, wall_clearance
+from st_nav.scenes import sectioned_corridor as SC
+from st_nav.scenes.sectioned.geometry import MAX_POLES, build_geometry, enumerate_keys, sample_episodes
+
+POLE_COLOR = (0.15, 0.15, 0.17)
+
+
+class SectionedCorridorScene(CorridorScene):
+
+    def _init_bank(self, cfg, device):
+        super()._init_bank(cfg, device)
+        self.layout = cfg.layout if cfg.layout is not None else SC.LAYOUT
+        self.wall_specs = tuple(SC.walls_env_local(self.layout))
+        self.x_offset = -self.layout.length / 2                       # corridor frame -> env-local
+        self.n_poles = MAX_POLES
+
+    def build_scene_cfg(self, scene_cfg: InteractiveSceneCfg | None = None) -> InteractiveSceneCfg:
+        sc = super().build_scene_cfg(scene_cfg)
+        L = self.layout
+        for i in range(self.n_poles):
+            setattr(sc, f"p{i + 1}", RigidObjectCfg(
+                prim_path=f"{{ENV_REGEX_NS}}/P{i + 1}",
+                spawn=sim_utils.CylinderCfg(
+                    radius=L.pole_radius, height=L.pole_height, axis="Z",
+                    rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True, disable_gravity=True),
+                    mass_props=sim_utils.MassPropertiesCfg(mass=5.0),
+                    collision_props=sim_utils.CollisionPropertiesCfg(),
+                    visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=POLE_COLOR)),
+                init_state=RigidObjectCfg.InitialStateCfg(pos=(0.0, 0.0, -2.0 * L.pole_height))))
+        self.lidar_cfg.targets = list(self.lidar_cfg.targets) + [
+            MultiMeshRayCasterCfg.RaycastTargetCfg(prim_expr=f"{{ENV_REGEX_NS}}/P{i + 1}", track_mesh_transforms=True)
+            for i in range(self.n_poles)]
+        sc.lidar = self.lidar_cfg.raycaster_cfg()
+        return sc
+
+    def attach(self, scene, sim):
+        n, dev = self.n, self.device
+        self.poles = torch.zeros(n, self.n_poles, 3, device=dev)       # env-local [x, y, r]; r = 0: parked
+        self.layout_family = torch.zeros(n, dtype=torch.long, device=dev)
+        self.layout_variant = torch.zeros(n, dtype=torch.long, device=dev)
+        self.layout_poles_first = torch.zeros(n, dtype=torch.bool, device=dev)
+        super().attach(scene, sim)
+        self.pole_bodies = [self.scene[f"p{i + 1}"] for i in range(self.n_poles)]
+        draw = sample_episodes(self.layout, torch.zeros(1, dtype=torch.int64, device=dev))
+        self.layout_families, self.layout_variants = draw["families"], draw["variants"]
+        self._forced = self._forced_episodes(self.cfg.layout_episodes) if self.cfg.layout_episodes else None
+
+    def _forced_episodes(self, episodes):
+        """Evaluation protocols: per-env fixed (layout_id, start x, y, yaw, goal x, y) in the corridor frame -> tensors in
+        the draw's format (env-local poles / start / goal)."""
+        if len(episodes) != self.n:
+            raise ValueError(f"layout_episodes: {len(episodes)} entries for {self.n} envs")
+        fam, var, first, poles, start, goal = [], [], [], [], [], []
+        for lid, sx, sy, syaw, gx, gy in episodes:
+            key = next((k for k in enumerate_keys(self.layout) if k.id == lid), None)
+            if key is None:
+                raise ValueError(f"layout_episodes: {lid!r} is not an active structural configuration")
+            fi = self.layout_families.index(key.family)
+            fam.append(fi)
+            var.append(self.layout_variants[fi].index(key.variant))
+            first.append(key.order == "poles_first")
+            g = build_geometry(key, self.layout).poles
+            p = torch.zeros(self.n_poles, 3)
+            p[:len(g)] = torch.tensor(g, dtype=torch.float32)
+            p[:len(g), 0] += self.x_offset
+            poles.append(p)
+            start.append((sx + self.x_offset, sy, syaw))
+            goal.append((gx + self.x_offset, gy))
+        dev = self.device
+        return {"family_index": torch.tensor(fam, device=dev), "variant_index": torch.tensor(var, device=dev),
+                "poles_first": torch.tensor(first, device=dev), "poles": torch.stack(poles).to(dev),
+                "start": torch.tensor(start, dtype=torch.float32, device=dev),
+                "goal": torch.tensor(goal, dtype=torch.float32, device=dev)}
+
+    def _reset_start_goal(self, env_ids: torch.Tensor):
+        L, k, dev = self.layout, len(env_ids), self.device
+        if self._forced is not None:                                   # evaluation protocol: fixed episode per env
+            draw = {key: v[env_ids].clone() for key, v in self._forced.items()}
+            draw["start"][:, 0] -= self.x_offset                       # back to the corridor frame (shifted below)
+            draw["goal"][:, 0] -= self.x_offset
+            draw["poles"][..., 0] = torch.where(draw["poles"][..., 2] > 0, draw["poles"][..., 0] - self.x_offset,
+                                                draw["poles"][..., 0])
+        else:
+            draw = sample_episodes(L, self.episode_seed[env_ids])
+        poles = draw["poles"]
+        act = poles[..., 2] > 0
+        poles[..., 0] = torch.where(act, poles[..., 0] + self.x_offset, torch.zeros_like(poles[..., 0]))
+        poles[..., 1] = torch.where(act, poles[..., 1], torch.zeros_like(poles[..., 1]))
+        self.poles[env_ids] = poles
+        self.layout_family[env_ids] = draw["family_index"]
+        self.layout_variant[env_ids] = draw["variant_index"]
+        self.layout_poles_first[env_ids] = draw["poles_first"]
+        start = draw["start"].clone()
+        start[:, 0] += self.x_offset
+        if self.cfg.start_poses is not None:                           # evaluation override (as CorridorScene)
+            start = torch.tensor(self.cfg.start_poses, dtype=torch.float32, device=dev)[env_ids]
+        self.start[env_ids] = start
+        goal = draw["goal"].clone()
+        goal[:, 0] += self.x_offset
+        self.goal[env_ids] = goal
+        org = self.origins[env_ids]
+        h = L.pole_height
+        quat = torch.zeros(k, 4, device=dev)
+        quat[:, 0] = 1.0
+        for i, body in enumerate(self.pole_bodies):
+            z = torch.where(act[:, i], torch.full((k,), h / 2, device=dev), torch.full((k,), -2.0 * h, device=dev))
+            pose = torch.cat([org[:, :2] + poles[:, i, :2], z[:, None], quat], 1)
+            body.write_root_pose_to_sim(pose, env_ids=env_ids)
+
+    def pole_circles(self) -> torch.Tensor:
+        """(N, MAX_POLES, 3) env-local [cx, cy, r] of the current episode's poles (r = 0: parked)."""
+        return self.poles
+
+    def layout_ids(self, env_ids=None) -> list:
+        """Structural configuration id per env (e.g. 'zigzag-mirror_poles_first')."""
+        ids = range(self.n) if env_ids is None else [int(i) for i in env_ids]
+        f, v, o = self.layout_family.tolist(), self.layout_variant.tolist(), self.layout_poles_first.tolist()
+        return [f"{self.layout_families[f[i]]}-{self.layout_variants[f[i]][v[i]]}_{'poles_first' if o[i] else 'poles_second'}"
+                for i in ids]
+
+    def footprint_clearance(self) -> torch.Tensor:
+        p, _ = self.robot_pose2d()
+        c = torch.minimum(wall_clearance(p, self.walls), circle_clearance(p, self.poles))
+        circ = self.obstacle_circles()
+        if circ is not None:
+            c = torch.minimum(c, circle_clearance(p, circ))
+        return c - self.cfg.footprint_radius

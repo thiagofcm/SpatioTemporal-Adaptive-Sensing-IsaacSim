@@ -1,0 +1,2 @@
+policy,checkpoint,episodes,success_rate,n_goal,n_physical_collision,n_safety_violation,n_timeout,return_mean,success_duration_s_mean,min_clearance_m_mean,min_clearance_m_min
+2026-11-23_16-56-10_ppo_cnn_n4096_s42_model_499,Navigation/runs_3d/NAV04_static_lidar3d-r4_cnn/2026-11-23_16-56-10_ppo_cnn_n4096_s42/model_499.pt,120,0.03333333333333333,4,0,116,0,-7.9342999999999995,26.55,0.03835416666666667,0.0169

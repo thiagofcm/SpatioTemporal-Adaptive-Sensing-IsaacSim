@@ -17,6 +17,8 @@ def draw_walls(ax, geometry: dict, alpha: float = 1.0, baffle_color="tab:orange"
         z = w.get("name", "").startswith("Z")
         ax.add_patch(Polygon(ED.wall_polygon(w), closed=True, fc=baffle_color if z else "0.45", ec="k", lw=0.3,
                              alpha=alpha * (0.85 if z else 1.0)))
+    for c in geometry.get("static_cylinders", []):              # static poles (sectioned corridor)
+        ax.add_patch(Circle((c["cx"], c["cy"]), c["radius"], fc="0.1", ec="k", lw=0.3, alpha=alpha))
 
 
 def draw_obstacle_paths(ax, geometry: dict, alpha=0.25):
@@ -27,8 +29,13 @@ def draw_obstacle_paths(ax, geometry: dict, alpha=0.25):
 
 
 def setup_map(ax, geometry: dict, title=None, fontsize=9):
-    h = geometry.get("arena_interior_half_m", 2.835) + 0.17
-    ax.set_xlim(-h, h); ax.set_ylim(-h, h); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+    if "extent_m" in geometry:                                  # non-square maps (sectioned corridor)
+        x0, x1, y0, y1 = geometry["extent_m"]
+        ax.set_xlim(x0 - 0.05, x1 + 0.05); ax.set_ylim(y0 - 0.05, y1 + 0.05)
+    else:
+        h = geometry.get("arena_interior_half_m", 2.835) + 0.17
+        ax.set_xlim(-h, h); ax.set_ylim(-h, h)
+    ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
     if title:
         ax.set_title(title, fontsize=fontsize)
 

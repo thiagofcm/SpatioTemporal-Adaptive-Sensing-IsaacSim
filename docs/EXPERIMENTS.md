@@ -170,6 +170,54 @@ bin/isaacrun -g <gpu> -- python Navigation/scripts/replay_episode_isaac.py --hea
 #    episode_0000_isaac_vs_recreation.mp4 (side by side, frames in sync)
 ```
 
+## Sectioned corridor (scene `sectioned_corridor`, task `STNav-TB4-SectionedCorridor-Lidar3D-v0`)
+
+A straight 6 m x 1.5 m corridor: start | poles or empty | empty or poles | goal (0.8 / 2.2 / 2.2 / 0.8 m). Each episode
+draws one predefined pole arrangement (zigzag, diagonal, triangle; row at probability 0) and the section order, keyed by
+the episode seed. Layout code (Kit-free): `source/st_nav/st_nav/scenes/sectioned/`; runtime:
+`st_nav/envs/sectioned_corridor_scene.py`; env config: `tasks/nav2d/sectioned_corridor_lidar3d_cfg.py` (8 m env spacing,
+goal-distance normalization 6, 50 s episodes).
+
+```bash
+python tools/sectioned_layouts.py                    # validate the templates -> Navigation/layouts/sectioned_v2/
+bin/isaacrun -g <gpu> -- python tests/sim/sectioned_corridor_validation.py --headless           # Isaac Lab integration checks
+bin/isaacrun -g <gpu> -- python tests/sim/sectioned_corridor_render.py --headless --enable_cameras   # RTX views of the env
+```
+
+## LiDAR selection
+
+| Sensor | Rays | Selection (`env:` overrides) | Observation |
+|---|---|---|---|
+| 2D LiDAR (40 beams, 3.5 m) | 40 | `Navigation/configs_3d/sensors/lidar2d.yaml` (`sensor: lidar2d`, `obs_layout: flat`) | flat 47 |
+| 3D, 139 x 34 (NAV04 / NAV05) | 4726 | `sensors/lidar3d_r4_139x34.yaml` (the 3D task default) | image (1, 34, 139) |
+| 3D dense, 15 x 10 | 150 | `sensors/lidar3d_r4_dense_15x10.yaml` | image (1, 10, 15) |
+| 3D sparse, 5 x 10 | 50 | `sensors/lidar3d_r4_sparse_5x10.yaml` | image (1, 10, 5) |
+
+The 3D presets differ only in the ray grid: same R4 mount, 28 x 14 deg FoV, 12 m, 1 cm Gaussian noise, 4 Hz. Dense and
+sparse place rays on both FoV ends and share the same 10 elevations; the 139 x 34 grid uses cell centres. The snippets
+list existing `lidar3d.*` fields only (no new config keys): copy them into an experiment's `env:` block. In Python:
+`st_nav.sensors.lidar.apply_lidar3d_preset(cfg.lidar3d, "r4_dense_15x10")`; definitions in
+`st_nav.sensors.ray_tables.LIDAR3D_PRESETS`. The CNN agent of the 3D tasks (three unpadded 3 x 3 stride-2 convolutions)
+needs at least 15 rows: the 10-row presets need a different encoder (not provided yet).
+
+```bash
+bin/isaacrun -g <gpu> -- python tests/sim/lidar3d_resolution_validation.py --headless --preset <preset>   # per preset
+python tools/compare_lidar_resolutions.py                                    # compare the presets at identical poses
+```
+
+## Dense / sparse navigation (NAV06, NAV07)
+
+Independent PPO policies on the sectioned corridor, one folder per mode (copies, no shared experiment code):
+
+| | Dense (NAV06) | Sparse (NAV07) |
+|---|---|---|
+| Config | `configs_3d/NAV06_sectioned_lidar3d-dense15x10_cnn.yaml` | `configs_3d/NAV07_sectioned_lidar3d-sparse5x10_cnn.yaml` |
+| Model / agent | `Navigation/training/dense/` | `Navigation/training/sparse/` |
+| Train / evaluate | `Navigation/scripts/dense/train_dense_ppo.py`, `evaluate_dense.py` | `Navigation/scripts/sparse/train_sparse_ppo.py`, `evaluate_sparse.py` |
+
+Runs and evaluations use the 3D roots (`runs_3d/<ID>/`, `eval_3d/<ID>/<protocol>/`). Evaluation protocol `sec_c120`
+(`Navigation/evaluation/sectioned_protocol.py`): 12 structural configurations x 10 episodes, identical for both policies.
+
 ## Configs
 
 Defaults live in the Isaac Lab configclasses registered with the config's Gym `task` (for navigation:

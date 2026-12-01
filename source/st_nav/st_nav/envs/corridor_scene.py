@@ -101,6 +101,11 @@ class CorridorSceneCfg:
     offsets_from_bank: bool = False         # True: Z offsets = the bank entry's own (reference seed) offsets, no resampling
     start_poses: tuple | None = None        # per-env (x, y, yaw) used at every reset instead of sampling
     fast_path: tuple = ()                   # performance items (FAST_PATH_ITEMS or "all"); () = original code path
+    # ---- scene-specific layout (sectioned_corridor: st_nav.scenes.sectioned.config.LayoutCfg); None = scene default ----
+    layout: object = None
+    # evaluation (sectioned_corridor): per-env fixed episode (layout_id, start_x, start_y, start_yaw, goal_x, goal_y),
+    # corridor frame, used at every reset instead of the layout draw; None = training behaviour
+    layout_episodes: tuple | None = None
 
 
 class CorridorScene:
@@ -136,6 +141,7 @@ class CorridorScene:
         self.gen.manual_seed(cfg.seed)
         n = self.n
         self.scene_mod = get_scene(cfg.scene_name)
+        self.wall_specs = tuple(self.scene_mod.WALLS)               # static walls (subclasses may derive them from a layout)
         self.has_baffles = bool(self.scene_mod.HAS_BAFFLES)
         if cfg.obstacle_radius_dr:
             raise NotImplementedError("obstacle_radius_dr: the ray caster bakes mesh sizes at start-up")
@@ -166,7 +172,7 @@ class CorridorScene:
                                         physics_material=sim_utils.RigidBodyMaterialCfg(
                                             static_friction=GROUND_FRICTION, dynamic_friction=GROUND_FRICTION))
         sc.robot = TB4_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
-        boxes = [(w[0], w[1], w[2], S.WALL_THICKNESS, cfg.wall_height, w[3]) for w in self.scene_mod.WALLS]
+        boxes = [(w[0], w[1], w[2], S.WALL_THICKNESS, cfg.wall_height, w[3]) for w in self.wall_specs]
         sc.walls = AssetBaseCfg(
             prim_path="{ENV_REGEX_NS}/Walls", spawn=StaticPrimitiveGroupCfg(boxes=boxes, cylinders=[]))
         for i in range(4 if self.has_baffles else 0):
@@ -246,9 +252,9 @@ class CorridorScene:
             self.cm.enable_constant_cache()
         crng.set_key_cache("rng_key_cache" in self.fast)
         self.origins = self.scene.env_origins
-        self.fixed_walls = walls_from_specs(self.scene_mod.WALLS, device=device)     # (10, 5) [cx, cy, hx, hy, yaw]
-        self.walls = torch.zeros(n, len(self.scene_mod.WALLS) + (4 if self.has_baffles else 0), 5, device=device)
-        self.walls[:, :len(self.scene_mod.WALLS)] = self.fixed_walls
+        self.fixed_walls = walls_from_specs(self.wall_specs, device=device)          # (10, 5) [cx, cy, hx, hy, yaw]
+        self.walls = torch.zeros(n, len(self.wall_specs) + (4 if self.has_baffles else 0), 5, device=device)
+        self.walls[:, :len(self.wall_specs)] = self.fixed_walls
         # per-episode random seeds (counter-based, st_nav.crng): episode seed = f(base seed, env index, episode number of
         # that env), so an episode's obstacle motion and LiDAR noise never depend on other envs' resets or terminations
         self.env_index = torch.arange(n, device=device, dtype=torch.int64)
@@ -297,13 +303,7 @@ class CorridorScene:
         if self.has_baffles:
             self._reset_baffles(env_ids)
         org = self.origins[env_ids]
-        if self.cfg.start_poses is not None:
-            sp = (self._start_poses_t if self._start_poses_t is not None
-                  else torch.tensor(self.cfg.start_poses, dtype=torch.float32, device=self.device))
-            self.start[env_ids] = sp[env_ids]
-        else:
-            self.start[env_ids] = S.sample_start(k, self.cfg.start_pose_dr, self.device, self.gen, cache=self._consts)
-        self.goal[env_ids] = S.sample_goal(k, self.cfg.goals, self.device, self.gen, cache=self._consts)
+        self._reset_start_goal(env_ids)
         if self.obs_model is not None:                             # after the start / goal draws (reference order)
             self.obs_model.reset(env_ids, self.obstacle_seed[env_ids])
             self._write_obstacle_poses(env_ids)
@@ -319,6 +319,17 @@ class CorridorScene:
         self.cm.reset(env_ids)
         self.sim_time[env_ids] = 0.0
         self.scene.reset(env_ids)
+
+    def _reset_start_goal(self, env_ids: torch.Tensor):
+        """Start pose and goal of the new episodes (subclasses with their own layout override this)."""
+        k = len(env_ids)
+        if self.cfg.start_poses is not None:
+            sp = (self._start_poses_t if self._start_poses_t is not None
+                  else torch.tensor(self.cfg.start_poses, dtype=torch.float32, device=self.device))
+            self.start[env_ids] = sp[env_ids]
+        else:
+            self.start[env_ids] = S.sample_start(k, self.cfg.start_pose_dr, self.device, self.gen, cache=self._consts)
+        self.goal[env_ids] = S.sample_goal(k, self.cfg.goals, self.device, self.gen, cache=self._consts)
 
     def _reset_baffles(self, env_ids: torch.Tensor):
         k = len(env_ids)

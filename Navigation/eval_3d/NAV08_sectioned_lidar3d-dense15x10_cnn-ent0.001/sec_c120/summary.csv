@@ -1,0 +1,3 @@
+policy,checkpoint,episodes,success_rate,n_goal,n_physical_collision,n_safety_violation,n_timeout,return_mean,success_duration_s_mean,min_clearance_m_mean,min_clearance_m_min
+2026-11-29_16-31-38_ppo_cnn_dense_n4096_s42_model_1200,Navigation/runs_3d/NAV08_sectioned_lidar3d-dense15x10_cnn-ent0.001/2026-11-29_16-31-38_ppo_cnn_dense_n4096_s42/model_1200.pt,120,0.39166666666666666,47,0,9,64,41.303308333333334,34.03404255319149,0.08531416666666666,0.015
+2026-11-29_16-31-38_ppo_cnn_dense_n4096_s42_model_1999,Navigation/runs_3d/NAV08_sectioned_lidar3d-dense15x10_cnn-ent0.001/2026-11-29_16-31-38_ppo_cnn_dense_n4096_s42/model_1999.pt,120,0.525,63,0,7,50,48.279758333333334,30.977777777777778,0.0897425,0.0334

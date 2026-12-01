@@ -100,6 +100,10 @@ for i, w in enumerate(geo["walls"]):
     c = sim_utils.CuboidCfg(size=(w["length"], w["thickness"], h), visual_material=sim_utils.PreviewSurfaceCfg(
         diffuse_color=(0.92, 0.55, 0.18) if baffle else (0.78, 0.78, 0.80), roughness=0.7))
     c.func(f"/World/walls/w{i:02d}", c, translation=(w["cx"], w["cy"], h / 2), orientation=yaw_quat(w["yaw"]))
+for i, c in enumerate(geo.get("static_cylinders", [])):          # static poles (sectioned corridor)
+    pc = sim_utils.CylinderCfg(radius=float(c["radius"]), height=float(c["height"]), axis="Z",
+                               visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.15, 0.15, 0.17), roughness=0.5))
+    pc.func(f"/World/poles/p{i:02d}", pc, translation=(c["cx"], c["cy"], float(c["height"]) / 2))
 g = meta["goal"]
 gc = sim_utils.CylinderCfg(radius=float(meta["terminations"]["goal_tolerance_m"]), height=0.004, axis="Z",
                            visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(0.1, 0.75, 0.25), opacity=0.8))
@@ -163,7 +167,12 @@ def heading_smoothed(tau=1.2):
 HEAD = heading_smoothed()
 tt = lambda v: torch.tensor([v], dtype=torch.float32, device=dev)  # noqa: E731
 half = float(geo.get("arena_interior_half_m", 2.835))
-cam_t.set_world_poses_from_view(tt([0.0, -0.9, 7.4]), tt([0.0, 0.0, 0.0]))
+if "extent_m" in geo:                                             # elongated map (sectioned corridor): fit its length
+    ex = geo["extent_m"]
+    cx_, span = (ex[0] + ex[1]) / 2, ex[1] - ex[0]
+    cam_t.set_world_poses_from_view(tt([cx_, (ex[2] + ex[3]) / 2 - 0.12 * span, 0.95 * span]), tt([cx_, (ex[2] + ex[3]) / 2, 0.0]))
+else:
+    cam_t.set_world_poses_from_view(tt([0.0, -0.9, 7.4]), tt([0.0, 0.0, 0.0]))
 
 
 def place(k):

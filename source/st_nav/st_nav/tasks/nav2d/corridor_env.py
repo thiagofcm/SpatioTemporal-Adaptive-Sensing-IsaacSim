@@ -15,6 +15,7 @@ Rewards and terminations use ground-truth geometry only (footprint clearance, go
 """
 from __future__ import annotations
 
+import importlib
 import math
 
 import torch
@@ -23,6 +24,7 @@ from isaaclab.envs import DirectRLEnv
 from isaaclab.utils.math import euler_xyz_from_quat
 
 from st_nav.envs.corridor_scene import CorridorScene, CorridorSceneCfg
+from st_nav.scenes import get_scene
 from st_nav.tasks.nav2d.corridor_env_cfg import CorridorNavEnvCfg
 
 # outcome codes (per env, set on the step an episode ends)
@@ -72,7 +74,15 @@ class CorridorNavEnv(DirectRLEnv):
             cfg.observation_space = 7                               # the "policy" group; the image is the "lidar" group
         elif cfg.obs_layout != "flat":
             raise ValueError(f"unknown obs_layout {cfg.obs_layout!r} (flat | image)")
-        self.corr = CorridorScene.deferred(scfg, cfg.sim.device)
+        scene_cls = CorridorScene                                   # scene runtime: CorridorScene unless the scene names one
+        runtime = getattr(get_scene(cfg.scene_name), "RUNTIME", None)
+        if runtime is not None:
+            mod, name = runtime.split(":")
+            scene_cls = getattr(importlib.import_module(mod), name)
+        if getattr(cfg, "layout", None) is not None:                # scene-specific layout (sectioned corridor)
+            scfg.layout = cfg.layout.to_layout_cfg()
+            scfg.layout_episodes = getattr(cfg.layout, "episodes", None)   # evaluation protocols (None: sampled)
+        self.corr = scene_cls.deferred(scfg, cfg.sim.device)
         self.corr.build_scene_cfg(cfg.scene)
         super().__init__(cfg, render_mode, **kwargs)
         self.corr.attach(self.scene, self.sim)
