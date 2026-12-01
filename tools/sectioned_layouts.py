@@ -3,7 +3,9 @@
 pole-arrangement variant in both section orders), check the per-episode sampler, draw the gallery and write the report.
 Kit-free (numpy, scipy, torch CPU, matplotlib); no simulator.
 
-    python tools/sectioned_layouts.py [--out Navigation/layouts/sectioned_v2]
+    python tools/sectioned_layouts.py [--out Navigation/layouts/sectioned_v2]          # 4-section corridor (NAV06-NAV13)
+    python tools/sectioned_layouts.py --section_lengths 2.4 2.2 2.4 --out Navigation/layouts/sectioned_v3
+                                                                                       # empty A | poles | empty B
 
 Output: <out>/layouts.json (configuration + digest, one record per structural configuration, sampler check),
 <out>/gallery/<family>.png (every variant, both orders, same scale), <out>/gallery/overview.png, <out>/README.md.
@@ -27,7 +29,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import torch  # noqa: E402
 from matplotlib.patches import Circle, FancyBboxPatch, Rectangle  # noqa: E402
 
-from st_nav.scenes.sectioned.config import ORDERS, LayoutCfg  # noqa: E402
+from st_nav.scenes.sectioned.config import LayoutCfg  # noqa: E402
 from st_nav.scenes.sectioned.geometry import (LayoutKey, build_geometry, enumerate_keys, episode_key,  # noqa: E402
                                               key_probabilities, sample_episodes)
 from st_nav.scenes.sectioned.templates import FAMILIES, all_variants  # noqa: E402
@@ -52,8 +54,11 @@ def draw(ax, cfg: LayoutCfg, rec: dict):
     for p in g.poles:
         ax.add_patch(Circle(p[:2], rho, color=COL["infl"], alpha=0.35, lw=0, zorder=1)).set_clip_path(interior)
         ax.add_patch(Circle(p[:2], p[2], color=COL["pole"], zorder=5))
-    names = ["start", "poles" if rec["order"] == "poles_first" else "empty",
-             "empty" if rec["order"] == "poles_first" else "poles", "goal"]
+    if len(cfg.section_lengths) == 3:
+        names = ["empty A", "poles", "empty B"]
+    else:
+        names = ["start", "poles" if rec["order"] == "poles_first" else "empty",
+                 "empty" if rec["order"] == "poles_first" else "poles", "goal"]
     for k, (x0, x1) in enumerate(cfg.section_bounds):
         if k:
             ax.plot([x0, x0], [-W / 2, W / 2], ":", color=COL["muted"], lw=0.8, zorder=2)
@@ -78,7 +83,8 @@ def draw(ax, cfg: LayoutCfg, rec: dict):
             ax.plot([x0, x1], [cx["axial_best_y"]] * 2, ":", color=COL["lane"], lw=1.3, zorder=7)
         yb = -W / 2 - th - 0.10
         a, b = cx["pole_zone"]
-        ax.add_patch(Rectangle((cfg.section_bounds[1][0], yb), cfg.section_bounds[2][1] - cfg.section_bounds[1][0], 0.06,
+        z0 = cfg.section_bounds[0 if len(cfg.section_lengths) == 3 else 1][0]
+        ax.add_patch(Rectangle((z0, yb), cfg.section_bounds[2][1] - z0, 0.06,
                                color=COL["zone_free"], lw=0))
         ax.add_patch(Rectangle((a, yb), b - a, 0.06, color=COL["zone_pole"], lw=0))
     ax.set_xlim(-th - 0.05, L + th + 0.05)
@@ -174,7 +180,9 @@ def write_report(out, cfg, doc):
                      f"{m['pole_extra_length'] * 100:.1f} | {m['bottleneck_margin'] * 100:+.1f} | {m['tortuosity']:.3f} |")
     act = [r for r in recs if r["active"]]
     sc = doc["sampler_check"]
-    lines += ["", f"Structural configurations: {len(recs)} enumerated ({len(recs) // 2} distinct arrangements x 2 orders), "
+    no = len(cfg.orders)
+    lines += ["", f"Structural configurations: {len(recs)} enumerated ({len(recs) // no} distinct arrangements x {no} "
+              f"section order(s)), "
               f"{sum(r['valid'] for r in recs)} valid, {sum(r['valid'] and r['metrics']['meets_requirements'] for r in recs)} "
               f"meet every requirement; {len(act)} active (probability > 0).", "",
               f"Sampler check ({sc['n']} episode seeds): deterministic = {sc['deterministic']}, max |frequency - "
@@ -187,21 +195,24 @@ def write_report(out, cfg, doc):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=os.path.join(ROOT, "Navigation", "layouts", "sectioned_v2"))
+    ap.add_argument("--section_lengths", type=float, nargs="+", default=None,
+                    help="3 (empty A, poles, empty B) or 4 values; default: LayoutCfg (4-section corridor)")
     a = ap.parse_args()
-    cfg = LayoutCfg()
+    cfg = LayoutCfg() if a.section_lengths is None else LayoutCfg(section_lengths=tuple(a.section_lengths))
     os.makedirs(os.path.join(a.out, "gallery"), exist_ok=True)
     recs = []
     for f, v, _ in all_variants():
-        for o in ORDERS:
+        for o in cfg.orders:
             recs.append(validate(build_geometry(LayoutKey(o, f, v), cfg)))
             print(recs[-1]["id"], recs[-1]["valid"], recs[-1].get("metrics", {}).get("meets_requirements"), flush=True)
     probs = dict(cfg.family_probs)
     for f in FAMILIES:
         rs = [r for r in recs if r["family"] == f]
         page(cfg, rs, os.path.join(a.out, "gallery", f"{f}.png"),
-             f"{f}: {len(rs) // 2} distinct variant(s) x 2 section orders   (P(family) = {probs.get(f, 0):.3f})")
-    over = [r for r in recs if r["order"] == "poles_first" and r["variant"] == "base"]
-    page(cfg, over, os.path.join(a.out, "gallery", "overview.png"), "All pole families (base variant, poles first)")
+             f"{f}: {len(rs) // len(cfg.orders)} distinct variant(s) x {len(cfg.orders)} section order(s)   "
+             f"(P(family) = {probs.get(f, 0):.3f})")
+    over = [r for r in recs if r["order"] == cfg.orders[0] and r["variant"] == "base"]
+    page(cfg, over, os.path.join(a.out, "gallery", "overview.png"), f"All pole families (base variant, {cfg.orders[0]})")
     sc = sampler_check(cfg)
     active = {k.id for k in enumerate_keys(cfg)}
     doc = {"format": "st_nav.sectioned_layouts/2", "cfg": cfg.to_dict(), "cfg_digest": cfg.digest(),

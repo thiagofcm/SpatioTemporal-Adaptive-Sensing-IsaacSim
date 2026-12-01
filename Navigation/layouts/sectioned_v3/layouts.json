@@ -1,0 +1,611 @@
+{
+ "format": "st_nav.sectioned_layouts/2",
+ "cfg": {
+  "section_lengths": [
+   2.4,
+   2.2,
+   2.4
+  ],
+  "width": 1.5,
+  "wall_thickness": 0.15,
+  "wall_height": 0.6,
+  "footprint_radius": 0.177,
+  "safety_margin": 0.05,
+  "pole_radius": 0.04,
+  "pole_height": 0.6,
+  "family_probs": [
+   [
+    "zigzag",
+    0.3333333333333333
+   ],
+   [
+    "diagonal",
+    0.3333333333333333
+   ],
+   [
+    "triangle",
+    0.3333333333333333
+   ],
+   [
+    "row",
+    0.0
+   ]
+  ],
+  "p_poles_first": 0.5,
+  "start_x": 0.4,
+  "start_y": [
+   -0.3,
+   0.3
+  ],
+  "start_yaw_noise_deg": 10.0,
+  "goal_x_from_end": 0.4,
+  "goal_y": [
+   -0.3,
+   0.3
+  ],
+  "goal_tolerance": 0.2,
+  "region_margin": 0.05,
+  "grid_resolution": 0.01,
+  "segment_step": 0.005,
+  "fabrication_min_gap": 0.03,
+  "min_pole_deviation": 0.1,
+  "lidar_hfov_deg": 28.0,
+  "lidar_range": 12.0,
+  "dense_columns": 15,
+  "sparse_columns": 5
+ },
+ "cfg_digest": "f9aeb8b7700d",
+ "templates": {
+  "zigzag": {
+   "points": [
+    [
+     -0.825,
+     0.39
+    ],
+    [
+     -0.275,
+     -0.1
+    ],
+    [
+     0.275,
+     0.1
+    ],
+    [
+     0.825,
+     -0.39
+    ]
+   ],
+   "transforms": [
+    "base",
+    "mirror",
+    "reverse"
+   ]
+  },
+  "diagonal": {
+   "points": [
+    [
+     -0.9,
+     -0.39
+    ],
+    [
+     -0.3,
+     -0.13
+    ],
+    [
+     0.3,
+     0.13
+    ],
+    [
+     0.9,
+     0.39
+    ]
+   ],
+   "transforms": [
+    "base",
+    "mirror",
+    "reverse"
+   ]
+  },
+  "triangle": {
+   "points": [
+    [
+     -0.3,
+     0.0
+    ],
+    [
+     0.3,
+     0.39
+    ],
+    [
+     0.3,
+     -0.39
+    ]
+   ],
+   "transforms": [
+    "base",
+    "mirror",
+    "reverse"
+   ]
+  },
+  "row": {
+   "points": [
+    [
+     0.0,
+     0.13
+    ],
+    [
+     0.0,
+     -0.13
+    ]
+   ],
+   "transforms": [
+    "base",
+    "mirror",
+    "reverse"
+   ]
+  }
+ },
+ "records": [
+  {
+   "id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "n_poles": 4,
+   "poles": [
+    [
+     2.675,
+     0.39,
+     0.04
+    ],
+    [
+     3.225,
+     -0.1,
+     0.04
+    ],
+    [
+     3.775,
+     0.1,
+     0.04
+    ],
+    [
+     4.325,
+     -0.39,
+     0.04
+    ]
+   ],
+   "valid": true,
+   "reasons": [],
+   "warnings": [],
+   "min_gap_m": {
+    "closed": 0.32,
+    "ambiguous": null,
+    "open": 0.5052
+   },
+   "metrics": {
+    "path_length": 6.2657,
+    "tortuosity": 1.0106,
+    "walls_only_path_length": 6.2,
+    "bottleneck_margin": 0.0706,
+    "straight_margin": -0.0199,
+    "straight_angle_deg": 11.6425,
+    "axial_lane_width": 0.0,
+    "bypass_margin": -0.0793,
+    "interfering_poles": 2,
+    "centerline_blocking_poles": 2,
+    "pole_extra_length": 0.0657,
+    "pole_deviation": 0.3847,
+    "pole_zone": [
+     2.635,
+     4.365
+    ],
+    "n_dense_never": 1,
+    "n_sparse_never": 4,
+    "criteria": {
+     "no_straight_traversal": true,
+     "no_lateral_bypass": true,
+     "poles_require_deviation": true
+    },
+    "meets_requirements": true
+   },
+   "active": true,
+   "probability": 0.16666666666666666
+  },
+  {
+   "id": "zigzag-mirror_poles_middle",
+   "family": "zigzag",
+   "variant": "mirror",
+   "order": "poles_middle",
+   "n_poles": 4,
+   "poles": [
+    [
+     2.675,
+     -0.39,
+     0.04
+    ],
+    [
+     3.225,
+     0.1,
+     0.04
+    ],
+    [
+     3.775,
+     -0.1,
+     0.04
+    ],
+    [
+     4.325,
+     0.39,
+     0.04
+    ]
+   ],
+   "valid": true,
+   "reasons": [],
+   "warnings": [],
+   "min_gap_m": {
+    "closed": 0.32,
+    "ambiguous": null,
+    "open": 0.5052
+   },
+   "metrics": {
+    "path_length": 6.2727,
+    "tortuosity": 1.0117,
+    "walls_only_path_length": 6.2,
+    "bottleneck_margin": 0.0706,
+    "straight_margin": -0.0199,
+    "straight_angle_deg": -11.6425,
+    "axial_lane_width": 0.0,
+    "bypass_margin": -0.0793,
+    "interfering_poles": 2,
+    "centerline_blocking_poles": 2,
+    "pole_extra_length": 0.0727,
+    "pole_deviation": 0.3844,
+    "pole_zone": [
+     2.635,
+     4.365
+    ],
+    "n_dense_never": 1,
+    "n_sparse_never": 4,
+    "criteria": {
+     "no_straight_traversal": true,
+     "no_lateral_bypass": true,
+     "poles_require_deviation": true
+    },
+    "meets_requirements": true
+   },
+   "active": true,
+   "probability": 0.16666666666666666
+  },
+  {
+   "id": "diagonal-base_poles_middle",
+   "family": "diagonal",
+   "variant": "base",
+   "order": "poles_middle",
+   "n_poles": 4,
+   "poles": [
+    [
+     2.6,
+     -0.39,
+     0.04
+    ],
+    [
+     3.2,
+     -0.13,
+     0.04
+    ],
+    [
+     3.8,
+     0.13,
+     0.04
+    ],
+    [
+     4.4,
+     0.39,
+     0.04
+    ]
+   ],
+   "valid": true,
+   "reasons": [],
+   "warnings": [],
+   "min_gap_m": {
+    "closed": 0.32,
+    "ambiguous": null,
+    "open": 0.5739
+   },
+   "metrics": {
+    "path_length": 6.2939,
+    "tortuosity": 1.0151,
+    "walls_only_path_length": 6.2,
+    "bottleneck_margin": 0.0497,
+    "straight_margin": -0.0313,
+    "straight_angle_deg": -23.812,
+    "axial_lane_width": 0.0,
+    "bypass_margin": -0.0793,
+    "interfering_poles": 2,
+    "centerline_blocking_poles": 2,
+    "pole_extra_length": 0.0939,
+    "pole_deviation": 0.1549,
+    "pole_zone": [
+     2.56,
+     4.44
+    ],
+    "n_dense_never": 0,
+    "n_sparse_never": 3,
+    "criteria": {
+     "no_straight_traversal": true,
+     "no_lateral_bypass": true,
+     "poles_require_deviation": true
+    },
+    "meets_requirements": true
+   },
+   "active": true,
+   "probability": 0.16666666666666666
+  },
+  {
+   "id": "diagonal-mirror_poles_middle",
+   "family": "diagonal",
+   "variant": "mirror",
+   "order": "poles_middle",
+   "n_poles": 4,
+   "poles": [
+    [
+     2.6,
+     0.39,
+     0.04
+    ],
+    [
+     3.2,
+     0.13,
+     0.04
+    ],
+    [
+     3.8,
+     -0.13,
+     0.04
+    ],
+    [
+     4.4,
+     -0.39,
+     0.04
+    ]
+   ],
+   "valid": true,
+   "reasons": [],
+   "warnings": [],
+   "min_gap_m": {
+    "closed": 0.32,
+    "ambiguous": null,
+    "open": 0.5739
+   },
+   "metrics": {
+    "path_length": 6.2908,
+    "tortuosity": 1.0146,
+    "walls_only_path_length": 6.2,
+    "bottleneck_margin": 0.0497,
+    "straight_margin": -0.0313,
+    "straight_angle_deg": 23.812,
+    "axial_lane_width": 0.0,
+    "bypass_margin": -0.0793,
+    "interfering_poles": 2,
+    "centerline_blocking_poles": 2,
+    "pole_extra_length": 0.0908,
+    "pole_deviation": 0.1548,
+    "pole_zone": [
+     2.56,
+     4.44
+    ],
+    "n_dense_never": 0,
+    "n_sparse_never": 3,
+    "criteria": {
+     "no_straight_traversal": true,
+     "no_lateral_bypass": true,
+     "poles_require_deviation": true
+    },
+    "meets_requirements": true
+   },
+   "active": true,
+   "probability": 0.16666666666666666
+  },
+  {
+   "id": "triangle-base_poles_middle",
+   "family": "triangle",
+   "variant": "base",
+   "order": "poles_middle",
+   "n_poles": 3,
+   "poles": [
+    [
+     3.2,
+     0.0,
+     0.04
+    ],
+    [
+     3.8,
+     0.39,
+     0.04
+    ],
+    [
+     3.8,
+     -0.39,
+     0.04
+    ]
+   ],
+   "valid": true,
+   "reasons": [],
+   "warnings": [],
+   "min_gap_m": {
+    "closed": 0.32,
+    "ambiguous": null,
+    "open": 0.6356
+   },
+   "metrics": {
+    "path_length": 6.2518,
+    "tortuosity": 1.0084,
+    "walls_only_path_length": 6.2,
+    "bottleneck_margin": 0.0793,
+    "straight_margin": 0.0379,
+    "straight_angle_deg": 27.0881,
+    "axial_lane_width": 0.0,
+    "bypass_margin": -0.0793,
+    "interfering_poles": 1,
+    "centerline_blocking_poles": 1,
+    "pole_extra_length": 0.0518,
+    "pole_deviation": 0.2848,
+    "pole_zone": [
+     3.16,
+     3.84
+    ],
+    "n_dense_never": 1,
+    "n_sparse_never": 2,
+    "criteria": {
+     "no_straight_traversal": false,
+     "no_lateral_bypass": true,
+     "poles_require_deviation": true
+    },
+    "meets_requirements": false
+   },
+   "active": true,
+   "probability": 0.16666666666666666
+  },
+  {
+   "id": "triangle-reverse_poles_middle",
+   "family": "triangle",
+   "variant": "reverse",
+   "order": "poles_middle",
+   "n_poles": 3,
+   "poles": [
+    [
+     3.8,
+     0.0,
+     0.04
+    ],
+    [
+     3.2,
+     0.39,
+     0.04
+    ],
+    [
+     3.2,
+     -0.39,
+     0.04
+    ]
+   ],
+   "valid": true,
+   "reasons": [],
+   "warnings": [],
+   "min_gap_m": {
+    "closed": 0.32,
+    "ambiguous": null,
+    "open": 0.6356
+   },
+   "metrics": {
+    "path_length": 6.2552,
+    "tortuosity": 1.0089,
+    "walls_only_path_length": 6.2,
+    "bottleneck_margin": 0.0793,
+    "straight_margin": 0.0379,
+    "straight_angle_deg": -27.0881,
+    "axial_lane_width": 0.0,
+    "bypass_margin": -0.0793,
+    "interfering_poles": 1,
+    "centerline_blocking_poles": 1,
+    "pole_extra_length": 0.0552,
+    "pole_deviation": 0.2745,
+    "pole_zone": [
+     3.16,
+     3.84
+    ],
+    "n_dense_never": 0,
+    "n_sparse_never": 2,
+    "criteria": {
+     "no_straight_traversal": false,
+     "no_lateral_bypass": true,
+     "poles_require_deviation": true
+    },
+    "meets_requirements": false
+   },
+   "active": true,
+   "probability": 0.16666666666666666
+  },
+  {
+   "id": "row-base_poles_middle",
+   "family": "row",
+   "variant": "base",
+   "order": "poles_middle",
+   "n_poles": 2,
+   "poles": [
+    [
+     3.5,
+     0.13,
+     0.04
+    ],
+    [
+     3.5,
+     -0.13,
+     0.04
+    ]
+   ],
+   "valid": true,
+   "reasons": [],
+   "warnings": [],
+   "min_gap_m": {
+    "closed": 0.18,
+    "ambiguous": null,
+    "open": 0.58
+   },
+   "metrics": {
+    "path_length": 6.2554,
+    "tortuosity": 1.0089,
+    "walls_only_path_length": 6.2,
+    "bottleneck_margin": 0.0504,
+    "straight_margin": 0.0589,
+    "straight_angle_deg": 0.0,
+    "axial_lane_width": 0.24,
+    "bypass_margin": 0.0504,
+    "interfering_poles": 2,
+    "centerline_blocking_poles": 2,
+    "pole_extra_length": 0.0554,
+    "pole_deviation": 0.4145,
+    "pole_zone": [
+     3.46,
+     3.54
+    ],
+    "n_dense_never": 0,
+    "n_sparse_never": 2,
+    "criteria": {
+     "no_straight_traversal": false,
+     "no_lateral_bypass": false,
+     "poles_require_deviation": true
+    },
+    "meets_requirements": false
+   },
+   "active": false,
+   "probability": 0.0
+  }
+ ],
+ "sampler_check": {
+  "n": 100000,
+  "deterministic": true,
+  "max_abs_freq_error": 0.0029666666666666452,
+  "unexpected_keys": [],
+  "start_y_range": [
+   -0.3,
+   0.3
+  ],
+  "goal_y_range": [
+   -0.3,
+   0.3
+  ],
+  "start_yaw_deg_range": [
+   -10.0,
+   10.0
+  ],
+  "probabilities": {
+   "zigzag-base_poles_middle": 0.16666666666666666,
+   "zigzag-mirror_poles_middle": 0.16666666666666666,
+   "diagonal-base_poles_middle": 0.16666666666666666,
+   "diagonal-mirror_poles_middle": 0.16666666666666666,
+   "triangle-base_poles_middle": 0.16666666666666666,
+   "triangle-reverse_poles_middle": 0.16666666666666666
+  }
+ }
+}

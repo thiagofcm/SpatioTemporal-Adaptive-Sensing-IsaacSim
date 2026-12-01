@@ -24,7 +24,7 @@ import time
 from isaaclab.app import AppLauncher
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))   # repo root
-from Navigation.evaluation.sectioned_protocol import PROTOCOLS, layout_episodes, protocol_episodes  # noqa: E402
+from Navigation.evaluation.sectioned_protocol import PROTOCOLS, layout_episodes, protocol_episodes, protocol_for_run  # noqa: E402
 from tools import experiments as X  # noqa: E402
 
 MODE = "transfer"
@@ -33,7 +33,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--checkpoint", required=True)
 p.add_argument("--scene_config", default="Navigation/configs_3d/NAV06_sectioned_lidar3d-dense15x10_cnn.yaml",
                help="experiment config that defines the sectioned-corridor scene (its sensor / observation keys are ignored)")
-p.add_argument("--protocol", default="sec_c120", choices=sorted(PROTOCOLS))
+p.add_argument("--protocol", default=None, choices=sorted(PROTOCOLS), help="default: the scene config's corridor protocol")
 p.add_argument("--episodes", type=int, default=None, help="first N protocol episodes (default: all)")
 p.add_argument("--timeout_s", type=float, default=None)
 p.add_argument("--seed", type=int, default=42)                  # env seed: LiDAR noise keys
@@ -57,6 +57,7 @@ def is_policy_key(k):
 scene_env = {k: v for k, v in scene_exp["env"].items() if not is_policy_key(k)}
 policy_env = {k: v for k, v in run_env.items() if is_policy_key(k)}
 exp_id = X.exp_id_from_run_path_3d(args.checkpoint) or run_exp.get("exp_id")
+args.protocol = args.protocol or protocol_for_run(scene_env)
 pr = PROTOCOLS[args.protocol]
 timeout_s = pr["timeout_s"] if args.timeout_s is None else args.timeout_s
 if args.out_dir is None:
@@ -124,6 +125,12 @@ ids0 = corr.layout_ids()
 chk_layout = all(a == e["layout_id"] for a, e in zip(ids0, eps))
 p0, _ = corr.robot_pose2d()
 chk_start = float((p0 - corr.start[:, :2]).norm(dim=1).max())
+exp_poles = [e.get("poles") for e in eps]                       # sec3p_c180: displaced poles of every episode
+chk_poles = None
+if any(exp_poles):
+    _P = corr.poles.cpu().numpy()
+    chk_poles = max(float(np.abs(_P[i, :len(pp), :2] - (np.asarray(pp) + [corr.x_offset, 0.0])).max())
+                    for i, pp in enumerate(exp_poles) if pp)
 done_once = torch.zeros(n, dtype=torch.bool, device=dev)
 ret = torch.zeros(n, device=dev)
 path = torch.zeros(n, device=dev)
@@ -169,7 +176,8 @@ rows = []
 for i, e in enumerate(eps):
     oc = OUTCOME_NAMES.get(int(R["outcome"][i]), "running")
     rows.append({"episode": i, "layout_id": e["layout_id"], "family": e["family"], "variant": e["variant"],
-                 "order": e["order"], "start_x": e["start"][0], "start_y": e["start"][1], "start_theta": e["start"][2],
+                 "order": e["order"], "category": e.get("category", ""),
+                 "group": e.get("group", ""), "jitter_index": e.get("jitter_index", -1), "start_x": e["start"][0], "start_y": e["start"][1], "start_theta": e["start"][2],
                  "goal_x": e["goal"][0], "goal_y": e["goal"][1], "success": oc == "goal", "outcome": oc,
                  "n_steps": int(R["steps"][i]), "duration_s": round(R["steps"][i] * u.step_dt, 2),
                  "episode_return": round(float(R["ret"][i]), 3), "final_goal_distance_m": round(float(R["final_dist"][i]), 4),
@@ -188,7 +196,7 @@ def episode_meta(e, row):
          "start": {"x": row["start_x"], "y": row["start_y"], "yaw": row["start_theta"]},
          "goal": {"x": row["goal_x"], "y": row["goal_y"]}, "frame": "start / goal: corridor frame (x from the start wall)",
          "deterministic_policy": True, "transfer_scene": "sectioned_corridor"}
-    m.update({k: row[k] for k in ("outcome", "success", "n_steps", "duration_s", "episode_return", "final_goal_distance_m",
+    m.update({k: row[k] for k in ("category", "outcome", "success", "n_steps", "duration_s", "episode_return", "final_goal_distance_m",
                                   "distance_traveled_m", "min_clearance_m")})
     return m
 
@@ -214,8 +222,9 @@ S_ = {"checkpoint": args.checkpoint, "mode": MODE, "training_task": run_exp["tas
       "success_duration_s_mean_std": ms([r["duration_s"] for r in rows if r["success"]]),
       "success_path_m_mean_std": ms([r["distance_traveled_m"] for r in rows if r["success"]]),
       "min_clearance_m_mean_min": [float(np.mean([r["min_clearance_m"] for r in rows])), float(np.min([r["min_clearance_m"] for r in rows]))],
-      "success_by_family": by("family"), "success_by_order": by("order"), "success_by_layout": by("layout_id"),
+      "success_by_family": by("family"), "success_by_order": by("order"), "success_by_category": by("category"), "success_by_group": by("group"), "success_by_layout": by("layout_id"),
       "checks": {"layouts_as_protocol": chk_layout, "max_start_placement_err_m": chk_start,
+                 "max_pole_placement_err_m": chk_poles,
                  "lidar3d_equals_training": lidar_same, "observation_settings_equal_training": obs_same},
       "timing_s": {"launch_and_setup": round(t_setup, 1), "episodes": round(t_eval, 1), "total": round(time.time() - t_start, 1)}}
 json.dump(S_, open(os.path.join(out_dir, "summary.json"), "w"), indent=1)
@@ -223,6 +232,8 @@ ED.update_protocol_summary(os.path.dirname(os.path.normpath(out_dir)), {
     "policy": policy_name, "checkpoint": S_["checkpoint"], "episodes": n, "success_rate": S_["success_rate"],
     **{f"n_{k}": v for k, v in oc_counts.items() if k != "running"}, "return_mean": S_["return_mean_std"][0],
     "success_duration_s_mean": S_["success_duration_s_mean_std"][0], "min_clearance_m_mean": S_["min_clearance_m_mean_min"][0],
-    "min_clearance_m_min": S_["min_clearance_m_mean_min"][1]})
+    "min_clearance_m_min": S_["min_clearance_m_mean_min"][1],
+    **{f"success_{k}": round(s / m, 4) for k, (s, m) in S_["success_by_category"].items() if k and m},
+    **{f"success_{k}": round(s / m, 4) for k, (s, m) in S_["success_by_group"].items() if k and m}})
 print("[EVAL]", json.dumps(S_), flush=True)
 os._exit(0)

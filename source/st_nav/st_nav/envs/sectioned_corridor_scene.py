@@ -1,5 +1,5 @@
 """Scene runtime of `sectioned_corridor` (st_nav.scenes.sectioned_corridor): CorridorScene with fixed walls derived
-from the layout, a fixed pool of kinematic pole bodies, and per-episode layout / start / goal draws.
+from the layout (3 sections: empty A | poles | empty B; or 4), a fixed pool of kinematic pole bodies, and per-episode layout / start / goal draws.
 
 Everything not listed here is the validated CorridorScene path (robot, command model, contact sensor, LiDAR, floor,
 episode seeds, resets, stepping).
@@ -15,6 +15,7 @@ Must be imported after the app is launched.
 """
 from __future__ import annotations
 
+import numpy as np
 import torch
 
 import isaaclab.sim as sim_utils
@@ -64,27 +65,36 @@ class SectionedCorridorScene(CorridorScene):
         self.layout_family = torch.zeros(n, dtype=torch.long, device=dev)
         self.layout_variant = torch.zeros(n, dtype=torch.long, device=dev)
         self.layout_poles_first = torch.zeros(n, dtype=torch.bool, device=dev)
+        self.episode_category = torch.full((n,), -1, dtype=torch.long, device=dev)   # index into layout.category_names
         super().attach(scene, sim)
         self.pole_bodies = [self.scene[f"p{i + 1}"] for i in range(self.n_poles)]
         draw = sample_episodes(self.layout, torch.zeros(1, dtype=torch.int64, device=dev))
         self.layout_families, self.layout_variants = draw["families"], draw["variants"]
+        self.layout_orders = draw["orders"]                            # ("poles_middle",) or (poles_first, poles_second)
         self._forced = self._forced_episodes(self.cfg.layout_episodes) if self.cfg.layout_episodes else None
 
     def _forced_episodes(self, episodes):
-        """Evaluation protocols: per-env fixed (layout_id, start x, y, yaw, goal x, y) in the corridor frame -> tensors in
-        the draw's format (env-local poles / start / goal)."""
+        """Evaluation protocols: per-env fixed (layout_id, start x, y, yaw, goal x, y[, pole positions ((x, y), ...)]) in
+        the corridor frame -> tensors in the draw's format (env-local poles / start / goal). Pole positions (sec3p_c180:
+        displaced poles) replace the template's; their number must match the layout's."""
         if len(episodes) != self.n:
             raise ValueError(f"layout_episodes: {len(episodes)} entries for {self.n} envs")
         fam, var, first, poles, start, goal = [], [], [], [], [], []
-        for lid, sx, sy, syaw, gx, gy in episodes:
+        for lid, sx, sy, syaw, gx, gy, *rest in episodes:
             key = next((k for k in enumerate_keys(self.layout) if k.id == lid), None)
             if key is None:
                 raise ValueError(f"layout_episodes: {lid!r} is not an active structural configuration")
             fi = self.layout_families.index(key.family)
             fam.append(fi)
             var.append(self.layout_variants[fi].index(key.variant))
-            first.append(key.order == "poles_first")
+            first.append(key.order != "poles_second")
             g = build_geometry(key, self.layout).poles
+            if rest and rest[0]:                                         # explicit (displaced) pole positions
+                pp = np.asarray(rest[0], dtype=float)
+                if pp.shape != (len(g), 2):
+                    raise ValueError(f"layout_episodes: {len(pp)} pole positions for {lid} ({len(g)} poles)")
+                g = g.copy()
+                g[:, :2] = pp
             p = torch.zeros(self.n_poles, 3)
             p[:len(g)] = torch.tensor(g, dtype=torch.float32)
             p[:len(g), 0] += self.x_offset
@@ -115,6 +125,7 @@ class SectionedCorridorScene(CorridorScene):
         self.layout_family[env_ids] = draw["family_index"]
         self.layout_variant[env_ids] = draw["variant_index"]
         self.layout_poles_first[env_ids] = draw["poles_first"]
+        self.episode_category[env_ids] = draw["category_index"] if "category_index" in draw else -1
         start = draw["start"].clone()
         start[:, 0] += self.x_offset
         if self.cfg.start_poses is not None:                           # evaluation override (as CorridorScene)
@@ -136,11 +147,17 @@ class SectionedCorridorScene(CorridorScene):
         """(N, MAX_POLES, 3) env-local [cx, cy, r] of the current episode's poles (r = 0: parked)."""
         return self.poles
 
+    def episode_categories(self, env_ids=None) -> list:
+        """Episode category per env ('A->B', ...); '' for the 6.0 m corridor and for forced (evaluation) episodes."""
+        ids = range(self.n) if env_ids is None else [int(i) for i in env_ids]
+        names, c = self.layout.category_names, self.episode_category.tolist()
+        return [names[c[i]] if c[i] >= 0 else "" for i in ids]
+
     def layout_ids(self, env_ids=None) -> list:
-        """Structural configuration id per env (e.g. 'zigzag-mirror_poles_first')."""
+        """Structural configuration id per env (e.g. 'zigzag-mirror_poles_middle', 'zigzag-mirror_poles_first')."""
         ids = range(self.n) if env_ids is None else [int(i) for i in env_ids]
         f, v, o = self.layout_family.tolist(), self.layout_variant.tolist(), self.layout_poles_first.tolist()
-        return [f"{self.layout_families[f[i]]}-{self.layout_variants[f[i]][v[i]]}_{'poles_first' if o[i] else 'poles_second'}"
+        return [f"{self.layout_families[f[i]]}-{self.layout_variants[f[i]][v[i]]}_{self.layout_orders[0] if o[i] else self.layout_orders[-1]}"
                 for i in ids]
 
     def footprint_clearance(self) -> torch.Tensor:

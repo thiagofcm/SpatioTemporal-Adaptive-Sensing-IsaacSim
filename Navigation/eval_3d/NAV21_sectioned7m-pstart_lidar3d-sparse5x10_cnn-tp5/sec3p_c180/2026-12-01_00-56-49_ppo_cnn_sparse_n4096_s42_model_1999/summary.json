@@ -1,0 +1,99 @@
+{
+ "checkpoint": "Navigation/runs_3d/NAV21_sectioned7m-pstart_lidar3d-sparse5x10_cnn-tp5/2026-12-01_00-56-49_ppo_cnn_sparse_n4096_s42/model_1999.pt",
+ "mode": "sparse",
+ "protocol": "sec3p_c180",
+ "episodes": 180,
+ "timeout_s": 60.0,
+ "success_rate": 0.9388888888888889,
+ "outcomes": {
+  "goal": 169,
+  "physical_collision": 0,
+  "safety_violation": 11,
+  "timeout": 0,
+  "running": 0
+ },
+ "return_mean_std": [
+  48.19240555555557,
+  23.41098439970653
+ ],
+ "success_duration_s_mean_std": [
+  12.435502958579884,
+  7.637259562354308
+ ],
+ "success_path_m_mean_std": [
+  2.6623372781065093,
+  1.6648416591822792
+ ],
+ "min_clearance_m_mean_min": [
+  0.15640166666666666,
+  0.0206
+ ],
+ "success_by_family": {
+  "zigzag": [
+   169,
+   180
+  ]
+ },
+ "success_by_order": {
+  "poles_middle": [
+   169,
+   180
+  ]
+ },
+ "success_by_category": {
+  "A->A": [
+   30,
+   30
+  ],
+  "A->B": [
+   29,
+   30
+  ],
+  "B->A": [
+   30,
+   30
+  ],
+  "B->B": [
+   30,
+   30
+  ],
+  "P->A": [
+   25,
+   30
+  ],
+  "P->B": [
+   25,
+   30
+  ]
+ },
+ "success_by_group": {
+  "inter": [
+   59,
+   60
+  ],
+  "intra": [
+   60,
+   60
+  ],
+  "pole_start": [
+   50,
+   60
+  ]
+ },
+ "success_by_layout": {
+  "zigzag-base_poles_middle": [
+   169,
+   180
+  ]
+ },
+ "checks": {
+  "layouts_as_protocol": true,
+  "max_start_placement_err_m": 2.603612756502116e-06,
+  "max_pole_placement_err_m": 2.3803710913483656e-07
+ },
+ "timing_s": {
+  "launch_and_setup": 24.2,
+  "episodes": 15.9,
+  "total": 42.0
+ }
+}

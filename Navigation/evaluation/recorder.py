@@ -146,7 +146,7 @@ class EpisodeRecorder:
         self.rows.append(self._row(st, observed, fresh, t_scan, origin))
         a = torch.clamp(actions, -1.0, 1.0)
         terms = u.last_reward_terms
-        self.steps.append({"action": _np(a), "cmd": _np(a * torch.tensor([u.cfg.v_max, u.cfg.w_max], device=a.device)),
+        self.steps.append({"action": _np(a), "action_raw": _np(actions), "cmd": _np(a * torch.tensor([u.cfg.v_max, u.cfg.w_max], device=a.device)),
                            "act": _np(st["act"]), "reward": _np(rew), "terms": {k: _np(terms[k]) for k in REWARD_TERMS},
                            "fresh": fresh.cpu().numpy(), "done": d.cpu().numpy(),
                            "outcome": torch.where(d, ext["outcome"], torch.zeros_like(ext["outcome"])).cpu().numpy()})
@@ -224,6 +224,8 @@ class EpisodeRecorder:
             oc = np.array([s["outcome"][e] for s in S])
             steps = {"step": np.arange(1, n + 1), "t_sim": np.arange(1, n + 1) * dt,
                      "action_v": np.array([s["action"][e, 0] for s in S]), "action_w": np.array([s["action"][e, 1] for s in S]),
+                     "action_raw_v": np.array([s["action_raw"][e, 0] for s in S]),
+                     "action_raw_w": np.array([s["action_raw"][e, 1] for s in S]),
                      "cmd_v_mps": np.array([s["cmd"][e, 0] for s in S]), "cmd_w_radps": np.array([s["cmd"][e, 1] for s in S]),
                      "act_v_mps": np.array([s["act"][e, 0] for s in S]), "act_w_radps": np.array([s["act"][e, 1] for s in S]),
                      "reward": rew, **{f"r_{k}": np.array([s["terms"][k][e] for s in S]) for k in REWARD_TERMS},

@@ -21,7 +21,7 @@ import torch
 
 from st_nav import crng
 
-from .config import ORDERS, LayoutCfg
+from .config import ORDER_MIDDLE, POLE_SECTION, LayoutCfg
 from .templates import FAMILIES, all_variants, variants
 
 LAYOUT_STREAM = 3      # crng stream id after the episode seed (OBSTACLES = 1, LIDAR_NOISE = 2); move to crng at integration
@@ -40,7 +40,7 @@ class LayoutKey:
 
     @property
     def pole_section(self) -> int:
-        return 1 if self.order == "poles_first" else 2
+        return POLE_SECTION[self.order]
 
 
 @dataclass
@@ -60,7 +60,7 @@ def boundary_walls(cfg: LayoutCfg):
 
 
 def pole_section_center(cfg: LayoutCfg, order: str) -> float:
-    x0, x1 = cfg.section_bounds[1 if order == "poles_first" else 2]
+    x0, x1 = cfg.section_bounds[POLE_SECTION[order]]
     return (x0 + x1) / 2
 
 
@@ -73,10 +73,17 @@ def build_geometry(key: LayoutKey, cfg: LayoutCfg, points: np.ndarray | None = N
     return Geometry(cfg, key, boxes, names, poles)
 
 
+def active_variants(cfg: LayoutCfg, family: str) -> list:
+    """Variants of a family that can be drawn (cfg.family_variants restriction, else every distinct variant)."""
+    allowed = dict(cfg.family_variants).get(family)
+    return [v for v in variants(family) if allowed is None or v in allowed]
+
+
 def enumerate_keys(cfg: LayoutCfg) -> list:
     """Every structural configuration with non-zero probability under cfg.family_probs, fixed order."""
     probs = dict(cfg.family_probs)
-    return [LayoutKey(o, f, v) for f, v, _ in all_variants() if probs.get(f, 0.0) > 0 for o in ORDERS]
+    return [LayoutKey(o, f, v) for f, v, _ in all_variants() if probs.get(f, 0.0) > 0 and v in active_variants(cfg, f)
+            for o in cfg.orders]
 
 
 def key_probabilities(cfg: LayoutCfg) -> dict:
@@ -84,8 +91,8 @@ def key_probabilities(cfg: LayoutCfg) -> dict:
     probs = dict(cfg.family_probs)
     out = {}
     for k in enumerate_keys(cfg):
-        po = cfg.p_poles_first if k.order == "poles_first" else 1 - cfg.p_poles_first
-        out[k.id] = probs[k.family] / len(variants(k.family)) * po
+        po = cfg.order_probability(k.order)
+        out[k.id] = probs[k.family] / len(active_variants(cfg, k.family)) * po
     return out
 
 
@@ -95,10 +102,43 @@ _BANKS: dict = {}
 _TRANSFORM_SIGN = {"base": (1.0, 1.0), "mirror": (1.0, -1.0), "reverse": (-1.0, 1.0), "mirror_reverse": (-1.0, -1.0)}
 
 
+NEIGHBOUR_MIN_M = 0.30      # a pole section must have >= this much empty corridor on both sides (local validity)
+
+
+def pole_section_lengths(section_lengths) -> list:
+    """Lengths of the sections that can hold the poles (3 sections: the middle one; 4: both intermediate ones)."""
+    s = list(section_lengths)
+    return [s[1]] if len(s) == 3 else [s[1], s[2]]
+
+
+def local_geometry_mismatch(cfg: LayoutCfg, g: dict) -> dict:
+    """Differences between the pole-section geometry a bank was validated for (g) and cfg. The bank's checks
+    (feasibility, blocked passages, straight traversal, lateral bypass, bottleneck) only involve the pole section, its
+    side walls and the empty space just beyond it, so a bank applies to any corridor with the same pole-section
+    length, width, wall thickness, robot footprint / margin and pole radius, whose pole section is flanked by >=
+    NEIGHBOUR_MIN_M of empty corridor (the straight-traversal window extends up to ~0.13 m past the section)."""
+    bad = {}
+    bank_len = g.get("pole_section_length")
+    if bank_len is None:                                         # banks generated for the 4-section corridor
+        pl = pole_section_lengths(g["section_lengths"])
+        bank_len = pl[0] if np.allclose(pl, pl[0]) else None
+    for L in pole_section_lengths(cfg.section_lengths):
+        if bank_len is None or not math.isclose(L, bank_len, abs_tol=1e-9):
+            bad["pole_section_length"] = (bank_len, L)
+    s = list(cfg.section_lengths)
+    for i in ([1] if len(s) == 3 else [1, 2]):
+        if min(s[i - 1], s[i + 1]) < NEIGHBOUR_MIN_M:
+            bad["neighbour_sections"] = (f">= {NEIGHBOUR_MIN_M}", s)
+    for k in ("width", "wall_thickness", "footprint_radius", "safety_margin", "pole_radius"):
+        if not math.isclose(float(g[k]), float(getattr(cfg, k)), abs_tol=1e-9):
+            bad[k] = (g[k], getattr(cfg, k))
+    return bad
+
+
 def load_jitter_bank(cfg: LayoutCfg) -> dict:
     """The validated displacement bank of cfg.pole_jitter_bank (tools/zigzag_randomization_study.py bank):
     {"family", "disp": (M, P, 2) base-variant displacements, "path"}. Cached; the bank must have been validated for
-    this corridor / robot / pole geometry and the family's current template."""
+    the same pole-section geometry (local_geometry_mismatch) and the family's current template."""
     p = Path(cfg.pole_jitter_bank)
     if not p.is_absolute() and not p.exists():
         p = _REPO_ROOT / p
@@ -111,12 +151,9 @@ def load_jitter_bank(cfg: LayoutCfg) -> dict:
     d = json.loads(p.read_text())
     if d.get("format") != "st_nav.pole_jitter_bank/1":
         raise ValueError(f"{p}: not a pole jitter bank (format {d.get('format')!r})")
-    g = d["geometry"]
-    want = {"section_lengths": list(cfg.section_lengths), "width": cfg.width, "wall_thickness": cfg.wall_thickness,
-            "footprint_radius": cfg.footprint_radius, "safety_margin": cfg.safety_margin, "pole_radius": cfg.pole_radius}
-    bad = {k: (g.get(k), v) for k, v in want.items() if not np.allclose(np.asarray(g.get(k), float), np.asarray(v, float))}
+    bad = local_geometry_mismatch(cfg, d["geometry"])
     if bad:
-        raise ValueError(f"{p}: validated for a different geometry (bank, current): {bad}")
+        raise ValueError(f"{p}: validated for a different pole-section geometry (bank, current): {bad}")
     fam = d["family"]
     if fam not in FAMILIES or not np.allclose(np.asarray(d["nominal_points"]), variants(fam)[d["reference_variant"]]):
         raise ValueError(f"{p}: validated for a different {fam!r} template")
@@ -132,14 +169,109 @@ def _variant_table(cfg: LayoutCfg):
     fams = [f for f, p in cfg.family_probs if p > 0]
     cum = np.cumsum([dict(cfg.family_probs)[f] for f in fams])
     cum[-1] = 1.0
-    table = [list(variants(f)) for f in fams]
+    table = [active_variants(cfg, f) for f in fams]
     return fams, cum, table
 
 
-def sample_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor) -> dict:
+_START_TRIES = 16            # same-region starts: candidates per episode (P(all in the infeasible patch) ~ 0.03^16)
+_GOAL_BINS = 512             # same-region goals: lateral bins of the exact sampler (bin height 0.9 m / 512 = 1.8 mm)
+_START_SLACK = 1e-3          # same-region starts admit goals >= d + 1 mm away (a non-degenerate valid goal set)
+
+
+def _farthest_in_region(x, y, r):
+    """Distance from (x, y) to the farthest point of the region r = (x0, x1, y0, y1) (a corner)."""
+    return torch.hypot(torch.maximum(x - r[..., 0], r[..., 1] - x), torch.maximum(y - r[..., 2], r[..., 3] - y))
+
+
+def _start_clearance(cfg: LayoutCfg, x: torch.Tensor, y: torch.Tensor, poles: torch.Tensor) -> torch.Tensor:
+    """Footprint clearance of robot centres (x, y) (N, K) to the walls and the episode's active poles (N, P, 3)."""
+    c = torch.minimum(torch.minimum(cfg.width / 2 - y.abs(), x), cfg.length - x)
+    act = poles[..., 2] > 0                                                           # (N, P)
+    dp = torch.hypot(x[..., None] - poles[:, None, :, 0], y[..., None] - poles[:, None, :, 1]) - poles[:, None, :, 2]
+    dp = torch.where(act[:, None, :], dp, torch.full_like(dp, 1e9))
+    return torch.minimum(c, dp.min(-1).values) - cfg.footprint_radius
+
+
+def sample_region_episodes(cfg: LayoutCfg, s: torch.Tensor, category: torch.Tensor | None = None,
+                           poles: torch.Tensor | None = None) -> dict:
+    """Region-based start / goal / heading (cfg.start_regions, cfg.episode_categories), crng counters 7..: category;
+    start = first of _START_TRIES candidates (uniform in the start region) that admits a goal at least
+    d = min_goal_distance_same_region away and, with start_min_clearance > 0, keeps that footprint clearance to the
+    walls and the episode's poles (corridor frame, (N, P, 3)); the excluded sets are a small central patch of a
+    same-region start region and the discs around the poles. Goal: uniform over the goal region minus the disc of
+    radius d around the start where that disc reaches into the region (same-region categories, starts in the pole
+    section), sampled exactly (lateral bin with probability proportional to its valid length, uniform y in the bin,
+    uniform x over the valid intervals at that y; no retry loop); uniform over the region otherwise (A <-> B).
+    Heading = direction to the goal + U(+- the category's heading noise). category: optional forced indices."""
+    dev, n = s.device, s.shape[0]
+    reg = {r[0]: r[1:] for r in cfg.start_regions}
+    cats = cfg.episode_categories
+    if category is None:
+        cum = torch.tensor(np.cumsum([c[2] for c in cats]), dtype=torch.float32, device=dev)
+        cum[-1] = 1.0
+        category = torch.bucketize(crng.uniform(s, 7), cum, right=True).clamp_max(len(cats) - 1)
+    category = category.to(dev).long()
+    R = torch.tensor([reg[c[0]] for c in cats], dtype=torch.float32, device=dev)[category]       # start region (N, 4)
+    G = torch.tensor([reg[c[1]] for c in cats], dtype=torch.float32, device=dev)[category]       # goal region (N, 4)
+    noise = torch.tensor([math.radians(cfg.category_heading_noise_deg(c)) for c in cats], device=dev)[category]
+    d = float(cfg.min_goal_distance_same_region)
+    # start: first valid candidate (counters 8 + 2k, then 100 + 2k)
+    k = torch.arange(_START_TRIES, device=dev)
+    ux = torch.cat([crng.uniform(s[:, None], 8 + 2 * k[None]), crng.uniform(s[:, None], 100 + 2 * k[None])], 1)
+    uy = torch.cat([crng.uniform(s[:, None], 9 + 2 * k[None]), crng.uniform(s[:, None], 101 + 2 * k[None])], 1)
+    cx = R[:, None, 0] + (R[:, None, 1] - R[:, None, 0]) * ux
+    cy = R[:, None, 2] + (R[:, None, 3] - R[:, None, 2]) * uy
+    score = _farthest_in_region(cx, cy, G[:, None]) - (d + _START_SLACK)          # >= 0: a goal >= d exists
+    if cfg.start_min_clearance > 0:
+        if poles is None:
+            raise ValueError("start_min_clearance > 0 needs the episode's poles")
+        score = torch.minimum(score, _start_clearance(cfg, cx, cy, poles) - cfg.start_min_clearance)
+    ok = score >= 0
+    first = torch.where(ok.any(1), ok.float().argmax(1), score.argmax(1))          # none valid (~0): the best candidate
+    sx = cx[torch.arange(n, device=dev), first]
+    sy = cy[torch.arange(n, device=dev), first]
+    # goal
+    gx0, gx1, gy0, gy1 = G.unbind(1)
+    near = torch.hypot(torch.clamp(torch.maximum(gx0 - sx, sx - gx1), min=0.0), torch.clamp(torch.maximum(gy0 - sy, sy - gy1), min=0.0))
+    exact = near < d                                             # the disc reaches into the goal region
+    u1, u2, u3, u4 = (crng.uniform(s, c) for c in (60, 61, 62, 63))
+    bh = (gy1 - gy0) / _GOAL_BINS
+    yc = gy0[:, None] + (torch.arange(_GOAL_BINS, device=dev)[None] + 0.5) * bh[:, None]
+
+    def valid_len(y):
+        two = y.dim() == 2
+        xs, a0, a1 = (sx[:, None], gx0[:, None], gx1[:, None]) if two else (sx, gx0, gx1)
+        hw = torch.sqrt(torch.clamp(d * d - (y - (sy[:, None] if two else sy)) ** 2, min=0.0))
+        lo, hi = torch.minimum(xs - hw, a1), torch.maximum(xs + hw, a0)          # valid: [a0, lo] and [hi, a1]
+        return torch.clamp(lo - a0, min=0.0), torch.clamp(a1 - hi, min=0.0), hi
+    l1, l2, _ = valid_len(yc)
+    cdf = torch.cumsum(l1 + l2, 1)
+    target = u1 * cdf[:, -1] * (1.0 - 1e-5)                     # strictly below the total (float rounding)
+    j = torch.searchsorted(cdf, target[:, None], right=True).squeeze(1).clamp_max(_GOAL_BINS - 1)   # skips empty bins
+    y_s = gy0 + (j.float() + u2) * bh
+    a, b, hi = valid_len(y_s)
+    empty = (a + b) <= 0                                         # bin-edge case: use the bin centre
+    y_s = torch.where(empty, gy0 + (j.float() + 0.5) * bh, y_s)
+    a, b, hi = valid_len(y_s)
+    v = u3 * (a + b)
+    x_s = torch.where(v < a, gx0 + v, hi + (v - a))
+    tiny = (a + b) <= 0                                          # valid set below the bin resolution: farthest corner
+    x_s = torch.where(tiny, torch.where(sx - gx0 > gx1 - sx, gx0, gx1), x_s)
+    y_s = torch.where(tiny, torch.where(sy - gy0 > gy1 - sy, gy0, gy1), y_s)
+    gx = torch.where(exact, x_s, gx0 + (gx1 - gx0) * u1)
+    gy = torch.where(exact, y_s, gy0 + (gy1 - gy0) * u4)
+    yaw = torch.atan2(gy - sy, gx - sx) + (crng.uniform(s, 4) * 2 - 1) * noise
+    yaw = torch.remainder(yaw + math.pi, 2 * math.pi) - math.pi
+    return {"start": torch.stack([sx, sy, yaw], 1), "goal": torch.stack([gx, gy], 1), "category_index": category,
+            "categories": cfg.category_names}
+
+
+def sample_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor, category: torch.Tensor | None = None) -> dict:
     """Vectorized per-episode draws from episode seeds (N,) int64 (crng keys; GPU or CPU, bit-identical):
     family (explicit probabilities), variant (uniform within the family), order, start (x, y, yaw), goal (x, y).
-    Returns tensors plus the pole table (N, MAX_POLES, 3) with inactive rows r = 0 (to be parked)."""
+    Returns tensors plus the pole table (N, MAX_POLES, 3) with inactive rows r = 0 (to be parked).
+    With cfg.start_regions / episode_categories, start / goal / heading come from sample_region_episodes (category:
+    optional forced category indices, evaluation protocols); otherwise from start_* / goal_* (category_index -1)."""
     dev = episode_seed.device
     s = crng.key(episode_seed, LAYOUT_STREAM)
     u = [crng.uniform(s, i) for i in range(6)]
@@ -147,7 +279,8 @@ def sample_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor) -> dict:
     fam_idx = torch.bucketize(u[0], torch.tensor(cum, dtype=torch.float32, device=dev), right=True).clamp_max(len(fams) - 1)
     nvar = torch.tensor([len(t) for t in table], device=dev)
     var_idx = torch.minimum((u[1] * nvar[fam_idx]).long(), nvar[fam_idx] - 1)
-    poles_first = u[2] < cfg.p_poles_first
+    middle = len(cfg.section_lengths) == 3                  # empty A | poles | empty B: poles always in section 1
+    poles_first = torch.ones_like(u[2], dtype=torch.bool) if middle else u[2] < cfg.p_poles_first
     sy0, sy1 = cfg.start_y
     gy0, gy1 = cfg.goal_y
     yaw = (u[4] * 2 - 1) * math.radians(cfg.start_yaw_noise_deg)
@@ -182,10 +315,17 @@ def sample_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor) -> dict:
         on = sign[row].abs().sum(1) > 0
         poles[:, :npl, :2] += disp[j] * sign[row][:, None, :]
         jitter = torch.where(on, j, jitter)
-    cx = torch.where(poles_first, pole_section_center(cfg, "poles_first"), pole_section_center(cfg, "poles_second"))
+    if middle:
+        cx = torch.full_like(u[2], pole_section_center(cfg, ORDER_MIDDLE))
+    else:
+        cx = torch.where(poles_first, pole_section_center(cfg, "poles_first"), pole_section_center(cfg, "poles_second"))
     poles[..., 0] = torch.where(poles[..., 2] > 0, poles[..., 0] + cx[:, None], poles[..., 0])
-    return {"family_index": fam_idx, "variant_index": var_idx, "poles_first": poles_first, "start": start,
-            "goal": goal, "poles": poles, "families": fams, "variants": table, "jitter_index": jitter}
+    out = {"family_index": fam_idx, "variant_index": var_idx, "poles_first": poles_first, "start": start,
+           "goal": goal, "poles": poles, "families": fams, "variants": table, "jitter_index": jitter,
+           "orders": cfg.orders, "category_index": torch.full_like(fam_idx, -1), "categories": ()}
+    if cfg.start_regions:
+        out.update(sample_region_episodes(cfg, s, category, poles))      # poles: corridor frame, this episode's
+    return out
 
 
 def episode_geometry(cfg: LayoutCfg, draw: dict, i: int) -> Geometry:
@@ -203,4 +343,5 @@ def episode_geometry(cfg: LayoutCfg, draw: dict, i: int) -> Geometry:
 def episode_key(draw: dict, i: int) -> LayoutKey:
     f = draw["families"][int(draw["family_index"][i])]
     v = draw["variants"][int(draw["family_index"][i])][int(draw["variant_index"][i])]
-    return LayoutKey("poles_first" if bool(draw["poles_first"][i]) else "poles_second", f, v)
+    orders = draw.get("orders", ("poles_first", "poles_second"))
+    return LayoutKey(orders[0] if bool(draw["poles_first"][i]) else orders[-1], f, v)

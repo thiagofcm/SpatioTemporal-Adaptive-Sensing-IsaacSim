@@ -1,0 +1,127 @@
+{
+ "section_lengths": [
+  2.4,
+  2.2,
+  2.4
+ ],
+ "width": 1.5,
+ "wall_thickness": 0.15,
+ "wall_height": 0.6,
+ "footprint_radius": 0.177,
+ "safety_margin": 0.05,
+ "pole_radius": 0.04,
+ "pole_height": 0.6,
+ "family_probs": [
+  [
+   "zigzag",
+   1.0
+  ],
+  [
+   "diagonal",
+   0.0
+  ],
+  [
+   "triangle",
+   0.0
+  ],
+  [
+   "row",
+   0.0
+  ]
+ ],
+ "p_poles_first": 0.5,
+ "pole_jitter_bank": "Navigation/layouts/zigzag_jitter/zigzag_dx10_dy2.json",
+ "family_variants": [
+  [
+   "zigzag",
+   [
+    "base"
+   ]
+  ]
+ ],
+ "start_regions": [
+  [
+   "A",
+   0.4,
+   2.0,
+   -0.45,
+   0.45
+  ],
+  [
+   "B",
+   5.0,
+   6.6,
+   -0.45,
+   0.45
+  ],
+  [
+   "P",
+   2.4,
+   4.6,
+   -0.45,
+   0.45
+  ]
+ ],
+ "episode_categories": [
+  [
+   "A",
+   "A",
+   0.15,
+   10.0
+  ],
+  [
+   "B",
+   "B",
+   0.15,
+   10.0
+  ],
+  [
+   "A",
+   "B",
+   0.25,
+   10.0
+  ],
+  [
+   "B",
+   "A",
+   0.25,
+   10.0
+  ],
+  [
+   "P",
+   "A",
+   0.1,
+   30.0
+  ],
+  [
+   "P",
+   "B",
+   0.1,
+   30.0
+  ]
+ ],
+ "min_goal_distance_same_region": 1.0,
+ "start_min_clearance": 0.07,
+ "start_x": 0.4,
+ "start_y": [
+  -0.3,
+  0.3
+ ],
+ "start_yaw_noise_deg": 10.0,
+ "goal_x_from_end": 0.4,
+ "goal_y": [
+  -0.3,
+  0.3
+ ],
+ "goal_tolerance": 0.2,
+ "region_margin": 0.05,
+ "grid_resolution": 0.01,
+ "segment_step": 0.005,
+ "fabrication_min_gap": 0.03,
+ "min_pole_deviation": 0.1,
+ "lidar_hfov_deg": 28.0,
+ "lidar_range": 12.0,
+ "dense_columns": 15,
+ "sparse_columns": 5,
+ "cfg_digest": "2b5ae48a0813"
+}

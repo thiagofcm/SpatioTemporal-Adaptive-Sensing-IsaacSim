@@ -55,7 +55,7 @@ from st_nav.scenes import sectioned_corridor as SCOR  # noqa: E402
 from st_nav.scenes.sectioned import cspace as CS  # noqa: E402
 from st_nav.sensors.lidar import apply_lidar3d_preset  # noqa: E402
 from st_nav.scenes.sectioned.geometry import (build_geometry, enumerate_keys, episode_geometry, episode_key,  # noqa: E402
-                                              sample_episodes)
+                                              key_probabilities, sample_episodes)
 from st_nav.tasks.nav2d.corridor_env import OUTCOME_NAMES  # noqa: E402
 from st_nav.tasks.nav2d.corridor_env_lidar3d_cfg import CorridorNavLidar3DEnvCfg  # noqa: E402
 from st_nav.tasks.nav2d.sectioned_corridor_lidar3d_cfg import SectionedCorridorLidar3DEnvCfg  # noqa: E402
@@ -197,7 +197,8 @@ ok("S2_pole_bodies_posed_and_parked", worst["pole_body_pose_err_m"] < 1e-4 and w
 ok("S2_robot_at_start", worst["robot_start_err_m"] < 1e-3, worst)
 allids = [i for x in rounds for i in x["ids"]]
 freq = {k.id: allids.count(k.id) / len(allids) for k in enumerate_keys(L)}
-ok("S2_structural_frequencies", set(allids) <= set(freq) and max(abs(v - 1 / 12) for v in freq.values()) < 0.05,
+PROB = key_probabilities(L)
+ok("S2_structural_frequencies", set(allids) <= set(freq) and max(abs(v - PROB[k]) for k, v in freq.items()) < 0.05,
    {"draws": len(allids), "freq": {k: round(v, 3) for k, v in freq.items()}})
 res["reset_rounds"] = [{k: v for k, v in x.items() if k != "ids"} for x in rounds]
 
@@ -213,7 +214,7 @@ def build_paths(max_margin=0.10, ds=0.01):
         g = build_geometry(k, L)
         ob = CS.Obstacles(g.boxes, g.poles)
         ext = (0, L.length, -L.width / 2, L.width / 2)
-        bn = CS.CGrid(ob, R_eff, ext, 0.01).bottleneck(L.section_bounds[1][0], L.section_bounds[2][1]) - R_eff
+        bn = CS.CGrid(ob, R_eff, ext, 0.01).bottleneck(*L.section_bounds[k.pole_section]) - R_eff
         margin = float(min(max_margin, bn - 0.01))
         grid = CS.CGrid(ob, R_eff + margin, ext, 0.01)
         path, _ = grid.shortest_path(L.start_center, L.goal_center, L.segment_step)
@@ -234,8 +235,40 @@ PLEN = torch.tensor([len(v) for v in PATHS.values()], device=dev)
 prog = torch.zeros(N, dtype=torch.long, device=dev)
 
 
+EPISODE_PATHS = bool(L.start_regions)          # 7.0 m corridor: per-episode start / goal (categories) -> per-env paths
+
+
+def replan(max_margin=0.10, ds=0.01):
+    """Episode categories: one C-space path per env from its start to its goal on its own (displaced) poles, extra
+    margin = min(max_margin, bottleneck - 1 cm, start / goal clearance - R - 5 mm); replaces PT / PLEN / PMAX."""
+    global PT, PLEN, PMAX
+    if not EPISODE_PATHS:
+        return
+    d = sample_episodes(L, corr.episode_seed.cpu())
+    ext = (0, L.length, -L.width / 2, L.width / 2)
+    paths = []
+    for i in range(N):
+        g = episode_geometry(L, d, i)
+        ob = CS.Obstacles(g.boxes, g.poles)
+        s, e = d["start"][i, :2].numpy().astype(float), d["goal"][i].numpy().astype(float)
+        end_cl = float(ob.clearance(np.stack([s, e])).min()) - R_eff - 0.005
+        margin = min(max_margin, end_cl)
+        if d["category_index"][i] >= 0 and L.category_names[int(d["category_index"][i])].split("->")[0] != \
+                L.category_names[int(d["category_index"][i])].split("->")[1]:
+            bn = CS.CGrid(ob, R_eff, ext, 0.01).bottleneck(*L.section_bounds[g.key.pole_section]) - R_eff
+            margin = min(margin, bn - 0.01)
+        path, _ = CS.CGrid(ob, R_eff + max(margin, 0.0), ext, 0.01).shortest_path(tuple(s), tuple(e), L.segment_step)
+        q = CS.resample(path if path is not None else np.stack([s, e]), ds)
+        q[:, 0] += corr.x_offset
+        paths.append(q)
+    PMAX = max(len(v) for v in paths)
+    PT = torch.stack([torch.tensor(np.pad(v, ((0, PMAX - len(v)), (0, 0)), mode="edge"), dtype=torch.float32)
+                      for v in paths]).to(dev)
+    PLEN = torch.tensor([len(v) for v in paths], device=dev)
+
+
 def pure_pursuit(look=0.22, v_ref=0.20):
-    pid = torch.tensor([PID[i] for i in corr.layout_ids()], device=dev)
+    pid = torch.arange(N, device=dev) if EPISODE_PATHS else torch.tensor([PID[i] for i in corr.layout_ids()], device=dev)
     path = PT[pid]                                                     # (N, P, 2)
     p, yaw = corr.robot_pose2d()
     d = torch.linalg.norm(path - p[:, None], dim=-1)
@@ -257,6 +290,7 @@ def pure_pursuit(look=0.22, v_ref=0.20):
 genv.reset()
 prog.zero_()
 settle()
+replan()
 lid = corr.lidar
 H_WALL = corr.cfg.wall_height
 TOL_BOX, TOL_CYL = 1e-3, 2e-3
@@ -361,6 +395,7 @@ ok("S5_contact_only_at_zero_clearance", contact_far == 0 and fc.numel() == N,
 # ---------------------------------------------------------------------------- S6 scripted traversal + recording
 obs, _ = genv.reset()
 prog.zero_()
+replan()
 rec = EpisodeRecorder(u)
 rec.record_reset(obs)
 done_once = torch.zeros(N, dtype=torch.bool, device=dev)
@@ -369,6 +404,7 @@ minc = torch.full((N,), float("inf"), device=dev)
 start0 = corr.start.clone()
 goal0 = corr.goal.clone()
 ids0 = corr.layout_ids()
+cats0 = corr.episode_categories()
 seeds0 = corr.episode_seed.clone()
 for k in range(int(u.max_episode_length) + 2):
     a = pure_pursuit()
@@ -391,7 +427,7 @@ Rr = {k: v.cpu().numpy() for k, v in res_ep.items()}
 rows = []
 for i in range(N):
     oc = OUTCOME_NAMES.get(int(Rr["outcome"][i]), "running")
-    rows.append({"episode": i, "layout_id": ids0[i], "start_x": float(start0[i, 0]), "start_y": float(start0[i, 1]),
+    rows.append({"episode": i, "layout_id": ids0[i], "category": cats0[i], "start_x": float(start0[i, 0]), "start_y": float(start0[i, 1]),
                  "start_theta": float(start0[i, 2]), "goal_x": float(goal0[i, 0]), "goal_y": float(goal0[i, 1]),
                  "success": oc == "goal", "outcome": oc, "n_steps": int(Rr["steps"][i]),
                  "duration_s": round(float(Rr["steps"][i]) * u.step_dt, 2), "min_clearance_m": round(float(Rr["min_clear"][i]), 4)})
@@ -419,7 +455,11 @@ for r in rows:
     fam = r["layout_id"].split("-")[0]
     by.setdefault(fam, {}).setdefault(r["outcome"], 0)
     by[fam][r["outcome"]] += 1
-res["scripted_traversal"] = {"by_family": by, "success_rate": float(np.mean([r["success"] for r in rows])),
+by_cat = {}
+for r in rows:
+    by_cat.setdefault(r["category"] or "-", {}).setdefault(r["outcome"], 0)
+    by_cat[r["category"] or "-"][r["outcome"]] += 1
+res["scripted_traversal"] = {"by_family": by, "by_category": by_cat, "success_rate": float(np.mean([r["success"] for r in rows])),
                              "min_clearance_m": float(np.min([r["min_clearance_m"] for r in rows]))}
 ok("S6_scripted_traversal", res["scripted_traversal"]["success_rate"] >= 0.9, res["scripted_traversal"])
 geo = json.load(open(os.path.join(rec_dir, ED.episode_dir_name(0), "world_geometry.json")))

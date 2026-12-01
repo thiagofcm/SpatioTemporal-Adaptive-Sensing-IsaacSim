@@ -50,6 +50,21 @@ Being stuck in phase 2 means the policy is cautious but lacks direction (look at
 |---|---|
 | `length_steps` | mean episode length in control steps (5 Hz; 350 = the 70 s timeout). High while the policy only survives (timeouts); it then decreases as goals are reached faster. |
 | `min_clearance_m` | mean, over episodes, of the smallest footprint clearance reached during the episode (m). Below 0.05 means safety violations; a healthy navigating policy stays above it. |
+| `mean_speed_mps` | mean, over episodes, of the measured forward speed of the base, averaged over the episode (m/s; at most 0.22). Low values with many timeouts mean slow driving. |
+| `mean_abs_yaw_rate_radps` | mean, over episodes, of the measured absolute yaw rate (rad/s). High values while driving straight paths mean oscillating steering. |
+
+### `Episode_Category/*`: by episode category (7.0 m sectioned corridor)
+
+Logged during training by scenes with episode categories (NAV14 onwards). Each value is averaged over the episodes of
+that group that ended in the iteration.
+
+| Tag | Meaning |
+|---|---|
+| `intra_goal`, `intra_collision`, `intra_timeout` | outcome fractions of the free-space episodes, where start and goal are in the same region (A→A, B→B). Collision covers both safety violations and physical collisions. |
+| `inter_goal`, `inter_collision`, `inter_timeout` | the same for the pole-crossing episodes (A→B, B→A) |
+| `intra_return`, `inter_return` | mean episode return of each group (the sum of the `Episode_Reward/*` terms) |
+| `pole_start_goal`, `pole_start_collision`, `pole_start_timeout`, `pole_start_return` | the same for episodes starting inside the pole section (P→A, P→B; NAV18 onwards, training only) |
+| `A_to_A_goal`, `B_to_B_goal`, `A_to_B_goal`, `B_to_A_goal` (+ `P_to_A_goal`, `P_to_B_goal`) | success fraction per category |
 
 ### `Episode_Reward/*`: the reward split into its terms
 

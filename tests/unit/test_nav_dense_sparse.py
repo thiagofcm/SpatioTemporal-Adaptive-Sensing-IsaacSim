@@ -92,7 +92,8 @@ def test_protocol_sec_c120():
     e1, e2 = protocol_episodes(L, "sec_c120"), protocol_episodes(L, "sec_c120")
     assert e1 == e2 and len(e1) == 120
     keys = [k.id for k in enumerate_keys(L)]
-    assert [e["layout_id"] for e in e1] == [k for k in keys for _ in range(PROTOCOLS["sec_c120"]["per_config"])]
+    assert PROTOCOLS["sec_c120"]["episodes"] == 120 and len(keys) == 12
+    assert [e["layout_id"] for e in e1] == [k for k in keys for _ in range(10)]                  # 10 per configuration
     for e in e1:
         assert e["start"][0] == L.start_x and L.start_y[0] <= e["start"][1] <= L.start_y[1]
         assert abs(e["start"][2]) <= 10.0 * 3.141592653589793 / 180 + 1e-6

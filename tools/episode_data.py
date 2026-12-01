@@ -43,12 +43,14 @@ TRAJECTORY_FIELDS = ["step", "t_sim", "x", "y", "yaw", "v_mps", "w_radps", "goal
                      "distance_traveled_m"]
 STEP_FIELDS = ["step", "t_sim", "action_v", "action_w", "cmd_v_mps", "cmd_w_radps", "act_v_mps", "act_w_radps",
                "reward", "r_progress", "r_proximity", "r_time", "r_goal", "r_collision", "r_timeout", "cumulative_reward",
-               "scan_fresh", "beams_acquired", "min_lidar_m", "goal_distance_m", "clearance_m", "done", "outcome"]
+               "scan_fresh", "beams_acquired", "min_lidar_m", "goal_distance_m", "clearance_m", "done", "outcome",
+               "action_raw_v", "action_raw_w"]          # raw policy output before the [-1, 1] clip (blank if not recorded)
 FILE_INDEX = {
     "metadata.json": "episode, outcome, seeds, robot, actuator, LiDAR, sensing, moving obstacles, DR flags",
     "world_geometry.json": "all walls of this episode (cx, cy, length, thickness, yaw) and moving-obstacle paths",
     "trajectory.csv": "row k = robot state after step k (row 0 = reset): pose, base_link velocity, goal distance, clearance",
-    "steps.csv": "row k = step k: policy action in [-1, 1], command (m/s, rad/s), actuator output, reward terms, sensing, done",
+    "steps.csv": "row k = step k: policy action in [-1, 1], command (m/s, rad/s), actuator output, reward terms, sensing, done, "
+                 "raw (pre-clip) policy action",
     "lidar.npz": "2D: row k = scan of the observation after step k: ranges (observed, noisy; NaN where not observed), "
                  "ranges_clean, per-beam acquisition time/flag, sensor origin pose at acquisition. 3D (layout per_scan): acquired scans only + row_scan_index (see "
                  "lidar_scans_note)",

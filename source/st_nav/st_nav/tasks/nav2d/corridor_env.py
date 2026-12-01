@@ -98,6 +98,8 @@ class CorridorNavEnv(DirectRLEnv):
         self.scan_t = torch.zeros(n, device=dev)
         self.outcome = torch.zeros(n, dtype=torch.long, device=dev)
         self.ep_sums = {k: torch.zeros(n, device=dev) for k in REWARD_TERMS}
+        self.ep_v_sum = torch.zeros(n, device=dev)             # per-episode sums of the measured base twist (logging)
+        self.ep_w_abs_sum = torch.zeros(n, device=dev)
         self.ep_min_clearance = torch.full((n,), float("inf"), device=dev)
         self._goal_dist = torch.zeros(n, device=dev)
         self._clear = torch.zeros(n, device=dev)
@@ -125,6 +127,9 @@ class CorridorNavEnv(DirectRLEnv):
         self.corr.sim_time += self.step_dt
         self._goal_dist = self.corr.goal_distance()
         self._clear = self.corr.footprint_clearance()
+        rd = self.corr.robot.data
+        self.ep_v_sum += rd.root_link_lin_vel_b[:, 0]
+        self.ep_w_abs_sum += rd.root_link_ang_vel_b[:, 2].abs()
         goal = self._goal_dist < self.cfg.goal_tolerance
         physical = (self._clear <= 0.0) & ~goal                  # goal has priority (reference order)
         safety = (self._clear < self.cfg.safety_margin) & ~goal  # includes physical collisions
@@ -174,6 +179,10 @@ class CorridorNavEnv(DirectRLEnv):
             log["Episode/min_clearance_m"] = self.ep_min_clearance[ended].clone()
             for code, name in OUTCOME_NAMES.items():
                 log[f"Episode_Termination/{name}"] = (self.outcome[ended] == code).float()
+            steps = self.episode_length_buf[ended].float().clamp(min=1)
+            log["Episode/mean_speed_mps"] = self.ep_v_sum[ended] / steps
+            log["Episode/mean_abs_yaw_rate_radps"] = self.ep_w_abs_sum[ended] / steps
+            log.update(self._category_log(ended))
             self.extras["log"] = log
         self.extras["outcome"] = self.outcome.clone()                     # per env; valid for envs reset this step
         super()._reset_idx(env_ids)                                       # scene.reset, episode_length_buf = 0
@@ -184,8 +193,41 @@ class CorridorNavEnv(DirectRLEnv):
         self.next_scan_t[env_ids] = 0.0                                   # force a fresh scan in this step's obs
         for k in REWARD_TERMS:
             self.ep_sums[k][env_ids] = 0.0
+        self.ep_v_sum[env_ids] = 0.0
+        self.ep_w_abs_sum[env_ids] = 0.0
         self.ep_min_clearance[env_ids] = float("inf")
         self.prev_goal_dist[env_ids] = self.corr.goal_distance()[env_ids]  # no artificial progress after reset
+
+    def _category_log(self, ended: torch.Tensor) -> dict:
+        """Episode-category metrics of the ended episodes (scenes with episode categories, e.g. the 7.0 m sectioned
+        corridor): per group (intra = same start / goal region, inter = different, pole_start = start region that is
+        never a goal region, e.g. inside the pole section) goal / collision (safety or
+        physical) / timeout fractions and return, and goal fraction per category. Every key is present on every log
+        step (possibly empty), so the RSL-RL logger averages over the ended episodes of the iteration."""
+        layout = getattr(self.corr, "layout", None)
+        cats = getattr(layout, "episode_categories", ()) if layout is not None else ()
+        if not cats or not hasattr(self.corr, "episode_category"):
+            return {}
+        c = self.corr.episode_category[ended]
+        oc = self.outcome[ended]
+        ret = sum(self.ep_sums[k][ended] for k in REWARD_TERMS)
+        goals = {cc[1] for cc in cats}
+        grp = torch.tensor([0 if cc[0] == cc[1] else (2 if cc[0] not in goals else 1) for cc in cats], device=self.device)
+        g_of = torch.where(c >= 0, grp[c.clamp(min=0)], torch.full_like(c, -1))   # 0 intra, 1 inter, 2 pole start
+        intra, inter, pstart = g_of == 0, g_of == 1, g_of == 2
+        goal = (oc == GOAL).float()
+        coll = ((oc == SAFETY_VIOLATION) | (oc == PHYSICAL_COLLISION)).float()
+        tout = (oc == TIMEOUT).float()
+        log = {}
+        groups = [("intra", intra), ("inter", inter)] + ([("pole_start", pstart)] if bool((grp == 2).any()) else [])
+        for g, m in groups:
+            log[f"Episode_Category/{g}_goal"] = goal[m]
+            log[f"Episode_Category/{g}_collision"] = coll[m]
+            log[f"Episode_Category/{g}_timeout"] = tout[m]
+            log[f"Episode_Category/{g}_return"] = ret[m]
+        for i, cc in enumerate(cats):
+            log[f"Episode_Category/{cc[0]}_to_{cc[1]}_goal"] = goal[c == i]
+        return log
 
     # ------------------------------------------------------------------------------------------------ observations
     def _robot_state(self):

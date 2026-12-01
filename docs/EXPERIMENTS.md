@@ -172,14 +172,35 @@ bin/isaacrun -g <gpu> -- python Navigation/scripts/replay_episode_isaac.py --hea
 
 ## Sectioned corridor (scene `sectioned_corridor`, task `STNav-TB4-SectionedCorridor-Lidar3D-v0`)
 
-A straight 6 m x 1.5 m corridor: start | poles or empty | empty or poles | goal (0.8 / 2.2 / 2.2 / 0.8 m). Each episode
-draws one predefined pole arrangement (zigzag, diagonal, triangle; row at probability 0) and the section order, keyed by
-the episode seed. Layout code (Kit-free): `source/st_nav/st_nav/scenes/sectioned/`; runtime:
-`st_nav/envs/sectioned_corridor_scene.py`; env config: `tasks/nav2d/sectioned_corridor_lidar3d_cfg.py` (8 m env spacing,
-goal-distance normalization 6, 50 s episodes).
+**Current default (7.0 m):** empty A | poles | empty B, 2.4 / 2.2 / 2.4 m, 1.5 m wide.
+- Only the zigzag base layout is used. Its poles are displaced per episode by an entry drawn from a validated pool
+  (±10 cm along the corridor, ±2 cm across).
+- Goal-distance normalization 7, 60 s episodes, evaluation protocol `sec3p_c180` (see below).
+- Episodes: four categories, A→A, B→B, A→B and B→A, 25% each by default and configurable. Starts and goals are drawn
+  in regions A (x 0.4 to 2.0 m) and B (x 5.0 to 6.6 m), with |y| ≤ 0.45 m. Same-region goals are at least 1.0 m from
+  the start, and the start heading points to the goal ± 10°.
+- Evaluation protocol `sec3p_c180` (default): 180 episodes, 30 per category including the pole-section starts. The pole
+  displacements come from the pool, and the protocol seed is 7000. Success is reported per category and per group (intra /
+  inter / pole start) in `summary.json` and `summary.csv`. `sec3_c120` (nominal poles, 120 episodes) is still
+  available.
+- Specification: [sectioned_corridor_7m.md](sectioned_corridor_7m.md). The resolved layout of a training run is in
+  its `params/layout.json`.
+
+**Earlier corridor (6.0 m), used by NAV06 to NAV13:** start | poles or empty | empty or poles | goal (0.8 / 2.2 / 2.2 /
+0.8 m).
+- Each episode draws one predefined pole arrangement (zigzag, diagonal or triangle; row at probability 0) and the
+  section order, keyed by the episode seed.
+- Goal-distance normalization 6, 50 s episodes, evaluation protocol `sec_c120`. These configs select the corridor
+  explicitly.
+
+Code:
+- Layout code (Kit-free): `source/st_nav/st_nav/scenes/sectioned/`.
+- Runtime: `st_nav/envs/sectioned_corridor_scene.py`.
+- Environment config: `tasks/nav2d/sectioned_corridor_lidar3d_cfg.py` (8 m spacing between environments).
 
 ```bash
-python tools/sectioned_layouts.py                    # validate the templates -> Navigation/layouts/sectioned_v2/
+python tools/sectioned_layouts.py                    # validate the templates -> Navigation/layouts/sectioned_v2/ (6.0 m)
+python tools/sectioned_layouts.py --section_lengths 2.4 2.2 2.4 --out Navigation/layouts/sectioned_v3     # 7.0 m
 bin/isaacrun -g <gpu> -- python tests/sim/sectioned_corridor_validation.py --headless           # Isaac Lab integration checks
 bin/isaacrun -g <gpu> -- python tests/sim/sectioned_corridor_render.py --headless --enable_cameras   # RTX views of the env
 ```

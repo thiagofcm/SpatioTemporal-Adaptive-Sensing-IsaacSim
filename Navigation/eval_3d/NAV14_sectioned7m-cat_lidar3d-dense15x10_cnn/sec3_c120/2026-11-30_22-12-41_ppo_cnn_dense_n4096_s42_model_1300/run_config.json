@@ -1,0 +1,2375 @@
+{
+ "exp_id": "NAV14_sectioned7m-cat_lidar3d-dense15x10_cnn",
+ "protocol": "sec3_c120",
+ "protocol_settings": {
+  "episodes": 120,
+  "seed": 5000,
+  "timeout_s": 60.0,
+  "sections": 3
+ },
+ "mode": "dense",
+ "checkpoint": "Navigation/runs_3d/NAV14_sectioned7m-cat_lidar3d-dense15x10_cnn/2026-11-30_22-12-41_ppo_cnn_dense_n4096_s42/model_1300.pt",
+ "settings": {
+  "episodes": 120,
+  "timeout_s": 60.0,
+  "seed": 42
+ },
+ "training_run_config": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/Navigation/runs_3d/NAV14_sectioned7m-cat_lidar3d-dense15x10_cnn/2026-11-30_22-12-41_ppo_cnn_dense_n4096_s42/params/config.yaml",
+ "command": [
+  "Navigation/scripts/dense/evaluate_dense.py",
+  "--headless",
+  "--checkpoint",
+  "Navigation/runs_3d/NAV14_sectioned7m-cat_lidar3d-dense15x10_cnn/2026-11-30_22-12-41_ppo_cnn_dense_n4096_s42/model_1300.pt"
+ ],
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "e814177561b92aac182b5454c29a28786dc52540",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "recording_schema": "1.1",
+ "env_cfg_resolved": {
+  "viewer": {
+   "eye": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "lookat": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cam_prim_path": "/OmniverseKit_Persp",
+   "resolution": [
+    1280,
+    720
+   ],
+   "origin_type": "world",
+   "env_index": 0,
+   "asset_name": null,
+   "body_name": null
+  },
+  "sim": {
+   "physics_prim_path": "/physicsScene",
+   "device": "cuda:0",
+   "dt": 0.01,
+   "render_interval": 20,
+   "gravity": [
+    0.0,
+    0.0,
+    -9.81
+   ],
+   "enable_scene_query_support": false,
+   "use_fabric": true,
+   "physx": {
+    "solver_type": 1,
+    "solve_articulation_contact_last": false,
+    "min_position_iteration_count": 1,
+    "max_position_iteration_count": 255,
+    "min_velocity_iteration_count": 0,
+    "max_velocity_iteration_count": 255,
+    "enable_ccd": false,
+    "enable_stabilization": false,
+    "enable_external_forces_every_iteration": false,
+    "enable_enhanced_determinism": false,
+    "bounce_threshold_velocity": 0.5,
+    "friction_offset_threshold": 0.04,
+    "friction_correlation_distance": 0.025,
+    "gpu_max_rigid_contact_count": 8388608,
+    "gpu_max_rigid_patch_count": 524288,
+    "gpu_found_lost_pairs_capacity": 2097152,
+    "gpu_found_lost_aggregate_pairs_capacity": 33554432,
+    "gpu_total_aggregate_pairs_capacity": 2097152,
+    "gpu_collision_stack_size": 67108864,
+    "gpu_heap_capacity": 67108864,
+    "gpu_temp_buffer_capacity": 16777216,
+    "gpu_max_num_partitions": 8,
+    "gpu_max_soft_body_contacts": 1048576,
+    "gpu_max_particle_contacts": 1048576
+   },
+   "physics_material": {
+    "func": "isaaclab.sim.spawners.materials.physics_materials:spawn_rigid_body_material",
+    "static_friction": 1.0,
+    "dynamic_friction": 1.0,
+    "restitution": 0.0,
+    "friction_combine_mode": "average",
+    "restitution_combine_mode": "average",
+    "compliant_contact_stiffness": 0.0,
+    "compliant_contact_damping": 0.0
+   },
+   "render": {
+    "enable_translucency": null,
+    "enable_reflections": null,
+    "enable_global_illumination": null,
+    "antialiasing_mode": null,
+    "enable_dlssg": null,
+    "enable_dl_denoiser": null,
+    "dlss_mode": null,
+    "enable_direct_lighting": null,
+    "samples_per_pixel": null,
+    "enable_shadows": null,
+    "enable_ambient_occlusion": null,
+    "dome_light_upper_lower_strategy": null,
+    "carb_settings": null,
+    "rendering_mode": null
+   },
+   "create_stage_in_memory": false,
+   "logging_level": "WARNING",
+   "save_logs_to_file": true,
+   "log_dir": null
+  },
+  "ui_window_class_type": "isaaclab.envs.ui.base_env_window:BaseEnvWindow",
+  "seed": 42,
+  "decimation": 20,
+  "is_finite_horizon": false,
+  "episode_length_s": 60.0,
+  "scene": {
+   "num_envs": 120,
+   "env_spacing": 8.0,
+   "lazy_sensor_update": true,
+   "replicate_physics": false,
+   "filter_collisions": true,
+   "clone_in_fabric": false,
+   "terrain": {
+    "class_type": "isaaclab.terrains.terrain_importer:TerrainImporter",
+    "collision_group": -1,
+    "prim_path": "/World/ground",
+    "num_envs": 120,
+    "terrain_type": "plane",
+    "terrain_generator": null,
+    "usd_path": null,
+    "env_spacing": 8.0,
+    "use_terrain_origins": true,
+    "visual_material": {
+     "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+     "diffuse_color": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "emissive_color": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "roughness": 0.5,
+     "metallic": 0.0,
+     "opacity": 1.0
+    },
+    "physics_material": {
+     "func": "isaaclab.sim.spawners.materials.physics_materials:spawn_rigid_body_material",
+     "static_friction": 1.0,
+     "dynamic_friction": 1.0,
+     "restitution": 0.0,
+     "friction_combine_mode": "average",
+     "restitution_combine_mode": "average",
+     "compliant_contact_stiffness": 0.0,
+     "compliant_contact_damping": 0.0
+    },
+    "max_init_terrain_level": null,
+    "debug_vis": false
+   },
+   "robot": {
+    "class_type": "isaaclab.assets.articulation.articulation:Articulation",
+    "prim_path": "/World/envs/env_.*/Robot",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.from_files.from_files:spawn_from_usd",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": null,
+     "deformable_props": null,
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": null,
+      "disable_gravity": false,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": 1.0,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": true,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": null,
+     "activate_contact_sensors": true,
+     "scale": null,
+     "articulation_props": {
+      "articulation_enabled": null,
+      "enabled_self_collisions": false,
+      "solver_position_iteration_count": 16,
+      "solver_velocity_iteration_count": 2,
+      "sleep_threshold": 0.0,
+      "stabilization_threshold": 0.001,
+      "fix_root_link": null
+     },
+     "fixed_tendons_props": null,
+     "spatial_tendons_props": null,
+     "joint_drive_props": null,
+     "visual_material_path": "material",
+     "visual_material": null,
+     "usd_path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/assets/turtlebot4_standard/usd/turtlebot4_standard.usd",
+     "variants": null
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      0.005
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint_pos": {
+      ".*": 0.0
+     },
+     "joint_vel": {
+      ".*": 0.0
+     }
+    },
+    "collision_group": 0,
+    "debug_vis": false,
+    "articulation_root_prim_path": null,
+    "soft_joint_pos_limit_factor": 1.0,
+    "actuators": {
+     "wheels": {
+      "class_type": "isaaclab.actuators.actuator_pd:ImplicitActuator",
+      "joint_names_expr": [
+       "left_wheel_joint",
+       "right_wheel_joint"
+      ],
+      "effort_limit": null,
+      "velocity_limit": null,
+      "effort_limit_sim": 1.0,
+      "velocity_limit_sim": 10.237762237762238,
+      "stiffness": 0.0,
+      "damping": 5.0,
+      "armature": null,
+      "friction": null,
+      "dynamic_friction": null,
+      "viscous_friction": null
+     }
+    },
+    "actuator_value_resolution_debug_print": false
+   },
+   "walls": {
+    "class_type": null,
+    "prim_path": "/World/envs/env_.*/Walls",
+    "spawn": {
+     "func": "st_nav.scenes.spawners:spawn_static_primitive_group",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "boxes": [
+      [
+       0.0,
+       0.825,
+       7.3,
+       0.15,
+       0.6,
+       0.0
+      ],
+      [
+       0.0,
+       -0.825,
+       7.3,
+       0.15,
+       0.6,
+       0.0
+      ],
+      [
+       -3.575,
+       0.0,
+       1.8,
+       0.15,
+       0.6,
+       1.5707963267948966
+      ],
+      [
+       3.575,
+       0.0,
+       1.8,
+       0.15,
+       0.6,
+       1.5707963267948966
+      ]
+     ],
+     "cylinders": [],
+     "collision": true,
+     "box_color": [
+      0.55,
+      0.55,
+      0.6
+     ],
+     "cylinder_color": [
+      0.75,
+      0.45,
+      0.2
+     ]
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "lidar_floor": {
+    "class_type": null,
+    "prim_path": "/World/LidarFloor",
+    "spawn": {
+     "func": "st_nav.scenes.spawners:spawn_static_primitive_group",
+     "visible": false,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "boxes": [
+      [
+       0.0,
+       0.0,
+       130.0,
+       130.0,
+       0.01,
+       0.0
+      ]
+     ],
+     "cylinders": [],
+     "collision": false,
+     "box_color": [
+      0.55,
+      0.55,
+      0.6
+     ],
+     "cylinder_color": [
+      0.75,
+      0.45,
+      0.2
+     ]
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.01
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "lidar": {
+    "class_type": "isaaclab.sensors.ray_caster.multi_mesh_ray_caster:MultiMeshRayCaster",
+    "prim_path": "/World/envs/env_.*/Robot/base_link",
+    "update_period": 0.0,
+    "history_length": 0,
+    "debug_vis": false,
+    "mesh_prim_paths": [
+     {
+      "prim_expr": "{ENV_REGEX_NS}/Walls",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": false
+     },
+     {
+      "prim_expr": "/World/LidarFloor",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": false
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P1",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P2",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P3",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P4",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     }
+    ],
+    "offset": {
+     "pos": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "rot": [
+      0.9982656101847159,
+      0.0,
+      0.05887080365118903,
+      0.0
+     ]
+    },
+    "attach_yaw_only": null,
+    "ray_alignment": "base",
+    "pattern_cfg": {
+     "func": "st_nav.sensors.patterns:beam_list_pattern",
+     "azimuths_deg": [
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0,
+      14.0,
+      12.0,
+      10.0,
+      8.0,
+      6.0,
+      4.0,
+      2.0,
+      0.0,
+      -2.0,
+      -4.0,
+      -6.0,
+      -8.0,
+      -10.0,
+      -12.0,
+      -14.0
+     ],
+     "elevations_deg": [
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      7.0,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      5.444444444444445,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      3.8888888888888893,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      2.333333333333334,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -2.333333333333333,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -3.888888888888889,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -5.444444444444445,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0,
+      -7.0
+     ]
+    },
+    "max_distance": 12.0,
+    "drift_range": [
+     0.0,
+     0.0
+    ],
+    "ray_cast_drift_range": {
+     "x": [
+      0.0,
+      0.0
+     ],
+     "y": [
+      0.0,
+      0.0
+     ],
+     "z": [
+      0.0,
+      0.0
+     ]
+    },
+    "visualizer_cfg": {
+     "prim_path": "/Visuals/RayCaster",
+     "markers": {
+      "hit": {
+       "func": "isaaclab.sim.spawners.shapes.shapes:spawn_sphere",
+       "visible": true,
+       "semantic_tags": null,
+       "copy_from_source": true,
+       "mass_props": null,
+       "rigid_props": null,
+       "collision_props": null,
+       "activate_contact_sensors": false,
+       "visual_material_path": "material",
+       "visual_material": {
+        "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+        "diffuse_color": [
+         1.0,
+         0.0,
+         0.0
+        ],
+        "emissive_color": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "opacity": 1.0
+       },
+       "physics_material_path": "material",
+       "physics_material": null,
+       "radius": 0.02
+      }
+     }
+    },
+    "update_mesh_ids": false,
+    "reference_meshes": true
+   },
+   "contact": {
+    "class_type": "isaaclab.sensors.contact_sensor.contact_sensor:ContactSensor",
+    "prim_path": "/World/envs/env_.*/Robot/base_link",
+    "update_period": 0.0,
+    "history_length": 1,
+    "debug_vis": false,
+    "track_pose": false,
+    "track_contact_points": false,
+    "track_friction_forces": false,
+    "max_contact_data_count_per_prim": 4,
+    "track_air_time": false,
+    "force_threshold": 1.0,
+    "filter_prim_paths_expr": [],
+    "visualizer_cfg": {
+     "prim_path": "/Visuals/ContactSensor",
+     "markers": {
+      "contact": {
+       "func": "isaaclab.sim.spawners.shapes.shapes:spawn_sphere",
+       "visible": true,
+       "semantic_tags": null,
+       "copy_from_source": true,
+       "mass_props": null,
+       "rigid_props": null,
+       "collision_props": null,
+       "activate_contact_sensors": false,
+       "visual_material_path": "material",
+       "visual_material": {
+        "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+        "diffuse_color": [
+         1.0,
+         0.0,
+         0.0
+        ],
+        "emissive_color": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "opacity": 1.0
+       },
+       "physics_material_path": "material",
+       "physics_material": null,
+       "radius": 0.02
+      },
+      "no_contact": {
+       "func": "isaaclab.sim.spawners.shapes.shapes:spawn_sphere",
+       "visible": false,
+       "semantic_tags": null,
+       "copy_from_source": true,
+       "mass_props": null,
+       "rigid_props": null,
+       "collision_props": null,
+       "activate_contact_sensors": false,
+       "visual_material_path": "material",
+       "visual_material": {
+        "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+        "diffuse_color": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "emissive_color": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "opacity": 1.0
+       },
+       "physics_material_path": "material",
+       "physics_material": null,
+       "radius": 0.02
+      }
+     }
+    }
+   },
+   "p1": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P1",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "p2": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P2",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "p3": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P3",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "p4": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P4",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   }
+  },
+  "events": null,
+  "observation_space": 7,
+  "num_observations": null,
+  "state_space": 0,
+  "num_states": null,
+  "observation_noise_model": null,
+  "action_space": 2,
+  "num_actions": null,
+  "action_noise_model": null,
+  "rerender_on_reset": false,
+  "num_rerenders_on_reset": 0,
+  "wait_for_textures": true,
+  "xr": null,
+  "log_dir": null,
+  "v_max": 0.22,
+  "w_max": 2.0,
+  "sensor": "lidar3d",
+  "lidar3d": {
+   "h_fov_deg": [
+    -14.0,
+    14.0
+   ],
+   "v_fov_deg": [
+    -7.0,
+    7.0
+   ],
+   "cols": 15,
+   "rows": 10,
+   "placement": "endpoints",
+   "ray_order": "row_major_top_left",
+   "ray_table": null,
+   "azimuths_deg": null,
+   "elevations_deg": null,
+   "grid_row": null,
+   "grid_col": null,
+   "mount_pos": [
+    0.0,
+    0.0,
+    0.4
+   ],
+   "mount_rpy_deg": [
+    0.0,
+    6.75,
+    0.0
+   ],
+   "range_max": 12.0,
+   "range_min": 0.0,
+   "noise_type": "gaussian",
+   "noise_sigma": 0.01,
+   "period_s": 0.25,
+   "include_floor": true
+  },
+  "lidar_period_s": 0.2,
+  "lidar_noise": true,
+  "goal_distance_norm": 7.0,
+  "goal_tolerance": 0.2,
+  "safety_margin": 0.05,
+  "rewards": {
+   "progress_scale": 10.0,
+   "proximity_scale": 1.0,
+   "proximity_clearance": 0.15,
+   "time_penalty_per_s": 0.1,
+   "goal_reward": 30.0,
+   "collision_penalty": 30.0,
+   "timeout_penalty": 0.0
+  },
+  "wall_height": 0.6,
+  "baffle_height": 0.6,
+  "obstacle_height": 0.5,
+  "scene_name": "sectioned_corridor",
+  "active_obstacles": [
+   1,
+   2
+  ],
+  "obstacle_presence_dr": false,
+  "obstacle_speed_dr": false,
+  "obstacle_y_dr": false,
+  "obstacle_radius_dr": false,
+  "start_pose_dr": true,
+  "bank_size": 1024,
+  "privileged_critic": false,
+  "obs_layout": "image",
+  "bank_seed": 0,
+  "bank_assignment": "random",
+  "offsets_from_bank": false,
+  "start_poses": null,
+  "goals": null,
+  "fast_path": [],
+  "layout": {
+   "section_lengths": [
+    2.4,
+    2.2,
+    2.4
+   ],
+   "family_probs": [
+    [
+     "zigzag",
+     1.0
+    ],
+    [
+     "diagonal",
+     0.0
+    ],
+    [
+     "triangle",
+     0.0
+    ],
+    [
+     "row",
+     0.0
+    ]
+   ],
+   "family_variants": [
+    [
+     "zigzag",
+     [
+      "base"
+     ]
+    ]
+   ],
+   "start_regions": [
+    [
+     "A",
+     0.4,
+     2.0,
+     -0.45,
+     0.45
+    ],
+    [
+     "B",
+     5.0,
+     6.6,
+     -0.45,
+     0.45
+    ]
+   ],
+   "episode_categories": [
+    [
+     "A",
+     "A",
+     0.25
+    ],
+    [
+     "B",
+     "B",
+     0.25
+    ],
+    [
+     "A",
+     "B",
+     0.25
+    ],
+    [
+     "B",
+     "A",
+     0.25
+    ]
+   ],
+   "min_goal_distance_same_region": 1.0,
+   "p_poles_first": 0.5,
+   "pole_jitter_bank": "Navigation/layouts/zigzag_jitter/zigzag_dx10_dy2.json",
+   "start_x": 0.4,
+   "start_y": [
+    -0.3,
+    0.3
+   ],
+   "start_yaw_noise_deg": 10.0,
+   "goal_x_from_end": 0.4,
+   "goal_y": [
+    -0.3,
+    0.3
+   ],
+   "episodes": [
+    [
+     "zigzag-base_poles_middle",
+     0.8237,
+     -0.119568,
+     0.446878,
+     1.79715,
+     0.231273
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.638425,
+     0.182912,
+     -0.508509,
+     1.914753,
+     -0.381087
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.440486,
+     -0.322187,
+     2.669811,
+     0.431328,
+     0.34547
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.417914,
+     -0.047886,
+     0.403434,
+     1.864358,
+     0.420304
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.719473,
+     0.014184,
+     2.971268,
+     0.507335,
+     0.366382
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.707264,
+     -0.009475,
+     0.528434,
+     1.685961,
+     0.427017
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.499708,
+     -0.444162,
+     2.502527,
+     0.548412,
+     0.127896
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.41959,
+     0.15631,
+     -2.655865,
+     0.428584,
+     -0.305695
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.659959,
+     -0.324525,
+     2.640368,
+     0.706149,
+     0.229313
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.569672,
+     -0.237642,
+     2.523352,
+     0.695663,
+     0.440062
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.811497,
+     0.388454,
+     -2.636238,
+     0.549434,
+     -0.275028
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.073606,
+     0.189665,
+     -0.490945,
+     1.992087,
+     -0.238046
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.974012,
+     -0.362452,
+     3.028121,
+     0.868793,
+     -0.098318
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.738265,
+     -0.18718,
+     0.33953,
+     1.990943,
+     0.35676
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.966364,
+     -0.14515,
+     2.867252,
+     0.863572,
+     0.010229
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.21566,
+     0.172566,
+     -2.335377,
+     0.400376,
+     -0.43091
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.626176,
+     0.314905,
+     -0.809418,
+     1.451287,
+     -0.316356
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.592216,
+     0.375242,
+     -0.366495,
+     1.597097,
+     -0.092925
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.667482,
+     -0.351184,
+     0.64288,
+     1.542128,
+     0.254469
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.520822,
+     0.389576,
+     -0.207258,
+     1.634096,
+     0.286645
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.496327,
+     -0.254645,
+     0.141535,
+     1.859372,
+     -0.106141
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.79742,
+     0.285784,
+     -0.137384,
+     1.856368,
+     0.110654
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.459487,
+     0.359281,
+     -2.987428,
+     0.437116,
+     0.108634
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.869011,
+     -0.1928,
+     -3.037125,
+     0.491552,
+     -0.114805
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.513644,
+     0.088025,
+     -0.272762,
+     1.941807,
+     -0.258719
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.9309,
+     0.048376,
+     0.283063,
+     1.947934,
+     0.262006
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.767234,
+     -0.367801,
+     2.405428,
+     0.93167,
+     0.444867
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.479632,
+     0.18815,
+     -0.249835,
+     1.510479,
+     -0.114934
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.663789,
+     -0.068955,
+     0.217606,
+     1.800011,
+     0.366455
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.951689,
+     -0.434273,
+     0.789603,
+     1.860841,
+     0.239304
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.069383,
+     0.427399,
+     -2.057271,
+     5.471131,
+     -0.420901
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.87122,
+     0.127505,
+     -2.469393,
+     5.000075,
+     -0.408305
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.488925,
+     -0.38254,
+     0.10479,
+     6.528778,
+     -0.227829
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.381541,
+     0.332177,
+     -2.937432,
+     5.257037,
+     0.110587
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.561551,
+     -0.137864,
+     2.743716,
+     5.226477,
+     0.404406
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.587696,
+     0.075402,
+     -2.925436,
+     5.266684,
+     -0.117281
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.174234,
+     0.368197,
+     -2.464127,
+     5.079492,
+     -0.41284
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.293062,
+     -0.295766,
+     -3.128578,
+     5.226134,
+     -0.226883
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.915926,
+     0.141174,
+     -2.628771,
+     5.001295,
+     -0.390842
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.019867,
+     -0.118972,
+     0.244108,
+     6.206937,
+     0.407645
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.572943,
+     -0.083366,
+     -0.207697,
+     6.577656,
+     -0.370248
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.352137,
+     0.133853,
+     -0.366475,
+     6.279974,
+     -0.27465
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.152457,
+     -0.397088,
+     0.121593,
+     6.390647,
+     -0.327471
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.867538,
+     -0.335906,
+     0.710784,
+     6.59604,
+     0.36392
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.294541,
+     -0.279301,
+     2.77237,
+     5.312382,
+     0.25001
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.321386,
+     0.274821,
+     -0.283673,
+     6.575638,
+     0.036757
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.763318,
+     0.356629,
+     -0.756037,
+     6.491208,
+     -0.422464
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.577151,
+     -0.146293,
+     0.424773,
+     6.500306,
+     0.256003
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.066612,
+     -0.416143,
+     2.872885,
+     5.088706,
+     -0.091597
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.311191,
+     0.33299,
+     -0.234621,
+     6.504071,
+     0.027386
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.474719,
+     0.055906,
+     3.099719,
+     5.394211,
+     -0.02783
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.435863,
+     -0.350067,
+     2.880155,
+     5.315512,
+     0.013639
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.206054,
+     -0.418477,
+     0.545652,
+     6.30228,
+     0.432169
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.566366,
+     -0.038916,
+     2.754755,
+     5.342344,
+     0.41308
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.406099,
+     -0.377888,
+     0.493397,
+     6.560548,
+     0.440776
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.55384,
+     -0.049708,
+     0.103785,
+     6.592668,
+     0.047612
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.771985,
+     -0.345293,
+     2.247906,
+     5.001541,
+     0.355647
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.652363,
+     0.267125,
+     -0.652509,
+     6.562895,
+     -0.41225
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.617827,
+     0.00058,
+     0.216267,
+     6.599349,
+     0.221411
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.072429,
+     -0.176135,
+     -0.132014,
+     6.37572,
+     -0.164768
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.555842,
+     -0.063164,
+     -0.145319,
+     6.29126,
+     -0.290353
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.888673,
+     -0.034604,
+     -0.128727,
+     5.104796,
+     -0.102484
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.432265,
+     -0.103656,
+     0.091357,
+     6.178107,
+     -0.427894
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.829005,
+     -0.19511,
+     -0.110747,
+     5.239133,
+     -0.252059
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.968695,
+     0.081063,
+     0.08075,
+     5.114557,
+     -0.07407
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.586781,
+     0.287926,
+     0.054394,
+     5.654684,
+     -0.155877
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.154085,
+     0.443737,
+     -0.047849,
+     6.115359,
+     0.012291
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.770923,
+     0.409315,
+     -0.072045,
+     5.765282,
+     0.227346
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.839274,
+     -0.113391,
+     0.01621,
+     6.245148,
+     0.386255
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.803585,
+     -0.259668,
+     0.042587,
+     6.346725,
+     0.197666
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.483887,
+     -0.298841,
+     0.052478,
+     6.580896,
+     -0.102132
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.875231,
+     0.391095,
+     -0.269082,
+     5.638503,
+     -0.253202
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.302969,
+     -0.401057,
+     0.049862,
+     5.964612,
+     -0.227145
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.488235,
+     -0.117637,
+     0.208592,
+     5.928784,
+     0.215683
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.682158,
+     -0.126168,
+     0.115978,
+     6.155051,
+     0.29522
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.358425,
+     -0.281459,
+     0.098332,
+     6.134079,
+     -0.175341
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.948904,
+     -0.248003,
+     0.243552,
+     5.000698,
+     0.112971
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.414887,
+     0.277013,
+     -0.036124,
+     5.383679,
+     0.388205
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.734883,
+     0.150238,
+     -0.149037,
+     5.148307,
+     -0.10656
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.791207,
+     -0.392144,
+     0.002104,
+     5.115814,
+     -0.123599
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.083163,
+     -0.407326,
+     0.0336,
+     6.377399,
+     0.010671
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.556872,
+     -0.210662,
+     0.119811,
+     5.522527,
+     -0.195852
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.640038,
+     -0.108384,
+     0.179549,
+     5.140888,
+     0.290492
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.916317,
+     -0.394253,
+     0.09066,
+     5.75969,
+     -0.121044
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.902556,
+     0.031702,
+     -0.001678,
+     6.151489,
+     -0.192646
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.395993,
+     -0.325676,
+     0.079164,
+     5.725239,
+     -0.214728
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.656681,
+     -0.201943,
+     0.049464,
+     5.458289,
+     -0.190666
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.617658,
+     -0.087105,
+     -0.054859,
+     6.362064,
+     0.11767
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.72785,
+     -0.339891,
+     -0.083776,
+     5.403458,
+     -0.388926
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.598636,
+     -0.237394,
+     -0.068357,
+     6.137744,
+     -0.283765
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.277709,
+     -0.105262,
+     3.062989,
+     0.581344,
+     0.198052
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.453702,
+     0.37236,
+     3.107816,
+     1.872325,
+     0.028888
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.015553,
+     -0.306628,
+     3.067018,
+     1.984421,
+     -0.159483
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.062679,
+     0.40423,
+     -2.93948,
+     1.311342,
+     -0.154234
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.509604,
+     -0.406176,
+     3.110024,
+     1.316988,
+     -0.297987
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.48404,
+     -0.036852,
+     2.991642,
+     1.968175,
+     0.203241
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.523352,
+     -0.226762,
+     3.034945,
+     1.029818,
+     -0.075275
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.494348,
+     0.04215,
+     -3.111139,
+     1.652467,
+     0.195289
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.773347,
+     0.176138,
+     3.078159,
+     0.793204,
+     -0.125222
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.99224,
+     -0.344071,
+     3.086338,
+     1.095543,
+     -0.346746
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.924517,
+     -0.265755,
+     -3.066932,
+     0.779187,
+     0.197312
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.822956,
+     0.273287,
+     3.074949,
+     0.829991,
+     -0.231434
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.207256,
+     -0.286543,
+     -3.010213,
+     0.707228,
+     -0.26022
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.551853,
+     -0.160892,
+     -3.081434,
+     0.475068,
+     -0.345258
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.464338,
+     -0.162715,
+     2.956698,
+     0.845873,
+     -0.013442
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.379768,
+     -0.207039,
+     3.139461,
+     0.593115,
+     -0.235021
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.489433,
+     0.142121,
+     -3.024048,
+     1.519423,
+     -0.422181
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.166812,
+     0.312861,
+     -2.970275,
+     0.59451,
+     -0.317411
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.463399,
+     -0.011414,
+     -2.98505,
+     1.183594,
+     -0.06132
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.437037,
+     0.410899,
+     -2.912793,
+     1.346826,
+     -0.427254
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.990688,
+     0.141138,
+     3.10439,
+     1.427632,
+     -0.184455
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.281653,
+     -0.439769,
+     3.09415,
+     0.871768,
+     0.065097
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.576388,
+     0.028963,
+     2.995613,
+     1.405556,
+     0.126703
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.993088,
+     -0.042793,
+     3.002674,
+     0.938873,
+     0.085173
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.979329,
+     0.422688,
+     -2.919366,
+     1.305498,
+     0.021907
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.865381,
+     0.047808,
+     3.084606,
+     1.763115,
+     0.399875
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.526557,
+     -0.052923,
+     -3.035926,
+     1.689287,
+     0.009791
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.243824,
+     0.006872,
+     3.02452,
+     1.572953,
+     -0.239408
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.098566,
+     0.01093,
+     3.131058,
+     1.546091,
+     0.292501
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.83894,
+     0.449796,
+     3.090068,
+     1.866084,
+     0.245827
+    ]
+   ]
+  }
+ }
+}

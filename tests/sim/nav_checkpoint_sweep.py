@@ -7,7 +7,7 @@ Protocols (identical episodes to the official evaluations: episode seeds are res
 checkpoint, so layouts / obstacles / LiDAR noise do not change between checkpoints):
   NAV04 (static S-corridor)   ref_static_c10: 100 episodes, as Navigation/scripts/evaluate_3d.py
   NAV05 (dynamic S-corridor)  ref_chase_c10:  100 episodes, as evaluate_3d.py
-  NAV06 / NAV07 / NAV08 / NAV09 (sectioned corridor) sec_c120: 120 episodes, as Navigation/scripts/{dense,sparse}/
+  sectioned corridor: sec_c120 (4 sections, NAV06-NAV13) / sec3_c120 (3 sections): 120 episodes, as Navigation/scripts/{dense,sparse}/
 Per checkpoint (first episode of every env, steps while the episode runs): success / outcomes, net progress, and
 action statistics: raw mean |mu_v|, |mu_w|, fraction of steps with |mu_w| > 1 (beyond the clip), steering-sign flips
 per step of the clipped action, mean |clipped w action|, mean clipped v action.
@@ -57,10 +57,11 @@ cfg, agent = X.task_cfgs(task)
 X.apply_overrides(cfg, run_env, "env")
 sectioned = cfg.scene_name == "sectioned_corridor"
 if sectioned:                                                    # sec_c120 (Navigation/evaluation/sectioned_protocol.py)
-    from Navigation.evaluation.sectioned_protocol import PROTOCOLS, layout_episodes, protocol_episodes
-    eps = protocol_episodes(cfg.layout.to_layout_cfg(), "sec_c120")
+    from Navigation.evaluation.sectioned_protocol import PROTOCOLS, default_protocol, layout_episodes, protocol_episodes
+    protocol = default_protocol(cfg.layout.to_layout_cfg())        # sec3_c120 (3 sections) / sec_c120 (4)
+    eps = protocol_episodes(cfg.layout.to_layout_cfg(), protocol)
     cfg.layout.episodes = layout_episodes(eps)
-    n, timeout, protocol = len(eps), PROTOCOLS["sec_c120"]["timeout_s"], "sec_c120"
+    n, timeout = len(eps), PROTOCOLS[protocol]["timeout_s"]
     if int(cfg.lidar3d.cols) == 15:
         from Navigation.training.dense.agent_cfg_dense import NavDenseCNNPPORunnerCfg as A
     else:

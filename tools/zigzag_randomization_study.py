@@ -12,6 +12,8 @@ section-centred coordinates); the mirror variant is the y -> -y image, so a symm
     python tools/zigzag_randomization_study.py final [--n 10000]  # proposed bounds: acceptance, metrics, figures
     python tools/zigzag_randomization_study.py bank --n 1200 --dx 0.10 --dy 0.02 --out Navigation/layouts/zigzag_jitter
         # pool of accepted displacements (both section orders) for LayoutCfg.pole_jitter_bank (per-episode draw)
+    python tools/zigzag_randomization_study.py verify --bank <bank.json> --section_lengths 2.4 2.2 2.4 \
+        --out Navigation/layouts/sectioned_v3     # re-check every bank entry in another corridor (same checks)
     (--out Navigation/layouts/zigzag_randomization, --workers N)
 
 Zigzag-specific checks (in addition to the validator):
@@ -242,6 +244,8 @@ def stage_final(out, workers, n, dx, dy, figs_only=False):
 def stage_bank(out, workers, n, dx, dy, seed=20261130):
     """Draw n displacement sets from U(-dx, dx) x U(-dy, dy) per pole, validate each in BOTH section orders, keep the
     sets accepted in both (accept()), write <out>/zigzag_dx<cm>_dy<cm>.json for st_nav.scenes.sectioned.geometry."""
+    if CFG.orders != ("poles_first", "poles_second"):
+        raise SystemExit("bank: generated in the 4-section corridor (both section orders); use verify for other corridors")
     rng = np.random.default_rng(seed)
     nominal = {o: evaluate((NOMINAL, o)) for o in ("poles_first", "poles_second")}
     pts = sample(rng, n, dx, dy)
@@ -297,9 +301,48 @@ def stage_bank(out, workers, n, dx, dy, seed=20261130):
     plot_gallery(res, nominal["poles_first"], os.path.join(out, name.replace(".json", "_gallery.png")))
 
 
-def geometry_signature(cfg: LayoutCfg = CFG) -> dict:
+def stage_verify(out, workers, bank_path):
+    """Every entry of a bank, validated with the same acceptance rules in the corridor CFG (every section order of it),
+    compared with the nominal of that corridor. Writes <out>/zigzag_jitter_verification.json."""
+    bank = json.load(open(bank_path))
+    disp = np.asarray(bank["displacements"], float)
+    nominal = {o: evaluate((NOMINAL, o)) for o in CFG.orders}
+    tasks = [(NOMINAL + d, o) for d in disp for o in CFG.orders]
+    t = time.time()
+    res = run(tasks, workers)
+    print(f"{len(tasks)} validations in {time.time() - t:.0f} s")
+    from collections import Counter
+    fails, ok = Counter(), 0
+    for k in range(len(disp)):
+        rs = res[k * len(CFG.orders):(k + 1) * len(CFG.orders)]
+        a = [accept(r, nominal[r["order"]], TOL) for r in rs]
+        ok += all(x[0] for x in a)
+        for r, (_, fs) in zip(rs, a):
+            for f in fs:
+                fails[f"{r['order']}:{f}"] += 1
+
+    def q(rs, k):
+        v = np.array([r[k] for r in rs if r.get(k) is not None], float)
+        return [round(float(x), 4) for x in np.percentile(v, [0, 5, 50, 95, 100])]
+    doc = {"bank": os.path.relpath(os.path.abspath(bank_path), ROOT), "corridor": geometry_signature(),
+           "orders": list(CFG.orders), "entries": len(disp), "accepted": ok, "rejections": dict(fails),
+           "acceptance_rules": {"tol": TOL, "blocked_gap_max_m": round(D_ROBOT - CLOSED_BUFFER, 4)},
+           "nominal_metrics": {o: {k: nominal[o][k] for k in ("straight_margin", "bottleneck_margin", "pole_deviation",
+                                                               "pole_extra_length")} for o in nominal},
+           "metrics_quantiles_0_5_50_95_100": {o: {k: q([r for r in res if r["order"] == o], k)
+                                                    for k in ("straight_margin", "bottleneck_margin", "pole_deviation",
+                                                              "pole_extra_length")} for o in CFG.orders}}
+    path = os.path.join(out, "zigzag_jitter_verification.json")
+    json.dump(doc, open(path, "w"), indent=1)
+    print(f"accepted {ok} / {len(disp)} in the corridor {list(CFG.section_lengths)} -> {path}")
+    print("rejections:", dict(fails))
+
+
+def geometry_signature(cfg: LayoutCfg | None = None) -> dict:
     """Layout parameters the validation depends on (checked when a bank is loaded)."""
-    return {"section_lengths": list(cfg.section_lengths), "width": cfg.width, "wall_thickness": cfg.wall_thickness,
+    cfg = cfg or CFG
+    return {"pole_section_length": cfg.section_lengths[1], "section_lengths": list(cfg.section_lengths),
+            "width": cfg.width, "wall_thickness": cfg.wall_thickness,
             "footprint_radius": cfg.footprint_radius, "safety_margin": cfg.safety_margin, "pole_radius": cfg.pole_radius}
 
 
@@ -439,18 +482,26 @@ def plot_gallery(res, nominal, path, k=11):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("stage", choices=("sweep", "grid", "final", "bank"))
+    ap.add_argument("stage", choices=("sweep", "grid", "final", "bank", "verify"))
+    ap.add_argument("--bank", default=None, help="verify: bank file")
+    ap.add_argument("--section_lengths", type=float, nargs="+", default=None,
+                    help="corridor (3 or 4 sections); default LayoutCfg (4-section, the bank's corridor)")
     ap.add_argument("--out", default=OUT_DEFAULT)
     ap.add_argument("--workers", type=int, default=min(200, os.cpu_count() or 1))
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--dx", type=float, nargs="+", default=[0.05], help="final: half-width(s), 1 or 4 values")
     ap.add_argument("--dy", type=float, nargs="+", default=[0.02], help="final: half-width(s), 1 or 4 values")
     a = ap.parse_args()
+    global CFG
+    if a.section_lengths:
+        CFG = LayoutCfg(section_lengths=tuple(a.section_lengths))
     os.makedirs(a.out, exist_ok=True)
     if a.stage == "sweep":
         stage_sweep(a.out, a.workers)
     elif a.stage == "grid":
         stage_grid(a.out, a.workers, a.n or 1000)
+    elif a.stage == "verify":
+        stage_verify(a.out, a.workers, a.bank)
     elif a.stage == "bank":
         stage_bank(a.out, a.workers, a.n or 1200, np.array(a.dx), np.array(a.dy))
     else:

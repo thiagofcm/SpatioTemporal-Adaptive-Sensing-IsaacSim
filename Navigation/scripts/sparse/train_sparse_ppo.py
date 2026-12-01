@@ -13,6 +13,7 @@ iteration counter and learning rate. Loading is strict and every tensor is compa
 
 Output: Navigation/runs_3d/<ID>/<date>_<run_name>[_<tag>]/  TensorBoard events, model_*.pt,
     params/env.yaml, params/agent.yaml (resolved), params/config.yaml (YAML + --set), params/run_info.json,
+    params/layout.json (sectioned corridor layout as resolved by the env: regions, categories, layout sampling),
     params/model.txt (actor / critic structure and parameter counts)
 """
 import argparse
@@ -130,6 +131,10 @@ if init:
           f"{n_t} tensors loaded, identical to the checkpoint; start iteration {init['start_iteration']}, "
           f"learning rate {init['learning_rate_start']:.3g}", flush=True)
 dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
+_corr = getattr(env.unwrapped, "corr", None)
+if getattr(_corr, "layout", None) is not None:                  # sectioned corridor: the layout as resolved by the env
+    with open(os.path.join(log_dir, "params", "layout.json"), "w") as f:   # (corridor-dependent defaults filled in)
+        json.dump({**_corr.layout.to_dict(), "cfg_digest": _corr.layout.digest()}, f, indent=1)
 dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent)
 with open(os.path.join(log_dir, "params", "config.yaml"), "w") as f:
     X.yaml.safe_dump({"source": os.path.relpath(os.path.abspath(args.config), X.REPO_ROOT), **exp,

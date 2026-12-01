@@ -55,7 +55,9 @@ def test_cfg_roundtrip_and_validation():
     with pytest.raises(ValueError):
         LayoutCfg(family_probs=(("zigzag", 0.5), ("diagonal", 0.4)))
     with pytest.raises(ValueError):
-        LayoutCfg(section_lengths=(0.8, 2.2, 0.8))
+        LayoutCfg(section_lengths=(0.8, 2.2))                       # 3 (empty A | poles | empty B) or 4 sections
+    with pytest.raises(ValueError):
+        LayoutCfg(section_lengths=(0.8, 2.2, 2.2, 0.8, 0.8))
 
 
 # ----------------------------------------------------------------------------------------------------- templates --

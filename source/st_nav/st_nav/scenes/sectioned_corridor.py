@@ -1,5 +1,7 @@
-"""Scenario `sectioned_corridor`: straight 6 m x 1.5 m corridor with fixed walls, start | poles/empty | empty/poles |
-goal; per episode one predefined pole arrangement (st_nav.scenes.sectioned: templates, validation, sampler).
+"""Scenario `sectioned_corridor`: straight corridor (1.5 m wide) with fixed walls and one predefined pole arrangement
+per episode (st_nav.scenes.sectioned: templates, validation, sampler). Environment default: empty A | poles | empty B,
+2.4 | 2.2 | 2.4 m (7.0 m); the 4-section 6.0 m corridor start | poles/empty | empty/poles | goal (NAV06-NAV13) is
+selected by its section_lengths.
 
 Env-local frame: the corridor is centred in the env cell, x along the corridor (towards the goal), y lateral (+ left);
 env-local x = corridor-frame x - length / 2.
