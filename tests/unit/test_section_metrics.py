@@ -95,9 +95,38 @@ def test_summaries_consumption_over_successes_only():
     succ = [r for r in rows if r["success"] == "True"]
     assert s["mean_frame_count"] == float(np.mean([r["episode_frame_count"] for r in succ]))
     assert s["mean_fps"] == float(np.mean([r["mean_fps"] for r in succ]))
-    assert s["mean_n_steps"] == float(np.mean([r["n_steps"] for r in rows]))
+    assert s["mean_n_steps"] == float(np.mean([r["n_steps"] for r in succ]))
+    assert s["mean_distance_traveled_m"] == float(np.mean([r["distance_traveled_m"] for r in succ]))
+    assert s["mean_nav_return"] == float(np.mean([r["nav_return"] for r in succ]))
+    assert s["n_episodes"] == 9 and s["success_rate"] == 3 / 9 and s["n_collision"] == 3
     import ast
     want = np.mean([ast.literal_eval(r["section_frame_count"]) for r in succ], axis=0)
     assert s["section_mean_frame_count"] == SMX.section_tuple(want)
     none = SMX.summarize_adaptive([r for r in rows if r["success"] != "True"], "none")
     assert np.isnan(none["mean_fps"]) and np.isnan(none["mean_frame_count"]) and "nan" in none["section_mean_fps"]
+
+
+def test_fixed_sections_summary_over_successes_only():
+    """STS01 summary: per-section acquisitions and observation ages over the successful episodes (2026-12-02)."""
+    from AdaptiveSensing.evaluation.spatiotemporal import metrics as SMX
+    g = np.random.default_rng(2)
+    names = ["left", "center", "right"]
+    rows = []
+    for i in range(8):
+        oc = ["success", "collision"][i % 2]
+        r = {"episode": i, "mean_fps": 1.0, "success": str(oc == "success"), "outcome": oc,
+             "adaptive_return": float(g.normal()), "nav_return": float(g.normal()), "n_steps": int(g.integers(5, 350)),
+             "final_goal_distance_m": float(g.uniform()), "distance_traveled_m": float(g.uniform(0, 8)),
+             "episode_frame_count": float(g.uniform(5, 50)), "policy_type": "fixed_sections", "frame_cost": 0.0,
+             "budget": 500, "mean_obs_age_s": float(g.uniform(0, 2)), "max_obs_age_s": float(g.uniform(0, 5))}
+        r.update({f"acq_{n}": int(g.integers(1, 60)) for n in names})
+        rows.append(r)
+    s = SMX.summarize(rows, "run", names, [1.0, 1.0, 1.0], "1-1-1")
+    succ = [r for r in rows if r["success"] == "True"]
+    for n in names:
+        assert s[f"mean_acq_{n}"] == float(np.mean([r[f"acq_{n}"] for r in succ]))
+    assert s["mean_obs_age_s"] == float(np.mean([r["mean_obs_age_s"] for r in succ]))
+    assert s["max_obs_age_s"] == float(np.max([r["max_obs_age_s"] for r in succ]))
+    assert s["mean_fse_success"] == s["mean_frame_count"]
+    none = SMX.summarize([r for r in rows if r["success"] != "True"], "none", names, [1.0] * 3, "1-1-1")
+    assert np.isnan(none["mean_acq_left"]) and np.isnan(none["max_obs_age_s"]) and none["n_collision"] == 4

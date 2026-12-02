@@ -23,10 +23,12 @@ episodes.csv (one row per episode, in this order)
     goal_x, goal_y        env-local frame, metres / radians
     frame_cost, budget    the evaluation's values
 
-summary.csv (one row per evaluated run, in the protocol folder, sorted by mean_fps; reference aggregation: means
-and population standard deviations over all episodes, EXCEPT the sensing consumption: mean_fps, mean_frame_count and
-std_frame_count are over the SUCCESSFUL episodes only (NaN without successes; collisions end early and would lower
-them); n_collision counts outcome == collision)
+summary.csv (one row per evaluated run, in the protocol folder, sorted by mean_fps). Aggregation convention (project
+convention since 2026-12-02): every navigation and sensing performance metric (mean_fps, mean / std frame count (FSE),
+returns, n_steps (duration), final goal distance, distance travelled) is a mean / population standard deviation over
+the SUCCESSFUL episodes only (NaN without successes); success_rate, n_episodes and the outcome counts (n_success,
+n_collision = outcome == collision, n_timeout) are over all episodes. (Before 2026-12-02 only mean_fps and the frame
+count were over successes, the rest over all episodes; earlier tables are kept in legacy_v2/.)
 
 Sensing diagnostics (native scans, measured rate, sampling intervals, observation age) are not in these tables: they
 are in every episode's metadata.json and the run's summary.json. Torch / NumPy only (no Isaac Sim).
@@ -117,16 +119,13 @@ def write_episodes(path, rows):
 
 
 def summarize(rows, run_name):
-    """Reference summarize(): means and population standard deviations (np.std) over all episodes, except mean_fps,
-    mean_frame_count and std_frame_count: over the successful episodes only (NaN without successes); the mean_fps of a
-    fixed-rate policy is its configured rate (the same in every episode, so taken over all of them)."""
-    col = lambda k, rs=rows: np.array([float(r[k]) for r in rs])  # noqa: E731
+    """Summary row (SUMMARY_FIELDS). Every performance metric over the successful episodes only (population std, NaN
+    without successes), success rate and outcome counts over all episodes. Fixed-rate policies are treated the same way
+    (their mean_fps equals the configured rate in every successful episode)."""
     succ = [r for r in rows if str(r["success"]) == "True"]
+    col = lambda k: np.array([float(r[k]) for r in succ]) if succ else np.array([np.nan])  # noqa: E731
     ret, nav, steps, dist = col("adaptive_return"), col("nav_return"), col("n_steps"), col("distance_traveled_m")
-    frames = col("episode_frame_count", succ) if succ else np.array([np.nan])
-    fps = col("mean_fps", succ) if succ else np.array([np.nan])
-    if str(rows[0]["policy_type"]).startswith("fixed"):                       # fixed rate: a setting, equal in every
-        fps = col("mean_fps")                                                # episode (also without successes)
+    frames, fps = col("episode_frame_count"), col("mean_fps")
     outcomes = [r["outcome"] for r in rows]
     return {"run_name": run_name, "mean_fps": float(fps.mean()), "n_episodes": len(rows),
             "success_rate": float(np.mean([str(r["success"]) == "True" for r in rows])),

@@ -205,3 +205,15 @@ steps: 763 iterations x ~45 s = ~9.5-10 h per run (TMP02's six production runs, 
 
 Decide the frame costs (with the TMP02 results), then train the sweep members and evaluate the final checkpoints on
 `ref_chase_c10`.
+
+## Aggregation convention and Pareto front (2026-12-02)
+
+Summary tables (`ref_chase_c10/summary.csv`, `summary.json["summary"]`) regenerated from the stored `episodes.csv` (not
+modified) by `AdaptiveSensing/scripts/regenerate_summaries.py`: every navigation and sensing performance metric
+(mean_fps, frame count / FSE, returns, n_steps, final goal distance, distance travelled, section tuples) is now a mean /
+population std over the SUCCESSFUL episodes only; success rate, n_episodes and outcome counts stay over all episodes.
+Previously only mean_fps and the frame count were over successes. Previous tables: `ref_chase_c10/legacy_v2/summary.csv`
+and `<evaluation>/legacy_v2/summary.json`. The run-level diagnostic blocks of `summary.json` (e.g. `sensing`,
+`min_clearance_m_mean_min`) are unchanged and remain over all episodes.
+Pareto front (maximize success rate over all episodes, minimize mean FSE over successful episodes):
+`pareto_optimal.csv` in this folder, from `AdaptiveSensing/scripts/pareto_front.py --preset STS02`. Adaptive points: final checkpoints (model_00763).

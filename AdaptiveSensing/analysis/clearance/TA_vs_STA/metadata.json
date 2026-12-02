@@ -1,0 +1,98 @@
+{
+ "created": "2026-12-02T00:55:55",
+ "git_commit": "31b229186",
+ "command": "python AdaptiveSensing/scripts/clearance_analysis.py --eval-dir AdaptiveSensing/eval/temporal/TMP02_chase-ob1ob2_adaptive-nav05/ref_chase_c10/2026-11-25_20-46-31_ppo_lstm_n1024_s1_fc0.3_model_00763 --eval-dir AdaptiveSensing/eval/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/ref_chase_c10/2026-11-26_14-34-22_ppo_lstm_n1024_s1_fc0.6_model_00763 --labels TA STA",
+ "evaluations": [
+  {
+   "label": "TA",
+   "eval_dir": "AdaptiveSensing/eval/temporal/TMP02_chase-ob1ob2_adaptive-nav05/ref_chase_c10/2026-11-25_20-46-31_ppo_lstm_n1024_s1_fc0.3_model_00763",
+   "n_episodes": 100,
+   "n_success": 80
+  },
+  {
+   "label": "STA",
+   "eval_dir": "AdaptiveSensing/eval/spatiotemporal/STS02_chase-ob1ob2_adaptive-nav05/ref_chase_c10/2026-11-26_14-34-22_ppo_lstm_n1024_s1_fc0.6_model_00763",
+   "n_episodes": 100,
+   "n_success": 78
+  }
+ ],
+ "geometry": {
+  "robot_footprint": "circle at base_link, radius footprint_radius_m from each episode's metadata.json (values found: [0.177])",
+  "walls": "oriented boxes (cx, cy, length, thickness, yaw) from each episode's world_geometry.json; distance point-to-box, 0 inside a box",
+  "moving_obstacles": "cylinders, centres per row from obstacles.npz (recorded, not reconstructed), radius from obstacles.npz (values found: [0.17]); inactive obstacles ignored; orientation irrelevant (rotationally symmetric)",
+  "clearance": "surface to surface: distance from the footprint centre to the object surface minus the footprint radius; 2D (walls and obstacles are taller than the robot)"
+ },
+ "temporal_resolution": {
+  "rows": "every recorded control step: trajectory.csv / obstacles.npz row k = state after step k, row 0 = reset, row n = terminal state",
+  "dt_s_min_max": [
+   0.19999999999999574,
+   0.20000000000000284
+  ],
+  "note": "physics runs at 0.01 s but the robot pose is recorded only at control steps; no interpolation"
+ },
+ "conventions": {
+  "rows_used": "all recorded rows 0..n of each episode, equal weight",
+  "min": "min over rows",
+  "mean": "mean over rows of the nearest object's clearance",
+  "p05": "numpy.percentile(d, 5), linear interpolation",
+  "aggregation": "mean and population std (ddof 0) over the successful episodes of each evaluation, equal weight per episode; failures kept in timesteps.csv.gz and episodes.csv only",
+  "ecdf": "per successful episode the fraction of its rows with d <= x, then the mean over episodes; grid step 0.001 m",
+  "dynamic_clearance_without_active_obstacle": "NaN (not used in the statistics)"
+ },
+ "validation": {
+  "clearance_all_vs_recorded_clearance_m_max_abs_m": {
+   "TA": 1.135375831268215e-06,
+   "STA": 1.1347205897127566e-06
+  },
+  "tolerance_m": 1e-05,
+  "rows_with_negative_clearance": {
+   "TA": {
+    "dynamic": 0,
+    "wall": 0,
+    "all": 0
+   },
+   "STA": {
+    "dynamic": 0,
+    "wall": 0,
+    "all": 0
+   }
+  },
+  "min_clearance_m_mean_min": {
+   "TA": {
+    "definition": "per-episode min of the combined clearance over rows 1..n (reset row excluded), rounded to 4 decimals; [mean, min] over all episodes (successes and failures)",
+    "stored": [
+     0.090352,
+     0.0207
+    ],
+    "recomputed_from_recorded_clearance": [
+     0.090352,
+     0.0207
+    ],
+    "recomputed_from_clearance_all": [
+     0.09035258731929047,
+     0.020687170525076876
+    ],
+    "max_abs_diff": 0.0
+   },
+   "STA": {
+    "definition": "per-episode min of the combined clearance over rows 1..n (reset row excluded), rounded to 4 decimals; [mean, min] over all episodes (successes and failures)",
+    "stored": null,
+    "recomputed_from_recorded_clearance": [
+     0.087012,
+     0.0096
+    ],
+    "recomputed_from_clearance_all": [
+     0.08700767100715052,
+     0.009603911927638625
+    ]
+   }
+  }
+ },
+ "outputs": {
+  "timesteps.csv.gz": "per-row clearances of every episode",
+  "episodes.csv": "per-episode metrics of every episode (success column)",
+  "summary.csv": "mean / std over successful episodes",
+  "ecdf_<signal>.csv": "episode-averaged cumulative distributions",
+  "figures/": "boxplot_<signal>, ecdf_<signal> (png, pdf)"
+ }
+}

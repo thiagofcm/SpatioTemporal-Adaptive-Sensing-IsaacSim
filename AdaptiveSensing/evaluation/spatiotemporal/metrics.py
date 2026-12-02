@@ -10,7 +10,7 @@ followed only by two ordered section tuples (left, center, right), e.g. "(1.7, 3
     section_mean_fps     (mean_fps_L, mean_fps_C, mean_fps_R)
     section_frame_count  acquisitions per section incl. the reset scan (FSE = sum_s w_s n_s)
 Every other sensing diagnostic is in the run's summary.json. summary.csv: summarize_reference + the two tuples (means
-over the successful episodes, as mean_fps / mean_frame_count).
+over the successful episodes, as every performance metric).
 
 STS01 (evaluate_fixed_sections.py):
 
@@ -29,9 +29,11 @@ The terminal pose and collision type are computed from the recorder's in-memory 
 the temporal metrics.collision_type reads from a recording (trajectory.csv values rounded to 6 decimals, the episode's walls,
 obstacle circles), so no per-episode files are needed.
 
-summarize_reference: means and population standard deviations over all episodes, EXCEPT the sensing consumption:
-mean_fps, mean_frame_count and std_frame_count are over the SUCCESSFUL episodes only (NaN without successes; collisions
-end early and would lower them).
+summarize_reference: aggregation convention (project convention since 2026-12-02): every navigation and sensing
+performance metric (mean_fps, mean / std FSE, returns, n_steps, final goal distance, distance travelled, STS01 per-section
+acquisitions and observation ages, STS02 section tuples) over the SUCCESSFUL episodes only (NaN without successes);
+success_rate, n_episodes and the outcome counts over all episodes. (Before 2026-12-02 only mean_fps, FSE and the
+section tuples were over successes; earlier tables are kept in legacy_v2/.)
 summary.csv (protocol folder, one row per configuration) = summarize_reference + section columns; updated under a file
 lock (several evaluations may finish at the same time). Torch / NumPy only (no Isaac Sim).
 """
@@ -65,16 +67,12 @@ DECIMALS = {"mean_fps": 6, "adaptive_return": 3, "nav_return": 3, "final_goal_di
 
 
 def summarize_reference(rows, run_name):
-    """Reference summarize(): means and population standard deviations (np.std) over all episodes, except mean_fps,
-    mean_frame_count and std_frame_count: over the successful episodes only (NaN without successes); the mean_fps of a
-    fixed-rate policy is its configured rate (the same in every episode, so taken over all of them)."""
-    col = lambda k, rs=rows: np.array([float(r[k]) for r in rs])  # noqa: E731
+    """Summary row (SUMMARY_FIELDS). Every performance metric over the successful episodes only (population std, NaN
+    without successes), success rate and outcome counts over all episodes (= temporal metrics.summarize)."""
     succ = [r for r in rows if str(r["success"]) == "True"]
+    col = lambda k: np.array([float(r[k]) for r in succ]) if succ else np.array([np.nan])  # noqa: E731
     ret, nav, steps, dist = col("adaptive_return"), col("nav_return"), col("n_steps"), col("distance_traveled_m")
-    frames = col("episode_frame_count", succ) if succ else np.array([np.nan])
-    fps = col("mean_fps", succ) if succ else np.array([np.nan])
-    if str(rows[0]["policy_type"]).startswith("fixed"):                       # fixed rate: a setting, equal in every
-        fps = col("mean_fps")                                                # episode (also without successes)
+    frames, fps = col("episode_frame_count"), col("mean_fps")
     outcomes = [r["outcome"] for r in rows]
     return {"run_name": run_name, "mean_fps": float(fps.mean()), "n_episodes": len(rows),
             "success_rate": float(np.mean([str(r["success"]) == "True" for r in rows])),
@@ -181,12 +179,15 @@ def summarize_adaptive(rows, run_name):
 
 
 def summarize(rows, run_name, names, hz, config):
+    """STS01 summary row: summarize_reference + the configured section rates, and the per-section acquisitions and
+    observation ages over the successful episodes (max_obs_age_s: maximum over the successful episodes; NaN without
+    successes). mean_fse_success (= mean_frame_count) kept for compatibility."""
     s = summarize_reference(rows, run_name)
-    col = lambda k, rs=rows: np.array([float(r[k]) for r in rs])  # noqa: E731
     succ = [r for r in rows if str(r["success"]) == "True"]
+    col = lambda k: np.array([float(r[k]) for r in succ]) if succ else np.array([np.nan])  # noqa: E731
     s.update({**{f"hz_{n}": h for n, h in zip(names, hz)},
               **{f"mean_acq_{n}": float(col(f"acq_{n}").mean()) for n in names},
-              "mean_fse_success": float(col("episode_frame_count", succ).mean()) if succ else float("nan"),
+              "mean_fse_success": float(col("episode_frame_count").mean()),
               "mean_obs_age_s": float(col("mean_obs_age_s").mean()), "max_obs_age_s": float(col("max_obs_age_s").max()),
               "config": config})
     return s

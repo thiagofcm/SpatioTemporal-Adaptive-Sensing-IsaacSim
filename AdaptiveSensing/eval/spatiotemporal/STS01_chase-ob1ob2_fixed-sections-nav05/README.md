@@ -134,3 +134,15 @@ state-dependent (adaptive) allocation, not from a better constant split, and the
 harmful asynchronous combinations (e.g. 1/4/1). Frame-cost decision for STS02 deferred to the review together with
 the TMP02 results (as agreed). Caveat: one protocol (C10 goal, 100 episodes); differences of a few points are within
 the simulator's run-to-run variation.
+
+## Aggregation convention and Pareto front (2026-12-02)
+
+Summary tables (`ref_chase_c10/summary.csv`, `summary.json["summary"]`) regenerated from the stored `episodes.csv` (not
+modified) by `AdaptiveSensing/scripts/regenerate_summaries.py`: every navigation and sensing performance metric
+(mean_fps, frame count / FSE, returns, n_steps, final goal distance, distance travelled, per-section acquisitions, observation ages) is now a mean /
+population std over the SUCCESSFUL episodes only; success rate, n_episodes and outcome counts stay over all episodes.
+Previously only mean_fps and the frame count were over successes. Previous tables: `ref_chase_c10/legacy_v2/summary.csv`
+and `<evaluation>/legacy_v2/summary.json`. The run-level diagnostic blocks of `summary.json` (e.g. `sensing`,
+`min_clearance_m_mean_min`, `fse_mean_std`) are unchanged and remain over all episodes.
+Pareto front (maximize success rate over all episodes, minimize mean FSE over successful episodes):
+`pareto_optimal.csv` in this folder, from `AdaptiveSensing/scripts/pareto_front.py --preset STS01`. It supersedes the Pareto set listed above, whose FSE values are means over all episodes; 40 configurations without a successful episode have an undefined mean FSE and are excluded from the front.

@@ -4,23 +4,23 @@
   "mean_fps": 0.9692942125,
   "n_episodes": 100,
   "success_rate": 0.8,
-  "mean_adaptive_return": 55.47163,
-  "std_adaptive_return": 40.8345990370066,
-  "mean_nav_return": 64.49563,
-  "std_nav_return": 42.034035593469966,
-  "mean_n_steps": 160.11,
-  "std_n_steps": 53.46847575908631,
-  "mean_final_goal_distance_m": 1.1068939999999998,
-  "mean_distance_traveled_m": 6.27506,
-  "std_distance_traveled_m": 2.068158068523777,
+  "mean_adaptive_return": 75.7807625,
+  "std_adaptive_return": 4.259772711788006,
+  "mean_nav_return": 85.4895125,
+  "std_nav_return": 1.9259688860009527,
+  "mean_n_steps": 182.8125,
+  "std_n_steps": 27.30068394289784,
+  "mean_final_goal_distance_m": 0.17922500000000002,
+  "mean_distance_traveled_m": 7.2583,
+  "std_distance_traveled_m": 0.586482084125338,
   "mean_frame_count": 33.3625,
   "std_frame_count": 8.822193250547167,
   "n_success": 80,
   "n_collision": 20,
   "n_timeout": 0,
   "policy_type": "adaptive",
-  "frame_cost": 0.3,
-  "budget": 500
+  "frame_cost": "0.3",
+  "budget": "500"
  },
  "tables_schema": "AdaptiveSensing/evaluation/metrics.py (reference schema)",
  "sensing_policy": {
@@ -79,5 +79,6 @@
   "launch_and_setup": 5.4,
   "episodes": 30.6,
   "total": 43.8
- }
+ },
+ "summary_aggregation": "performance metrics (mean_fps, frame count / FSE, returns, n_steps, goal distance, distance travelled, section metrics) over the successful episodes only; success_rate, n_episodes and outcome counts over all episodes (convention of 2026-12-02; previous summary in legacy_v2/)"
 }

@@ -44,15 +44,18 @@ def _rows():
 def test_summarize_reference_definitions():
     rows = _rows()
     s = M.summarize(rows, "run")
-    col = lambda k: np.array([float(r[k]) for r in rows])  # noqa: E731
-    assert s["std_nav_return"] == float(col("nav_return").std())                       # population std (np.std)
-    succ = [r for r in rows if r["success"]]                                            # consumption: successes only
+    succ = [r for r in rows if r["success"]]                    # every performance metric: successful episodes only
     cs = lambda k: np.array([float(r[k]) for r in succ])  # noqa: E731
+    assert s["std_nav_return"] == float(cs("nav_return").std())                         # population std (np.std)
+    assert s["mean_adaptive_return"] == float(cs("adaptive_return").mean())
     assert s["mean_frame_count"] == float(cs("episode_frame_count").mean())
     assert s["std_frame_count"] == float(cs("episode_frame_count").std())
     assert s["mean_fps"] == float(cs("mean_fps").mean())
-    assert s["mean_n_steps"] == float(col("n_steps").mean())                            # the rest: all episodes
-    assert (s["n_success"], s["n_collision"], s["n_timeout"]) == (3, 2, 2)
+    assert s["mean_n_steps"] == float(cs("n_steps").mean())
+    assert s["mean_distance_traveled_m"] == float(cs("distance_traveled_m").mean())
+    assert s["std_distance_traveled_m"] == float(cs("distance_traveled_m").std())
+    assert s["mean_final_goal_distance_m"] == float(cs("final_goal_distance_m").mean())
+    assert (s["n_success"], s["n_collision"], s["n_timeout"]) == (3, 2, 2)              # counts: all episodes
     assert s["success_rate"] == 3 / 7 and list(s) == M.SUMMARY_FIELDS
 
 
@@ -76,6 +79,7 @@ def test_summarize_without_success_is_nan_and_sorted_last(tmp_path):
     ok = M.summarize(_rows(), "ok")
     M.update_summary_csv(p, ok)
     assert [r["run_name"] for r in csv.DictReader(open(p))] == ["ok", "none"]
-    fixed = [{**r, "policy_type": "fixed", "mean_fps": 0.5} for r in rows]           # fixed rate: kept (a setting)
+    fixed = [{**r, "policy_type": "fixed", "mean_fps": 0.5} for r in rows]           # fixed rate: same convention
     sf = M.summarize(fixed, "fixed")
-    assert sf["mean_fps"] == 0.5 and np.isnan(sf["mean_frame_count"])
+    assert np.isnan(sf["mean_fps"]) and np.isnan(sf["mean_frame_count"]) and np.isnan(sf["mean_distance_traveled_m"])
+    assert sf["n_episodes"] == len(rows) and sf["success_rate"] == 0
