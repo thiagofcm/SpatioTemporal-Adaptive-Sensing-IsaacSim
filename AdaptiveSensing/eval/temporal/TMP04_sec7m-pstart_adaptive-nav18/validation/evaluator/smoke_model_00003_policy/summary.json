@@ -1,0 +1,183 @@
+{
+ "checkpoint": "AdaptiveSensing/runs/temporal/TMP04_sec7m-pstart_adaptive-nav18/2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke/checkpoints/model_00003.pt",
+ "protocol": "sec3p_c180",
+ "episodes": 180,
+ "timeout_s": 60.0,
+ "sensing_policy": {
+  "policy": "trained sensing policy, deterministic (argmax), LSTM reset per episode",
+  "checkpoint": "AdaptiveSensing/runs/temporal/TMP04_sec7m-pstart_adaptive-nav18/2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke/checkpoints/model_00003.pt",
+  "iteration": 3,
+  "global_step": 786432,
+  "fps_choices": [
+   0.2,
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "reset_hz": 4.0,
+  "frame_cost": 0.2,
+  "budget": 500,
+  "budget_penalty": 15.0,
+  "gate": "real-robot gate + set_target_fps (AdaptiveSensing/evaluation/temporal/scan_gate.py), decision at each control instant gates that instant's native scan (temporal_sensing.py)",
+  "scope": "whole range image (all rays of the FoV gated together)",
+  "native_lidar_period_s": 0.25,
+  "control_dt_s": 0.2,
+  "physics_dt_s": 0.01,
+  "rays_per_scan": 150,
+  "lidar_image_shape": [
+   1,
+   10,
+   15
+  ]
+ },
+ "sensing": {
+  "measured_hz_pooled": 1.9365678512244522,
+  "native_hz_pooled": 3.9007549254280978,
+  "accepted_scans_total": 4387,
+  "charged_frames_total": 4207,
+  "accepted_scans_per_episode_mean_std": [
+   24.372222222222224,
+   14.882514182592326
+  ],
+  "applied_decisions_by_fps": {
+   "0.2": 0,
+   "0.5": 0,
+   "1": 32,
+   "2": 4175,
+   "4": 0
+  },
+  "mean_fps_by_group": {
+   "inter": 2.0371193867303594,
+   "intra": 2.1719669356846896,
+   "pole_start": 2.103436207674522
+  },
+  "measured_hz_by_group": {
+   "inter": 1.9717549999999995,
+   "intra": 1.8696216666666667,
+   "pole_start": 1.82988
+  },
+  "obs_age_s_mean": 0.16127128521450934,
+  "obs_age_s_max": 0.8
+ },
+ "success_rate": 0.9666666666666667,
+ "outcomes": {
+  "goal": 174,
+  "physical_collision": 0,
+  "safety_violation": 6,
+  "timeout": 0,
+  "running": 0
+ },
+ "rates": {
+  "goal": 0.9666666666666667,
+  "physical_collision": 0.0,
+  "safety_violation": 0.03333333333333333,
+  "timeout": 0.0
+ },
+ "return_mean_std": [
+  50.958794444444436,
+  20.53438565260644
+ ],
+ "distance_m_mean_std": [
+  2.573444444444444,
+  1.6323903543992786
+ ],
+ "duration_s_mean_std": [
+  12.068888888888889,
+  7.430337878431527
+ ],
+ "success_distance_m_mean_std": [
+  2.65,
+  1.6052593230543386
+ ],
+ "success_duration_s_mean_std": [
+  12.402298850574713,
+  7.322143662803558
+ ],
+ "min_clearance_m_mean_min": [
+  0.1631522222222222,
+  0.0298
+ ],
+ "success_by_category": {
+  "A->A": [
+   30,
+   30
+  ],
+  "A->B": [
+   30,
+   30
+  ],
+  "B->A": [
+   30,
+   30
+  ],
+  "B->B": [
+   30,
+   30
+  ],
+  "P->A": [
+   28,
+   30
+  ],
+  "P->B": [
+   26,
+   30
+  ]
+ },
+ "success_by_group": {
+  "inter": [
+   60,
+   60
+  ],
+  "intra": [
+   60,
+   60
+  ],
+  "pole_start": [
+   54,
+   60
+  ]
+ },
+ "collision_types": {
+  "wall": 0,
+  "pole": 6,
+  "obstacle": 0
+ },
+ "checks": {
+  "layouts_as_protocol": true,
+  "max_start_placement_err_m": 2.603612756502116e-06,
+  "max_pole_placement_err_m": 2.3803710913483656e-07,
+  "nav_policy_frozen": true,
+  "adaptive_return_vs_reward_sum_max_diff": 0.0005009765624990337,
+  "charged_ne_accepted_minus_reset": 0
+ },
+ "timing_s": {
+  "launch_and_setup": 16.8,
+  "episodes": 14.2,
+  "total": 33.7
+ },
+ "summary": {
+  "run_name": "2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke_model_00003",
+  "mean_fps": 2.0889608275862073,
+  "n_episodes": 180,
+  "success_rate": 0.9666666666666667,
+  "mean_adaptive_return": 46.28435,
+  "std_adaptive_return": 18.093966440493976,
+  "mean_nav_return": 50.958794444444436,
+  "std_nav_return": 20.53438565260644,
+  "mean_n_steps": 60.34444444444444,
+  "std_n_steps": 37.151689392157635,
+  "mean_final_goal_distance_m": 0.2466688888888889,
+  "mean_distance_traveled_m": 2.573444444444444,
+  "std_distance_traveled_m": 1.6323903543992786,
+  "mean_frame_count": 25.086206896551722,
+  "std_frame_count": 14.616104111748442,
+  "n_success": 174,
+  "n_collision": 6,
+  "n_timeout": 0,
+  "policy_type": "adaptive",
+  "frame_cost": 0.2,
+  "budget": 500
+ },
+ "tables_schema": "AdaptiveSensing/evaluation/temporal/metrics.py (reference schema)"
+}

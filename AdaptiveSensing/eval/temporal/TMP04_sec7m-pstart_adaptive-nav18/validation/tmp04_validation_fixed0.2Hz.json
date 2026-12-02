@@ -1,0 +1,51 @@
+{
+ "mode": "fixed",
+ "frame_cost": 0.2,
+ "checks": {
+  "timing": {
+   "physics_dt": 0.01,
+   "control_dt": 0.2,
+   "native_period": 0.25,
+   "max_episode_length": 300
+  },
+  "hz": 0.2,
+  "tmp03_dir": "AdaptiveSensing/eval/temporal/TMP03_sectioned7m-pstart_fixed-rate-nav18/sec3p_c180/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42_model_1999_fixed0.2Hz",
+  "episodes": 180,
+  "mismatches_vs_tmp03": {
+   "outcome": 0,
+   "n_steps": 0,
+   "episode_return": 0,
+   "accepted_scans": 0,
+   "native_scans": 0,
+   "mean_obs_age_s": 0,
+   "max_obs_age_s": 0,
+   "category": 0
+  },
+  "frame_cost_bookkeeping_violations": {
+   "causal_ne_frames_minus_1": 0,
+   "frame_cost_sum_ne": 0,
+   "return_ne_nav_minus_cost": 0,
+   "budget_penalty": 0
+  },
+  "success": 0.43333333333333335,
+  "success_tmp03": 0.43333333333333335,
+  "accepted_total": 306,
+  "causal_total": 126,
+  "sensing_return_mean": 6.151185512542725,
+  "nav_return_mean": 6.291186332702637,
+  "nav_state_unchanged": true
+ },
+ "pass": true,
+ "command": [
+  "tests/sim/tmp04_validation.py",
+  "--headless",
+  "--fixed",
+  "0.2"
+ ],
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ }
+}

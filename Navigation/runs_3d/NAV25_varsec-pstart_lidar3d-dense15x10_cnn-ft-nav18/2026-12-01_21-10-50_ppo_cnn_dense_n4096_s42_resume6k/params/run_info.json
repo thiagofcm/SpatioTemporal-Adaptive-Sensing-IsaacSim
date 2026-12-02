@@ -1,0 +1,46 @@
+{
+ "exp_id": "NAV25_varsec-pstart_lidar3d-dense15x10_cnn-ft-nav18",
+ "task": "STNav-TB4-SectionedCorridor-Lidar3D-v0",
+ "run_name": "ppo_cnn_dense_n4096_s42_resume6k",
+ "command": [
+  "Navigation/scripts/dense/train_dense_ppo.py",
+  "--headless",
+  "--config",
+  "Navigation/configs_3d/NAV25_varsec-pstart_lidar3d-dense15x10_cnn-ft-nav18.yaml",
+  "--init_from",
+  "Navigation/runs_3d/NAV25_varsec-pstart_lidar3d-dense15x10_cnn-ft-nav18/2026-12-01_12-55-33_ppo_cnn_dense_n4096_s42/model_1999.pt",
+  "--resume",
+  "--set",
+  "agent.max_iterations=6000",
+  "--run_tag",
+  "resume6k"
+ ],
+ "host": "ece-focus-xg01",
+ "cuda_visible_devices": "0",
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "init_from": {
+  "checkpoint": "Navigation/runs_3d/NAV25_varsec-pstart_lidar3d-dense15x10_cnn-ft-nav18/2026-12-01_12-55-33_ppo_cnn_dense_n4096_s42/model_1999.pt",
+  "mode": "resume",
+  "checkpoint_abs": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/Navigation/runs_3d/NAV25_varsec-pstart_lidar3d-dense15x10_cnn-ft-nav18/2026-12-01_12-55-33_ppo_cnn_dense_n4096_s42/model_1999.pt",
+  "sha256": "a4286487eebaf878e52aa0af47129232994e53922c5b705bec1f8491130bb545",
+  "source_iteration": 1999,
+  "tensors_loaded": 37,
+  "tensors_identical": true,
+  "start_iteration": 1999,
+  "learning_rate_start": 0.00011390625000000006
+ },
+ "action_std_start": [
+  2.2508902549743652,
+  0.029876360669732094
+ ],
+ "versions": {
+  "rsl-rl-lib": "5.0.1",
+  "torch": "2.7.0+cu128",
+  "isaaclab": "0.54.4"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "checkpoint": "Navigation/runs_3d/NAV18_sectioned7m-pstart_lidar3d-dense15x10_cnn/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42/model_1999.pt",
+ "mode": "dense",
+ "episode_set": "mirrored",
+ "lidar_input": {
+  "mode": "normal"
+ },
+ "episodes": 180,
+ "timeout_s": 60.0,
+ "success_rate": 0.5444444444444444,
+ "outcomes": {
+  "goal": 98,
+  "physical_collision": 0,
+  "safety_violation": 82,
+  "timeout": 0,
+  "running": 0
+ },
+ "success_by_category": {
+  "A->A": [
+   30,
+   30
+  ],
+  "A->B": [
+   6,
+   30
+  ],
+  "B->A": [
+   4,
+   30
+  ],
+  "B->B": [
+   30,
+   30
+  ],
+  "P->A": [
+   14,
+   30
+  ],
+  "P->B": [
+   14,
+   30
+  ]
+ },
+ "success_by_group": {
+  "inter": [
+   10,
+   60
+  ],
+  "intra": [
+   60,
+   60
+  ],
+  "pole_start": [
+   28,
+   60
+  ]
+ },
+ "min_clearance_m_mean_min": [
+  0.13146277777777776,
+  0.0171
+ ],
+ "checks": {
+  "max_start_placement_err_m": 2.65558583123493e-06,
+  "max_pole_placement_err_m": 2.3803710913483656e-07
+ },
+ "timing_s": {
+  "launch_and_setup": 15.3,
+  "episodes": 17.8,
+  "total": 35.2
+ }
+}

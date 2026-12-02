@@ -1,0 +1,63 @@
+{
+ "reference": {
+  "episodes": 180,
+  "feasible": 180,
+  "valid": 180,
+  "connected": 180,
+  "structure_ok": 180,
+  "bottleneck_margin_min_median": [
+   0.0504,
+   0.0706
+  ],
+  "straight_traversal": 0,
+  "lateral_bypass": 0,
+  "blocked_passage_open": 0,
+  "ref_route_conflict": null,
+  "ref_route_conflict_by_group": null
+ },
+ "mirrored": {
+  "episodes": 180,
+  "feasible": 180,
+  "valid": 180,
+  "connected": 180,
+  "structure_ok": 180,
+  "bottleneck_margin_min_median": [
+   0.0504,
+   0.0706
+  ],
+  "straight_traversal": 3,
+  "lateral_bypass": 0,
+  "blocked_passage_open": 0,
+  "ref_route_conflict": 112,
+  "ref_route_conflict_by_group": {
+   "intra": 0,
+   "inter": 60,
+   "pole_start": 52
+  }
+ },
+ "wide_lateral": {
+  "episodes": 180,
+  "feasible": 180,
+  "valid": 180,
+  "connected": 180,
+  "structure_ok": 180,
+  "bottleneck_margin_min_median": [
+   0.0353,
+   0.0749
+  ],
+  "straight_traversal": 79,
+  "lateral_bypass": 0,
+  "blocked_passage_open": 82,
+  "ref_route_conflict": 66,
+  "ref_route_conflict_by_group": {
+   "intra": 0,
+   "inter": 45,
+   "pole_start": 21
+  },
+  "dy_draws_mean_max": [
+   1.0666666666666667,
+   5
+  ]
+ },
+ "robot_radius_R_m": 0.22699999999999998
+}

@@ -70,6 +70,18 @@ class LayoutCfg:
     # per-episode pole displacements: path of a validated displacement bank (tools/zigzag_randomization_study.py bank;
     # repo-relative or absolute) for the bank's family, drawn uniformly per episode; "" = nominal templates
     pole_jitter_bank: str = ""
+    # ---- pole layout mode ----
+    # "template" (default): families / variants / jitter bank above (every experiment up to NAV24).
+    # "varsec_bank": per episode, one layout of a precomputed variable-section bank (tools/build_varsec_layout_banks.py):
+    # configuration (section length, pole count) uniform, then a layout uniform within it; the pole section
+    # [x0, x1] and the start / goal regions follow the layout: A = [A.x0, x0 - bank_region_gap],
+    # B = [x1 + bank_region_gap, B.x1], P = [x0, x1] (lateral bounds and outer ends from start_regions); up to
+    # pole_pool_size poles, unused ones parked. The template fields above are then unused.
+    pole_layout_mode: str = "template"
+    pole_bank: str = ""                   # bank directory (manifest.json + <split>.npz)
+    pole_bank_split: str = "train"        # train | val | test
+    pole_pool_size: int = 12              # pole bodies in varsec_bank mode (template mode: MAX_POLES)
+    bank_region_gap: float = 0.4          # m between the pole section and the A / B regions
     # optional restriction of the variants of a family: ((family, (variant, ...)), ...); unlisted families keep all
     # their distinct variants (equally likely); () = no restriction
     family_variants: tuple = ()
@@ -119,6 +131,15 @@ class LayoutCfg:
         for f, vs in self.family_variants:
             if not vs or any(v not in variants(f) for v in vs):
                 raise ValueError(f"family_variants: {f}: {vs} must be a non-empty subset of {list(variants(f))}")
+        if self.pole_layout_mode not in ("template", "varsec_bank"):
+            raise ValueError(f"pole_layout_mode: template | varsec_bank, got {self.pole_layout_mode!r}")
+        if self.pole_layout_mode == "varsec_bank":
+            if not self.pole_bank or self.pole_bank_split not in ("train", "val", "test"):
+                raise ValueError("varsec_bank: pole_bank (directory) and pole_bank_split (train | val | test) needed")
+            if len(self.section_lengths) != 3 or {"A", "B", "P"} - {r[0] for r in self.start_regions}:
+                raise ValueError("varsec_bank: 3-section corridor with start regions A, B and P")
+            if self.start_min_clearance <= 0:
+                raise ValueError("varsec_bank: start_min_clearance > 0 (pole-section starts)")
 
     # ------------------------------------------------------------------ derived
     @property
@@ -226,6 +247,9 @@ class LayoutCfg:
             del d["min_goal_distance_same_region"]
         if not self.start_min_clearance:
             del d["start_min_clearance"]
+        if self.pole_layout_mode == "template":        # default mode: omitted, so digests of earlier layouts are unchanged
+            for k in ("pole_layout_mode", "pole_bank", "pole_bank_split", "pole_pool_size", "bank_region_gap"):
+                del d[k]
         return d
 
     def digest(self) -> str:

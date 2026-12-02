@@ -1,0 +1,62 @@
+{
+ "mode": "adaptive",
+ "frame_cost": 0.03,
+ "checks": {
+  "nav_contract_mismatches": [],
+  "timing": {
+   "physics_dt": 0.01,
+   "control_dt": 0.2,
+   "native_period": 0.25,
+   "max_episode_length": 300
+  },
+  "envs": 256,
+  "ticks": 307200,
+  "episodes_completed": 6638,
+  "accepted": 38937,
+  "causal_fraction": 0.126748046875,
+  "terminal_ticks_with_accepted_scan": 668,
+  "native_intervals_ticks": [
+   20,
+   40
+  ],
+  "violations": {
+   "rule": 0,
+   "native_interval": 0,
+   "reward": 0,
+   "frames": 0,
+   "causal": 0,
+   "return": 0,
+   "return_identity": 0,
+   "reset_obs": 0,
+   "age_ratio": 0,
+   "frame_ratio": 0,
+   "fps_ratio": 0,
+   "mask_without_native": 0,
+   "obs_not_held_scan": 0
+  },
+  "episode_length_ticks_mean_max": [
+   45.16345284724314,
+   188
+  ],
+  "applied_action_hist": [
+   7853,
+   7623,
+   7753,
+   7911,
+   7797
+  ],
+  "nav_state_unchanged": true
+ },
+ "pass": true,
+ "command": [
+  "tests/sim/tmp04_validation.py",
+  "--headless",
+  "--adaptive"
+ ],
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ }
+}

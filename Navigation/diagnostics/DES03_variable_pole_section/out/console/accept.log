@@ -1,0 +1,43 @@
+basename: invalid option -- 'c'
+Try 'basename --help' for more information.
+[isaacrun] 2026-12-01T09:57:38-05:00 host=ece-focus-xg01 gpu=7 cuda_shim=on timeout=none
+[isaacrun] cwd=/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing
+[isaacrun] cmd=bash -c cd Navigation/diagnostics/DES03_variable_pole_section && python study.py accept --n 100000 --workers 200
+[isaacrun] isaaclab_commit=c2277524
+[isaacrun] log=/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/logs/launcher/20261201_095738_gpu7_.log
+0/5000 chunks, 26 s
+500/5000 chunks, 127 s
+1000/5000 chunks, 231 s
+1500/5000 chunks, 405 s
+2000/5000 chunks, 528 s
+2500/5000 chunks, 776 s
+3000/5000 chunks, 1020 s
+3500/5000 chunks, 1312 s
+4000/5000 chunks, 1710 s
+4500/5000 chunks, 2098 s
+   L1.5_N2 rho [1.5]: 0/100000 = 0.00 %  depth1 0.00 % depth2 0.00 %  rej {"C1": 0.0, "C2": 0.016, "C6": 0.984, "C3_no_path": 0.0, "C3_bottleneck": 0.0, "C4_pocket": 0.0, "C4_area": 0.0}  cpu/acc 3896.91 s
+   L1.5_N3 rho [2.0]: 746/100000 = 0.75 %  depth1 0.40 % depth2 0.18 %  rej {"C1": 0.0, "C2": 0.048, "C6": 0.915, "C3_no_path": 0.024, "C3_bottleneck": 0.005, "C4_pocket": 0.0, "C4_area": 0.0}  cpu/acc 6.40 s
+   L1.5_N4 rho [2.5]: 2598/100000 = 2.60 %  depth1 1.80 % depth2 1.17 %  rej {"C1": 0.0, "C2": 0.094, "C6": 0.766, "C3_no_path": 0.086, "C3_bottleneck": 0.028, "C4_pocket": 0.0, "C4_area": 0.0}  cpu/acc 2.93 s
+   L1.5_N5 rho [3.0]: 3201/100000 = 3.20 %  depth1 2.42 % depth2 1.77 %  rej {"C1": 0.0, "C2": 0.15, "C6": 0.589, "C3_no_path": 0.177, "C3_bottleneck": 0.05, "C4_pocket": 0.001, "C4_area": 0.0}  cpu/acc 2.21 s
+   L2.0_N3 rho [1.5]: 1151/100000 = 1.15 %  depth1 0.65 % depth2 0.34 %  rej {"C1": 0.0, "C2": 0.035, "C6": 0.934, "C3_no_path": 0.014, "C3_bottleneck": 0.005, "C4_pocket": 0.0, "C4_area": 0.0}  cpu/acc 1.92 s
+   L2.0_N4 rho [2.0]: 4571/100000 = 4.57 %  depth1 3.26 % depth2 2.10 %  rej {"C1": 0.0, "C2": 0.07, "C6": 0.801, "C3_no_path": 0.056, "C3_bottleneck": 0.027, "C4_pocket": 0.0, "C4_area": 0.0}  cpu/acc 1.05 s
+   L2.0_N5 rho [2.5]: 6773/100000 = 6.77 %  depth1 5.37 % depth2 4.04 %  rej {"C1": 0.0, "C2": 0.115, "C6": 0.633, "C3_no_path": 0.123, "C3_bottleneck": 0.059, "C4_pocket": 0.003, "C4_area": 0.0}  cpu/acc 1.34 s
+   L2.0_N6 rho [3.0]: 6520/100000 = 6.52 %  depth1 5.42 % depth2 4.33 %  rej {"C1": 0.0, "C2": 0.168, "C6": 0.475, "C3_no_path": 0.205, "C3_bottleneck": 0.082, "C4_pocket": 0.005, "C4_area": 0.0}  cpu/acc 1.68 s
+   L2.2_N4 rho [1.818]: 5204/100000 = 5.20 %  depth1 3.72 % depth2 2.45 %  rej {"C1": 0.0, "C2": 0.063, "C6": 0.811, "C3_no_path": 0.046, "C3_bottleneck": 0.027, "C4_pocket": 0.001, "C4_area": 0.0}  cpu/acc 0.81 s
+   L2.5_N4 rho [1.5]: 5957/100000 = 5.96 %  depth1 4.24 % depth2 2.87 %  rej {"C1": 0.0, "C2": 0.056, "C6": 0.821, "C3_no_path": 0.039, "C3_bottleneck": 0.024, "C4_pocket": 0.001, "C4_area": 0.0}  cpu/acc 0.80 s
+   L2.5_N5 rho [2.0]: 9871/100000 = 9.87 %  depth1 7.83 % depth2 5.99 %  rej {"C1": 0.0, "C2": 0.09, "C6": 0.662, "C3_no_path": 0.089, "C3_bottleneck": 0.056, "C4_pocket": 0.003, "C4_area": 0.0}  cpu/acc 0.90 s
+   L2.5_N6 rho [2.5]: 10584/100000 = 10.58 %  depth1 9.05 % depth2 7.33 %  rej {"C1": 0.0, "C2": 0.136, "C6": 0.503, "C3_no_path": 0.156, "C3_bottleneck": 0.092, "C4_pocket": 0.007, "C4_area": 0.0}  cpu/acc 1.13 s
+   L2.5_N8 rho [3.0]: 6028/100000 = 6.03 %  depth1 5.44 % depth2 4.78 %  rej {"C1": 0.0, "C2": 0.241, "C6": 0.275, "C3_no_path": 0.302, "C3_bottleneck": 0.11, "C4_pocket": 0.011, "C4_area": 0.0}  cpu/acc 2.53 s
+   L3.0_N5 rho [1.5]: 12447/100000 = 12.45 %  depth1 9.97 % depth2 7.67 %  rej {"C1": 0.0, "C2": 0.077, "C6": 0.676, "C3_no_path": 0.065, "C3_bottleneck": 0.054, "C4_pocket": 0.003, "C4_area": 0.0}  cpu/acc 0.61 s
+   L3.0_N6 rho [2.0]: 14508/100000 = 14.51 %  depth1 12.34 % depth2 10.22 %  rej {"C1": 0.0, "C2": 0.113, "C6": 0.522, "C3_no_path": 0.121, "C3_bottleneck": 0.092, "C4_pocket": 0.007, "C4_area": 0.0}  cpu/acc 0.87 s
+   L3.0_N8 rho [2.5]: 10092/100000 = 10.09 %  depth1 9.11 % depth2 8.14 %  rej {"C1": 0.0, "C2": 0.203, "C6": 0.289, "C3_no_path": 0.255, "C3_bottleneck": 0.138, "C4_pocket": 0.015, "C4_area": 0.0}  cpu/acc 1.78 s
+   L3.0_N9 rho [3.0]: 6866/100000 = 6.87 %  depth1 6.33 % depth2 5.74 %  rej {"C1": 0.0, "C2": 0.253, "C6": 0.218, "C3_no_path": 0.316, "C3_bottleneck": 0.131, "C4_pocket": 0.014, "C4_area": 0.0}  cpu/acc 2.43 s
+   L3.5_N5 rho [1.5]: 13997/100000 = 14.00 %  depth1 11.25 % depth2 8.63 %  rej {"C1": 0.0, "C2": 0.066, "C6": 0.691, "C3_no_path": 0.05, "C3_bottleneck": 0.05, "C4_pocket": 0.003, "C4_area": 0.0}  cpu/acc 0.60 s
+   L3.5_N7 rho [2.0]: 17143/100000 = 17.14 %  depth1 15.15 % depth2 13.10 %  rej {"C1": 0.0, "C2": 0.133, "C6": 0.41, "C3_no_path": 0.15, "C3_bottleneck": 0.123, "C4_pocket": 0.012, "C4_area": 0.0}  cpu/acc 1.11 s
+   L3.5_N9 rho [2.5]: 10534/100000 = 10.53 %  depth1 9.73 % depth2 8.87 %  rej {"C1": 0.0, "C2": 0.218, "C6": 0.23, "C3_no_path": 0.273, "C3_bottleneck": 0.157, "C4_pocket": 0.017, "C4_area": 0.0}  cpu/acc 1.81 s
+  L3.5_N11 rho [3.0]: 4475/100000 = 4.47 %  depth1 4.23 % depth2 3.92 %  rej {"C1": 0.0, "C2": 0.317, "C6": 0.125, "C3_no_path": 0.372, "C3_bottleneck": 0.127, "C4_pocket": 0.015, "C4_area": 0.0}  cpu/acc 5.22 s
+   L4.0_N6 rho [1.5]: 20225/100000 = 20.23 %  depth1 17.27 % depth2 14.41 %  rej {"C1": 0.0, "C2": 0.087, "C6": 0.548, "C3_no_path": 0.077, "C3_bottleneck": 0.079, "C4_pocket": 0.007, "C4_area": 0.0}  cpu/acc 0.67 s
+   L4.0_N8 rho [2.0]: 18281/100000 = 18.28 %  depth1 16.67 % depth2 14.87 %  rej {"C1": 0.0, "C2": 0.154, "C6": 0.318, "C3_no_path": 0.178, "C3_bottleneck": 0.151, "C4_pocket": 0.017, "C4_area": 0.0}  cpu/acc 1.22 s
+  L4.0_N10 rho [2.5]: 10364/100000 = 10.36 %  depth1 9.70 % depth2 8.97 %  rej {"C1": 0.0, "C2": 0.234, "C6": 0.18, "C3_no_path": 0.292, "C3_bottleneck": 0.17, "C4_pocket": 0.02, "C4_area": 0.0}  cpu/acc 2.22 s
+  L4.0_N12 rho [3.0]: 4371/100000 = 4.37 %  depth1 4.18 % depth2 3.92 %  rej {"C1": 0.0, "C2": 0.327, "C6": 0.1, "C3_no_path": 0.375, "C3_bottleneck": 0.139, "C4_pocket": 0.016, "C4_area": 0.0}  cpu/acc 4.03 s
+[isaacrun] exit code 0

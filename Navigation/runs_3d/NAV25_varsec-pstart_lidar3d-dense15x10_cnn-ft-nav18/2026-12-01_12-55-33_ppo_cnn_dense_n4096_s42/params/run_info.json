@@ -1,0 +1,51 @@
+{
+ "exp_id": "NAV25_varsec-pstart_lidar3d-dense15x10_cnn-ft-nav18",
+ "task": "STNav-TB4-SectionedCorridor-Lidar3D-v0",
+ "run_name": "ppo_cnn_dense_n4096_s42",
+ "command": [
+  "Navigation/scripts/dense/train_dense_ppo.py",
+  "--headless",
+  "--config",
+  "Navigation/configs_3d/NAV25_varsec-pstart_lidar3d-dense15x10_cnn-ft-nav18.yaml"
+ ],
+ "host": "ece-focus-xg01",
+ "cuda_visible_devices": "0",
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "init_from": {
+  "checkpoint": "Navigation/runs_3d/NAV18_sectioned7m-pstart_lidar3d-dense15x10_cnn/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42/model_1999.pt",
+  "mode": "weights",
+  "action_std": [
+   0.5,
+   null
+  ],
+  "checkpoint_abs": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/Navigation/runs_3d/NAV18_sectioned7m-pstart_lidar3d-dense15x10_cnn/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42/model_1999.pt",
+  "sha256": "81303bf9376271e80fcad5244cfd4c781b5175c5713c94d356d29b41ecc4491e",
+  "source_iteration": 1999,
+  "tensors_loaded": 37,
+  "tensors_identical": true,
+  "start_iteration": 0,
+  "learning_rate_start": 0.0003,
+  "action_std_loaded": [
+   8.984487533569336,
+   0.18164072930812836
+  ],
+  "action_std_start": [
+   0.5,
+   0.18164072930812836
+  ]
+ },
+ "action_std_start": [
+  0.5,
+  0.18164072930812836
+ ],
+ "versions": {
+  "rsl-rl-lib": "5.0.1",
+  "torch": "2.7.0+cu128",
+  "isaaclab": "0.54.4"
+ }
+}

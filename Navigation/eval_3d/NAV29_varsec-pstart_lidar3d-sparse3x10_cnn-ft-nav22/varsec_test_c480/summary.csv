@@ -1,0 +1,2 @@
+policy,checkpoint,episodes,success_rate,n_goal,n_physical_collision,n_safety_violation,n_timeout,return_mean,success_duration_s_mean,min_clearance_m_mean,min_clearance_m_min,success_A->B,success_B->A,success_P->A,success_P->B,success_inter,success_pole_start
+2026-12-01_12-55-33_ppo_cnn_sparse3_n4096_s42_model_1999,Navigation/runs_3d/NAV29_varsec-pstart_lidar3d-sparse3x10_cnn-ft-nav22/2026-12-01_12-55-33_ppo_cnn_sparse3_n4096_s42/model_1999.pt,480,0.12708333333333333,61,0,66,353,1.2702187500000004,10.42950819672131,0.13404354166666668,0.0216,0.0,0.0,0.2417,0.2667,0.0,0.2542

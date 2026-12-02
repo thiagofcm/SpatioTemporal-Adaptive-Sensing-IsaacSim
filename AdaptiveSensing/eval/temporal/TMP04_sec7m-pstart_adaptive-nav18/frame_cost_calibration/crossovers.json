@@ -1,0 +1,958 @@
+{
+ "source": {
+  "0.2Hz": "AdaptiveSensing/eval/temporal/TMP03_sectioned7m-pstart_fixed-rate-nav18/sec3p_c180/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42_model_1999_fixed0.2Hz",
+  "0.5Hz": "AdaptiveSensing/eval/temporal/TMP03_sectioned7m-pstart_fixed-rate-nav18/sec3p_c180/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42_model_1999_fixed0.5Hz",
+  "1Hz": "AdaptiveSensing/eval/temporal/TMP03_sectioned7m-pstart_fixed-rate-nav18/sec3p_c180/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42_model_1999_fixed1Hz",
+  "2Hz": "AdaptiveSensing/eval/temporal/TMP03_sectioned7m-pstart_fixed-rate-nav18/sec3p_c180/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42_model_1999_fixed2Hz",
+  "4Hz": "AdaptiveSensing/eval/temporal/TMP03_sectioned7m-pstart_fixed-rate-nav18/sec3p_c180/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42_model_1999_fixed4Hz"
+ },
+ "episodes": 180,
+ "convention": "charged = episode_frame_count - 1 (reset scan not charged; scan at the episode-end instant never gated; a scan accepted on the last control step is charged) = TMP02 / TMP04 (TemporalSensing)",
+ "costs": [
+  0.0,
+  0.1,
+  0.15,
+  0.2,
+  0.3,
+  0.4
+ ],
+ "grid": [
+  0.0,
+  4.5,
+  0.005
+ ],
+ "bookkeeping_checks": {
+  "0.2Hz": {
+   "frames_eq_detail_accepted": true,
+   "frames_eq_accepted_times": true,
+   "reset_scan_at_t0": true,
+   "nav_return_eq_detail": true,
+   "adaptive_return_eq_nav_return_at_fc0": true,
+   "max_frames": 5
+  },
+  "0.5Hz": {
+   "frames_eq_detail_accepted": true,
+   "frames_eq_accepted_times": true,
+   "reset_scan_at_t0": true,
+   "nav_return_eq_detail": true,
+   "adaptive_return_eq_nav_return_at_fc0": true,
+   "max_frames": 14
+  },
+  "1Hz": {
+   "frames_eq_detail_accepted": true,
+   "frames_eq_accepted_times": true,
+   "reset_scan_at_t0": true,
+   "nav_return_eq_detail": true,
+   "adaptive_return_eq_nav_return_at_fc0": true,
+   "max_frames": 28
+  },
+  "2Hz": {
+   "frames_eq_detail_accepted": true,
+   "frames_eq_accepted_times": true,
+   "reset_scan_at_t0": true,
+   "nav_return_eq_detail": true,
+   "adaptive_return_eq_nav_return_at_fc0": true,
+   "max_frames": 55
+  },
+  "4Hz": {
+   "frames_eq_detail_accepted": true,
+   "frames_eq_accepted_times": true,
+   "reset_scan_at_t0": true,
+   "nav_return_eq_detail": true,
+   "adaptive_return_eq_nav_return_at_fc0": true,
+   "max_frames": 108
+  }
+ },
+ "subsets": {
+  "all": {
+   "episodes": 180,
+   "crossovers": [
+    {
+     "pair": "0.2 vs 0.5 Hz",
+     "crossover_cost": 2.7615,
+     "ci95": [
+      1.5926,
+      3.8264
+     ],
+     "better_below_crossover": "0.5 Hz",
+     "mean_nav_return_diff": -7.165,
+     "mean_charged_diff": -2.59,
+     "paired_nav_return_diff_se": 1.788
+    },
+    {
+     "pair": "0.2 vs 1 Hz",
+     "crossover_cost": 3.8442,
+     "ci95": [
+      3.5441,
+      4.1343
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -40.556,
+     "mean_charged_diff": -10.55,
+     "paired_nav_return_diff_se": 3.097
+    },
+    {
+     "pair": "0.2 vs 2 Hz",
+     "crossover_cost": 1.9956,
+     "ci95": [
+      1.8539,
+      2.1322
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -45.589,
+     "mean_charged_diff": -22.84,
+     "paired_nav_return_diff_se": 3.135
+    },
+    {
+     "pair": "0.2 vs 4 Hz",
+     "crossover_cost": 0.9852,
+     "ci95": [
+      0.9107,
+      1.0562
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -45.537,
+     "mean_charged_diff": -46.22,
+     "paired_nav_return_diff_se": 3.132
+    },
+    {
+     "pair": "0.5 vs 1 Hz",
+     "crossover_cost": 4.1973,
+     "ci95": [
+      3.8069,
+      4.5582
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -33.392,
+     "mean_charged_diff": -7.96,
+     "paired_nav_return_diff_se": 3.047
+    },
+    {
+     "pair": "0.5 vs 2 Hz",
+     "crossover_cost": 1.8975,
+     "ci95": [
+      1.711,
+      2.072
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -38.424,
+     "mean_charged_diff": -20.25,
+     "paired_nav_return_diff_se": 3.134
+    },
+    {
+     "pair": "0.5 vs 4 Hz",
+     "crossover_cost": 0.8795,
+     "ci95": [
+      0.7859,
+      0.9694
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -38.372,
+     "mean_charged_diff": -43.63,
+     "paired_nav_return_diff_se": 3.131
+    },
+    {
+     "pair": "1 vs 2 Hz",
+     "crossover_cost": 0.4093,
+     "ci95": [
+      0.2037,
+      0.6278
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -5.033,
+     "mean_charged_diff": -12.29,
+     "paired_nav_return_diff_se": 1.421
+    },
+    {
+     "pair": "1 vs 4 Hz",
+     "crossover_cost": 0.1396,
+     "ci95": [
+      0.068,
+      0.219
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -4.981,
+     "mean_charged_diff": -35.67,
+     "paired_nav_return_diff_se": 1.398
+    },
+    {
+     "pair": "2 vs 4 Hz",
+     "crossover_cost": -0.0022,
+     "ci95": [
+      -0.0642,
+      0.0523
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": 0.052,
+     "mean_charged_diff": -23.38,
+     "paired_nav_return_diff_se": 0.649
+    }
+   ],
+   "ranking_changes_on_grid": [
+    {
+     "from_cost": 0.0,
+     "ranking_best_first": [
+      "2 Hz",
+      "4 Hz",
+      "1 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.14,
+     "ranking_best_first": [
+      "2 Hz",
+      "1 Hz",
+      "4 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.41,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "4 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.88,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "0.5 Hz",
+      "4 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.99,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "0.5 Hz",
+      "0.2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 1.9,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "0.2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 2.0,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.5 Hz",
+      "0.2 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 2.765,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.2 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 3.845,
+     "ranking_best_first": [
+      "0.2 Hz",
+      "1 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 4.2,
+     "ranking_best_first": [
+      "0.2 Hz",
+      "0.5 Hz",
+      "1 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    }
+   ],
+   "best_rate_at_sweep_costs": {
+    "0": "2 Hz",
+    "0.1": "2 Hz",
+    "0.15": "2 Hz",
+    "0.2": "2 Hz",
+    "0.3": "2 Hz",
+    "0.4": "2 Hz"
+   }
+  },
+  "intra": {
+   "episodes": 60,
+   "crossovers": [
+    {
+     "pair": "0.2 vs 0.5 Hz",
+     "crossover_cost": 1.9979,
+     "ci95": [
+      0.0017,
+      4.4223
+     ],
+     "better_below_crossover": "0.5 Hz",
+     "mean_nav_return_diff": -3.23,
+     "mean_charged_diff": -1.62,
+     "paired_nav_return_diff_se": 1.832
+    },
+    {
+     "pair": "0.2 vs 1 Hz",
+     "crossover_cost": 0.8263,
+     "ci95": [
+      0.0054,
+      1.8742
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -3.25,
+     "mean_charged_diff": -3.93,
+     "paired_nav_return_diff_se": 1.832
+    },
+    {
+     "pair": "0.2 vs 2 Hz",
+     "crossover_cost": 0.3845,
+     "ci95": [
+      0.0015,
+      0.88
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -3.242,
+     "mean_charged_diff": -8.43,
+     "paired_nav_return_diff_se": 1.833
+    },
+    {
+     "pair": "0.2 vs 4 Hz",
+     "crossover_cost": 0.1855,
+     "ci95": [
+      0.0006,
+      0.4255
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -3.246,
+     "mean_charged_diff": -17.5,
+     "paired_nav_return_diff_se": 1.836
+    },
+    {
+     "pair": "0.5 vs 1 Hz",
+     "crossover_cost": 0.0087,
+     "ci95": [
+      -0.0006,
+      0.0198
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -0.02,
+     "mean_charged_diff": -2.32,
+     "paired_nav_return_diff_se": 0.012
+    },
+    {
+     "pair": "0.5 vs 2 Hz",
+     "crossover_cost": 0.0018,
+     "ci95": [
+      -0.0003,
+      0.0041
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -0.012,
+     "mean_charged_diff": -6.82,
+     "paired_nav_return_diff_se": 0.008
+    },
+    {
+     "pair": "0.5 vs 4 Hz",
+     "crossover_cost": 0.001,
+     "ci95": [
+      -0.0002,
+      0.0024
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -0.016,
+     "mean_charged_diff": -15.88,
+     "paired_nav_return_diff_se": 0.01
+    },
+    {
+     "pair": "1 vs 2 Hz",
+     "crossover_cost": -0.0017,
+     "ci95": [
+      -0.0066,
+      0.0022
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": 0.008,
+     "mean_charged_diff": -4.5,
+     "paired_nav_return_diff_se": 0.01
+    },
+    {
+     "pair": "1 vs 4 Hz",
+     "crossover_cost": -0.0003,
+     "ci95": [
+      -0.0016,
+      0.0008
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": 0.004,
+     "mean_charged_diff": -13.57,
+     "paired_nav_return_diff_se": 0.009
+    },
+    {
+     "pair": "2 vs 4 Hz",
+     "crossover_cost": 0.0004,
+     "ci95": [
+      -0.0011,
+      0.0023
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -0.004,
+     "mean_charged_diff": -9.07,
+     "paired_nav_return_diff_se": 0.008
+    }
+   ],
+   "ranking_changes_on_grid": [
+    {
+     "from_cost": 0.0,
+     "ranking_best_first": [
+      "1 Hz",
+      "4 Hz",
+      "2 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.005,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "4 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.01,
+     "ranking_best_first": [
+      "0.5 Hz",
+      "1 Hz",
+      "2 Hz",
+      "4 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.19,
+     "ranking_best_first": [
+      "0.5 Hz",
+      "1 Hz",
+      "2 Hz",
+      "0.2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.385,
+     "ranking_best_first": [
+      "0.5 Hz",
+      "1 Hz",
+      "0.2 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.83,
+     "ranking_best_first": [
+      "0.5 Hz",
+      "0.2 Hz",
+      "1 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 2.0,
+     "ranking_best_first": [
+      "0.2 Hz",
+      "0.5 Hz",
+      "1 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    }
+   ],
+   "best_rate_at_sweep_costs": {
+    "0": "1 Hz",
+    "0.1": "0.5 Hz",
+    "0.15": "0.5 Hz",
+    "0.2": "0.5 Hz",
+    "0.3": "0.5 Hz",
+    "0.4": "0.5 Hz"
+   }
+  },
+  "inter": {
+   "episodes": 60,
+   "crossovers": [
+    {
+     "pair": "0.2 vs 0.5 Hz",
+     "crossover_cost": 2.8247,
+     "ci95": [
+      1.1518,
+      4.1937
+     ],
+     "better_below_crossover": "0.5 Hz",
+     "mean_nav_return_diff": -12.57,
+     "mean_charged_diff": -4.45,
+     "paired_nav_return_diff_se": 4.227
+    },
+    {
+     "pair": "0.2 vs 1 Hz",
+     "crossover_cost": 4.0799,
+     "ci95": [
+      3.827,
+      4.2989
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -76.77,
+     "mean_charged_diff": -18.82,
+     "paired_nav_return_diff_se": 3.064
+    },
+    {
+     "pair": "0.2 vs 2 Hz",
+     "crossover_cost": 2.0636,
+     "ci95": [
+      1.9585,
+      2.152
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -82.408,
+     "mean_charged_diff": -39.93,
+     "paired_nav_return_diff_se": 2.123
+    },
+    {
+     "pair": "0.2 vs 4 Hz",
+     "crossover_cost": 1.0128,
+     "ci95": [
+      0.9592,
+      1.0577
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -82.36,
+     "mean_charged_diff": -81.32,
+     "paired_nav_return_diff_se": 2.126
+    },
+    {
+     "pair": "0.5 vs 1 Hz",
+     "crossover_cost": 4.4687,
+     "ci95": [
+      4.0455,
+      4.8665
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -64.201,
+     "mean_charged_diff": -14.37,
+     "paired_nav_return_diff_se": 4.618
+    },
+    {
+     "pair": "0.5 vs 2 Hz",
+     "crossover_cost": 1.9682,
+     "ci95": [
+      1.7629,
+      2.1541
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -69.838,
+     "mean_charged_diff": -35.48,
+     "paired_nav_return_diff_se": 4.273
+    },
+    {
+     "pair": "0.5 vs 4 Hz",
+     "crossover_cost": 0.9079,
+     "ci95": [
+      0.8045,
+      1.0024
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -69.79,
+     "mean_charged_diff": -76.87,
+     "paired_nav_return_diff_se": 4.272
+    },
+    {
+     "pair": "1 vs 2 Hz",
+     "crossover_cost": 0.267,
+     "ci95": [
+      0.0743,
+      0.513
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -5.638,
+     "mean_charged_diff": -21.12,
+     "paired_nav_return_diff_se": 2.598
+    },
+    {
+     "pair": "1 vs 4 Hz",
+     "crossover_cost": 0.0894,
+     "ci95": [
+      0.0239,
+      0.1759
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -5.59,
+     "mean_charged_diff": -62.5,
+     "paired_nav_return_diff_se": 2.597
+    },
+    {
+     "pair": "2 vs 4 Hz",
+     "crossover_cost": -0.0012,
+     "ci95": [
+      -0.003,
+      0.0006
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": 0.048,
+     "mean_charged_diff": -41.38,
+     "paired_nav_return_diff_se": 0.039
+    }
+   ],
+   "ranking_changes_on_grid": [
+    {
+     "from_cost": 0.0,
+     "ranking_best_first": [
+      "2 Hz",
+      "4 Hz",
+      "1 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.09,
+     "ranking_best_first": [
+      "2 Hz",
+      "1 Hz",
+      "4 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.27,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "4 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.91,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "0.5 Hz",
+      "4 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 1.015,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "0.5 Hz",
+      "0.2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 1.97,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "0.2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 2.065,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.5 Hz",
+      "0.2 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 2.825,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.2 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 4.08,
+     "ranking_best_first": [
+      "0.2 Hz",
+      "1 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 4.47,
+     "ranking_best_first": [
+      "0.2 Hz",
+      "0.5 Hz",
+      "1 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    }
+   ],
+   "best_rate_at_sweep_costs": {
+    "0": "2 Hz",
+    "0.1": "2 Hz",
+    "0.15": "2 Hz",
+    "0.2": "2 Hz",
+    "0.3": "1 Hz",
+    "0.4": "1 Hz"
+   }
+  },
+  "pole_start": {
+   "episodes": 60,
+   "crossovers": [
+    {
+     "pair": "0.2 vs 0.5 Hz",
+     "crossover_cost": 3.317,
+     "ci95": [
+      0.9007,
+      5.8154
+     ],
+     "better_below_crossover": "0.5 Hz",
+     "mean_nav_return_diff": -5.694,
+     "mean_charged_diff": -1.72,
+     "paired_nav_return_diff_se": 2.661
+    },
+    {
+     "pair": "0.2 vs 1 Hz",
+     "crossover_cost": 4.6796,
+     "ci95": [
+      3.9536,
+      5.2993
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -41.649,
+     "mean_charged_diff": -8.9,
+     "paired_nav_return_diff_se": 5.36
+    },
+    {
+     "pair": "0.2 vs 2 Hz",
+     "crossover_cost": 2.5347,
+     "ci95": [
+      2.1883,
+      2.8307
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -51.117,
+     "mean_charged_diff": -20.17,
+     "paired_nav_return_diff_se": 5.263
+    },
+    {
+     "pair": "0.2 vs 4 Hz",
+     "crossover_cost": 1.2799,
+     "ci95": [
+      1.1004,
+      1.4371
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -51.005,
+     "mean_charged_diff": -39.85,
+     "paired_nav_return_diff_se": 5.25
+    },
+    {
+     "pair": "0.5 vs 1 Hz",
+     "crossover_cost": 5.0053,
+     "ci95": [
+      4.1706,
+      5.7088
+     ],
+     "better_below_crossover": "1 Hz",
+     "mean_nav_return_diff": -35.955,
+     "mean_charged_diff": -7.18,
+     "paired_nav_return_diff_se": 5.301
+    },
+    {
+     "pair": "0.5 vs 2 Hz",
+     "crossover_cost": 2.4619,
+     "ci95": [
+      2.0711,
+      2.81
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -45.423,
+     "mean_charged_diff": -18.45,
+     "paired_nav_return_diff_se": 5.346
+    },
+    {
+     "pair": "0.5 vs 4 Hz",
+     "crossover_cost": 1.1882,
+     "ci95": [
+      0.9829,
+      1.378
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -45.311,
+     "mean_charged_diff": -38.13,
+     "paired_nav_return_diff_se": 5.337
+    },
+    {
+     "pair": "1 vs 2 Hz",
+     "crossover_cost": 0.8403,
+     "ci95": [
+      0.3524,
+      1.3516
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": -9.468,
+     "mean_charged_diff": -11.27,
+     "paired_nav_return_diff_se": 3.295
+    },
+    {
+     "pair": "1 vs 4 Hz",
+     "crossover_cost": 0.3023,
+     "ci95": [
+      0.1261,
+      0.5086
+     ],
+     "better_below_crossover": "4 Hz",
+     "mean_nav_return_diff": -9.356,
+     "mean_charged_diff": -30.95,
+     "paired_nav_return_diff_se": 3.207
+    },
+    {
+     "pair": "2 vs 4 Hz",
+     "crossover_cost": -0.0057,
+     "ci95": [
+      -0.2417,
+      0.184
+     ],
+     "better_below_crossover": "2 Hz",
+     "mean_nav_return_diff": 0.111,
+     "mean_charged_diff": -19.68,
+     "paired_nav_return_diff_se": 1.958
+    }
+   ],
+   "ranking_changes_on_grid": [
+    {
+     "from_cost": 0.0,
+     "ranking_best_first": [
+      "2 Hz",
+      "4 Hz",
+      "1 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.305,
+     "ranking_best_first": [
+      "2 Hz",
+      "1 Hz",
+      "4 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 0.845,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "4 Hz",
+      "0.5 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 1.19,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "0.5 Hz",
+      "4 Hz",
+      "0.2 Hz"
+     ]
+    },
+    {
+     "from_cost": 1.28,
+     "ranking_best_first": [
+      "1 Hz",
+      "2 Hz",
+      "0.5 Hz",
+      "0.2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 2.465,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "0.2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 2.535,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.5 Hz",
+      "0.2 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    },
+    {
+     "from_cost": 3.32,
+     "ranking_best_first": [
+      "1 Hz",
+      "0.2 Hz",
+      "0.5 Hz",
+      "2 Hz",
+      "4 Hz"
+     ]
+    }
+   ],
+   "best_rate_at_sweep_costs": {
+    "0": "2 Hz",
+    "0.1": "2 Hz",
+    "0.15": "2 Hz",
+    "0.2": "2 Hz",
+    "0.3": "2 Hz",
+    "0.4": "2 Hz"
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+basename: invalid option -- 'c'
+Try 'basename --help' for more information.
+[isaacrun] 2026-12-01T10:52:47-05:00 host=ece-focus-xg01 gpu=7 cuda_shim=on timeout=none
+[isaacrun] cwd=/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing
+[isaacrun] cmd=bash -c cd Navigation/diagnostics/DES03_variable_pole_section && python study.py pooled --routes 1000
+[isaacrun] isaaclab_commit=c2277524
+[isaacrun] log=/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/logs/launcher/20261201_105247_gpu7_.log
+all {"layouts": 2400, "normalized": {"best_single": 0.038, "routes_needed": {"50%": 82, "80%": null, "90%": null}}, "centre_aligned_absolute": {"best_single": 0.039, "routes_needed": {"50%": 100, "80%": null, "90%": null}}}
+L2.5-3.5 {"layouts": 1200, "normalized": {"best_single": 0.03, "routes_needed": {"50%": 110, "80%": null, "90%": null}}, "centre_aligned_absolute": {"best_single": 0.028, "routes_needed": {"50%": 157, "80%": null, "90%": null}}}
+L2.0-3.5 {"layouts": 1600, "normalized": {"best_single": 0.038, "routes_needed": {"50%": 74, "80%": null, "90%": null}}, "centre_aligned_absolute": {"best_single": 0.044, "routes_needed": {"50%": 101, "80%": null, "90%": null}}}
+L3.0-4.0 {"layouts": 1200, "normalized": {"best_single": 0.023, "routes_needed": {"50%": null, "80%": null, "90%": null}}, "centre_aligned_absolute": {"best_single": 0.018, "routes_needed": {"50%": null, "80%": null, "90%": null}}}
+[isaacrun] exit code 0

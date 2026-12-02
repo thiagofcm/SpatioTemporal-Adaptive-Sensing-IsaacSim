@@ -1,0 +1,71 @@
+{
+ "checkpoint": "Navigation/runs_3d/NAV24_sectioned7m-pstart_lidar3d-sparse2x10_cnn/2026-12-01_07-00-23_ppo_cnn_sparse2_n4096_s42/model_800.pt",
+ "mode": "sparse2",
+ "episode_set": "wide_lateral",
+ "lidar_input": {
+  "mode": "normal"
+ },
+ "episodes": 180,
+ "timeout_s": 60.0,
+ "success_rate": 0.8722222222222222,
+ "outcomes": {
+  "goal": 157,
+  "physical_collision": 0,
+  "safety_violation": 23,
+  "timeout": 0,
+  "running": 0
+ },
+ "success_by_category": {
+  "A->A": [
+   30,
+   30
+  ],
+  "A->B": [
+   24,
+   30
+  ],
+  "B->A": [
+   23,
+   30
+  ],
+  "B->B": [
+   30,
+   30
+  ],
+  "P->A": [
+   24,
+   30
+  ],
+  "P->B": [
+   26,
+   30
+  ]
+ },
+ "success_by_group": {
+  "inter": [
+   47,
+   60
+  ],
+  "intra": [
+   60,
+   60
+  ],
+  "pole_start": [
+   50,
+   60
+  ]
+ },
+ "min_clearance_m_mean_min": [
+  0.15264222222222223,
+  0.026
+ ],
+ "checks": {
+  "max_start_placement_err_m": 2.603612756502116e-06,
+  "max_pole_placement_err_m": 2.3803710913483656e-07
+ },
+ "timing_s": {
+  "launch_and_setup": 15.2,
+  "episodes": 14.5,
+  "total": 31.6
+ }
+}

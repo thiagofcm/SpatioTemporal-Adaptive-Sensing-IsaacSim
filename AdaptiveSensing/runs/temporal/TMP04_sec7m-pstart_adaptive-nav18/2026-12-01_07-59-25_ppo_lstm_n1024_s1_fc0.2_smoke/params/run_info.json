@@ -1,0 +1,40 @@
+{
+ "exp_id": "TMP04_sec7m-pstart_adaptive-nav18",
+ "task": "STNav-TB4-SectionedCorridor-Lidar3D-v0",
+ "run_name": "ppo_lstm_n1024_s1_fc0.2_smoke",
+ "command": [
+  "AdaptiveSensing/scripts/temporal/train_temporal_ppo_sec7m.py",
+  "--headless",
+  "--config",
+  "AdaptiveSensing/configs/temporal/TMP04_sec7m-pstart_adaptive-nav18.yaml",
+  "--sweep_index",
+  "3",
+  "--set",
+  "agent.num_iterations=3",
+  "--set",
+  "agent.checkpoint_interval=1",
+  "--run_tag",
+  "smoke"
+ ],
+ "host": "ece-focus-xg01",
+ "cuda_visible_devices": "4",
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "nav_checkpoint": {
+  "path": "Navigation/runs_3d/NAV18_sectioned7m-pstart_lidar3d-dense15x10_cnn/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42/model_1999.pt",
+  "sha256": "81303bf9376271e80fcad5244cfd4c781b5175c5713c94d356d29b41ecc4491e"
+ },
+ "num_envs": 1024,
+ "num_steps": 256,
+ "batch_size": 262144,
+ "num_iterations": 3,
+ "versions": {
+  "rsl-rl-lib": "5.0.1",
+  "torch": "2.7.0+cu128",
+  "isaaclab": "0.54.4"
+ }
+}

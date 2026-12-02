@@ -1,0 +1,149 @@
+{
+ "acceptance_vs_C6_margin": {
+  "B1": {
+   "0.00": 0.0182,
+   "0.01": 0.0114,
+   "0.02": 0.0066,
+   "0.03": 0.0034,
+   "0.05": 0.0007,
+   "0.08": 0.0,
+   "0.10": 0.0
+  },
+  "B2": {
+   "0.00": 0.0406,
+   "0.01": 0.0282,
+   "0.02": 0.0176,
+   "0.03": 0.0099,
+   "0.05": 0.0019,
+   "0.08": 0.0,
+   "0.10": 0.0
+  },
+  "zigzag": {
+   "0.00": 0.8211,
+   "0.01": 0.4736,
+   "0.02": 0.1399,
+   "0.03": 0.0093,
+   "0.05": 0.0,
+   "0.08": 0.0,
+   "0.10": 0.0
+  },
+  "zigzag+mirror": {
+   "0.00": 0.8211,
+   "0.01": 0.4717,
+   "0.02": 0.1409,
+   "0.03": 0.0102,
+   "0.05": 0.0,
+   "0.08": 0.0,
+   "0.10": 0.0
+  }
+ },
+ "zigzag_bank_exact_straight_path_share": 0.179,
+ "B1_C3_breakdown_among_C6": {
+  "n": 5495,
+  "not_connected": 2502,
+  "connected_bottleneck_below_3cm": 1169,
+  "C4_reject_after_C3": 7,
+  "pocket_after_C3": 7,
+  "pstart_below_25pct_after_C3": 0
+ },
+ "B2_C3_breakdown_among_C6": {
+  "n": 11031,
+  "not_connected": 4595,
+  "connected_bottleneck_below_3cm": 2330,
+  "C4_reject_after_C3": 41,
+  "pocket_after_C3": 41,
+  "pstart_below_25pct_after_C3": 0
+ },
+ "kinematic": {
+  "B1": {
+   "layouts": 300,
+   "reached": 300,
+   "min_clearance_ge_margin_0.05": 299,
+   "min_clearance_p5_median": [
+    0.053,
+    0.058
+   ],
+   "time_s_median_max": [
+    17.8,
+    20.1
+   ]
+  },
+  "B2": {
+   "layouts": 300,
+   "reached": 300,
+   "min_clearance_ge_margin_0.05": 299,
+   "min_clearance_p5_median": [
+    0.053,
+    0.057
+   ],
+   "time_s_median_max": [
+    17.9,
+    20.8
+   ]
+  },
+  "zigzag": {
+   "layouts": 300,
+   "reached": 300,
+   "min_clearance_ge_margin_0.05": 300,
+   "min_clearance_p5_median": [
+    0.057,
+    0.061
+   ],
+   "time_s_median_max": [
+    17.7,
+    17.8
+   ]
+  }
+ },
+ "observability": {
+  "B1": {
+   "15": {
+    "poles_never_hit_before_closest": 0.214,
+    "lead_m_median": 2.11
+   },
+   "5": {
+    "poles_never_hit_before_closest": 0.22,
+    "lead_m_median": 1.61
+   },
+   "4": {
+    "poles_never_hit_before_closest": 0.231,
+    "lead_m_median": 1.4
+   },
+   "3": {
+    "poles_never_hit_before_closest": 0.272,
+    "lead_m_median": 1.26
+   },
+   "2": {
+    "poles_never_hit_before_closest": 0.327,
+    "lead_m_median": 1.25
+   }
+  },
+  "zigzag": {
+   "15": {
+    "poles_never_hit_before_closest": 0.261,
+    "lead_m_median": 2.34
+   },
+   "5": {
+    "poles_never_hit_before_closest": 0.261,
+    "lead_m_median": 1.72
+   },
+   "4": {
+    "poles_never_hit_before_closest": 0.261,
+    "lead_m_median": 2.33
+   },
+   "3": {
+    "poles_never_hit_before_closest": 0.287,
+    "lead_m_median": 1.24
+   },
+   "2": {
+    "poles_never_hit_before_closest": 0.296,
+    "lead_m_median": 1.24
+   }
+  }
+ },
+ "B1_nearest_neighbour_mean_pole_distance_m": {
+  "p5": 0.08,
+  "median": 0.125,
+  "below_5cm": 0.002
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "exp_id": "NAV28_varsec-pstart_lidar3d-sparse5x10_cnn-scratch",
+ "task": "STNav-TB4-SectionedCorridor-Lidar3D-v0",
+ "run_name": "ppo_cnn_sparse_n4096_s42",
+ "command": [
+  "Navigation/scripts/sparse/train_sparse_ppo.py",
+  "--headless",
+  "--config",
+  "Navigation/configs_3d/NAV28_varsec-pstart_lidar3d-sparse5x10_cnn-scratch.yaml"
+ ],
+ "host": "ece-focus-xg01",
+ "cuda_visible_devices": "3",
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "init_from": null,
+ "action_std_start": [
+  0.5,
+  0.18269576132297516
+ ],
+ "versions": {
+  "rsl-rl-lib": "5.0.1",
+  "torch": "2.7.0+cu128",
+  "isaaclab": "0.54.4"
+ }
+}

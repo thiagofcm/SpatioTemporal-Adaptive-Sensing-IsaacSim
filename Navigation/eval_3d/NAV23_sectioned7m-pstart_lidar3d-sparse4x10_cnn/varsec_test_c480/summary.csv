@@ -1,0 +1,2 @@
+policy,checkpoint,episodes,success_rate,n_goal,n_physical_collision,n_safety_violation,n_timeout,return_mean,success_duration_s_mean,min_clearance_m_mean,min_clearance_m_min,success_A->B,success_B->A,success_P->A,success_P->B,success_inter,success_pole_start
+2026-12-01_07-00-23_ppo_cnn_sparse4_n4096_s42_model_900,Navigation/runs_3d/NAV23_sectioned7m-pstart_lidar3d-sparse4x10_cnn/2026-12-01_07-00-23_ppo_cnn_sparse4_n4096_s42/model_900.pt,480,0.14166666666666666,68,0,374,38,-9.858795833333334,8.81764705882353,0.05760833333333334,0.0122,0.025,0.0167,0.2083,0.3167,0.0208,0.2625

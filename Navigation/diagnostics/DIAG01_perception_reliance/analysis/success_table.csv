@@ -1,0 +1,11 @@
+policy,condition,n,success,intra_success,inter_success,pole_start_success,failures,min_clearance_mean_m
+NAV18 dense 15x10,reference,180,176,60/60,60/60,56/60,safety_violation:pole 4,0.1647
+NAV18 dense 15x10,nolidar_const1,180,0,0/60,0/60,0/60,safety_violation:pole 32; safety_violation:wall 148,0.0342
+NAV18 dense 15x10,nolidar_mean,180,81,59/60,0/60,22/60,safety_violation:pole 90; safety_violation:wall 9,0.1227
+NAV18 dense 15x10,mirrored,180,98,60/60,10/60,28/60,safety_violation:pole 81; safety_violation:wall 1,0.1315
+NAV18 dense 15x10,wide_lateral,180,161,60/60,50/60,51/60,safety_violation:pole 19,0.1578
+NAV24 sparse 2x10,reference,180,172,60/60,60/60,52/60,safety_violation:pole 8,0.1582
+NAV24 sparse 2x10,nolidar_const1,180,83,59/60,0/60,24/60,safety_violation:pole 95; safety_violation:wall 2,0.1232
+NAV24 sparse 2x10,nolidar_mean,180,80,59/60,3/60,18/60,safety_violation:pole 69; safety_violation:wall 31,0.1191
+NAV24 sparse 2x10,mirrored,180,82,60/60,1/60,21/60,safety_violation:pole 97; safety_violation:wall 1,0.1263
+NAV24 sparse 2x10,wide_lateral,180,157,60/60,47/60,50/60,safety_violation:pole 23,0.1526

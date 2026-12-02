@@ -1,0 +1,78 @@
+{
+ "all": {
+  "layouts": 2400,
+  "normalized": {
+   "best_single": 0.038,
+   "routes_needed": {
+    "50%": 82,
+    "80%": null,
+    "90%": null
+   }
+  },
+  "centre_aligned_absolute": {
+   "best_single": 0.039,
+   "routes_needed": {
+    "50%": 100,
+    "80%": null,
+    "90%": null
+   }
+  }
+ },
+ "L2.5-3.5": {
+  "layouts": 1200,
+  "normalized": {
+   "best_single": 0.03,
+   "routes_needed": {
+    "50%": 110,
+    "80%": null,
+    "90%": null
+   }
+  },
+  "centre_aligned_absolute": {
+   "best_single": 0.028,
+   "routes_needed": {
+    "50%": 157,
+    "80%": null,
+    "90%": null
+   }
+  }
+ },
+ "L2.0-3.5": {
+  "layouts": 1600,
+  "normalized": {
+   "best_single": 0.038,
+   "routes_needed": {
+    "50%": 74,
+    "80%": null,
+    "90%": null
+   }
+  },
+  "centre_aligned_absolute": {
+   "best_single": 0.044,
+   "routes_needed": {
+    "50%": 101,
+    "80%": null,
+    "90%": null
+   }
+  }
+ },
+ "L3.0-4.0": {
+  "layouts": 1200,
+  "normalized": {
+   "best_single": 0.023,
+   "routes_needed": {
+    "50%": null,
+    "80%": null,
+    "90%": null
+   }
+  },
+  "centre_aligned_absolute": {
+   "best_single": 0.018,
+   "routes_needed": {
+    "50%": null,
+    "80%": null,
+    "90%": null
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "episodes": 20480,
+ "pole_xy_err_max_m": 0.0,
+ "pole_z_err_max_m": 0.0,
+ "parked_z_err_max_m": 0.0,
+ "n_active_mismatch": 0,
+ "section_mismatch": 0,
+ "poles_outside_section": 0,
+ "bank_coord_err_max_m": 2.3834228546348868e-07,
+ "start_clear_min_m": 0.07014314830303192,
+ "start_outside_region": 0,
+ "goal_outside_region": 0,
+ "pstart_goal_dist_min_m": 1.0014614368601988,
+ "lidar_rays": 3072000,
+ "lidar_unexplained": 0,
+ "lidar_parked_hits": 0,
+ "lidar_active_pole_hits": 651301,
+ "lidar_envs_seeing_poles": 17935,
+ "repro_mismatch": 0,
+ "robot_vs_start_max_m": 9.328126907348633e-05,
+ "start_fallbacks": 0,
+ "start_unresolved": 0,
+ "connectivity_checked": 400,
+ "connectivity_failures": 0,
+ "category_share": {
+  "A->B": 0.3521,
+  "B->A": 0.3492,
+  "P->A": 0.1445,
+  "P->B": 0.1541
+ },
+ "config_share_min_max": [
+  0.0396,
+  0.0444
+ ],
+ "configs_seen": 24,
+ "lidar_unexplained_share": 0.0,
+ "lidar_active_pole_share": 0.21201204427083334,
+ "PASS": true
+}

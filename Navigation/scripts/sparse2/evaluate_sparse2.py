@@ -18,7 +18,8 @@ import time
 from isaaclab.app import AppLauncher
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))   # repo root
-from Navigation.evaluation.sectioned_protocol import PROTOCOLS, layout_episodes, protocol_episodes, protocol_for_run  # noqa: E402
+from Navigation.evaluation.sectioned_protocol import (PROTOCOLS, layout_episodes, protocol_env_overrides,  # noqa: E402
+                                                   protocol_episodes, protocol_for_run)
 from tools import experiments as X  # noqa: E402
 
 MODE, GRID = "sparse2", (10, 2)
@@ -68,6 +69,8 @@ from tools import episode_data as ED  # noqa: E402
 task = run_exp["task"]
 cfg, _ = X.task_cfgs(task)
 X.apply_overrides(cfg, run_env, "env")                         # the training run's env settings
+for _k, _v in protocol_env_overrides(args.protocol).items():  # varsec protocols: bank-mode env for any model
+    setattr(cfg.layout, _k, _v)
 if (int(cfg.lidar3d.rows), int(cfg.lidar3d.cols)) != GRID:
     raise SystemExit(f"evaluate_{MODE}.py expects the {MODE} grid, the run uses {cfg.lidar3d.cols} x {cfg.lidar3d.rows}")
 eps = protocol_episodes(cfg.layout.to_layout_cfg(), args.protocol)
@@ -156,7 +159,8 @@ for i, e in enumerate(eps):
                  "goal_x": e["goal"][0], "goal_y": e["goal"][1], "success": oc == "goal", "outcome": oc,
                  "n_steps": int(R["steps"][i]), "duration_s": round(R["steps"][i] * u.step_dt, 2),
                  "episode_return": round(float(R["ret"][i]), 3), "final_goal_distance_m": round(float(R["final_dist"][i]), 4),
-                 "distance_traveled_m": round(float(R["path"][i]), 3), "min_clearance_m": round(float(R["min_clear"][i]), 4)})
+                 "distance_traveled_m": round(float(R["path"][i]), 3), "min_clearance_m": round(float(R["min_clear"][i]), 4),
+                 **({k: e[k] for k in ("bank_uid", "section_length", "n_poles", "start_fallback")} if "bank_uid" in e else {})})
 with open(os.path.join(out_dir, "episodes.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
@@ -198,6 +202,8 @@ S_ = {"checkpoint": args.checkpoint, "mode": MODE, "protocol": args.protocol, "e
       "success_path_m_mean_std": ms([r["distance_traveled_m"] for r in rows if r["success"]]),
       "min_clearance_m_mean_min": [float(np.mean([r["min_clearance_m"] for r in rows])), float(np.min([r["min_clearance_m"] for r in rows]))],
       "success_by_family": by("family"), "success_by_order": by("order"), "success_by_category": by("category"), "success_by_group": by("group"), "success_by_layout": by("layout_id"),
+      **({"success_by_section_length": by("section_length"), "success_by_n_poles": by("n_poles"),
+          "start_fallbacks": int(sum(r["start_fallback"] for r in rows))} if "bank_uid" in rows[0] else {}),
       "checks": {"layouts_as_protocol": chk_layout, "max_start_placement_err_m": chk_start,
                  "max_pole_placement_err_m": chk_poles},
       "timing_s": {"launch_and_setup": round(t_setup, 1), "episodes": round(t_eval, 1), "total": round(time.time() - t_start, 1)}}

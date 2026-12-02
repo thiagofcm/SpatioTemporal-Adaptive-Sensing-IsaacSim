@@ -1,0 +1,409 @@
+{
+ "format": "st_nav.varsec_layout_bank/1",
+ "geometry": {
+  "corridor_length_m": 7.0,
+  "corridor_width_m": 1.5,
+  "wall_thickness_m": 0.15,
+  "pole_radius_m": 0.04,
+  "pole_height_m": 0.6,
+  "footprint_radius_m": 0.177,
+  "safety_margin_m": 0.05,
+  "robot_centre_clearance_m": 0.22699999999999998,
+  "pole_lateral_bound_m": 0.41,
+  "section_centre_x_m": 3.5,
+  "frame": "corridor frame: x from the inner face of the start end-wall, y lateral (+ left)"
+ },
+ "constraints": {
+  "C1": "pole centres in [x0 + 0.04, x1 - 0.04] x [-0.41, 0.41]",
+  "C2": "pole centre distance > 0.08 m",
+  "C6": "no straight robot-centre segment x0 -> x1 (entry / exit |y| <= 0.523 m, 5 mm grid) with clearance >= 0.267 m to every pole centre (blocking depth > 0)",
+  "C3": "A side and B side connected at robot-centre clearance 0.227 m (1 cm grid) and passage clearance >= 0.03 m beyond it",
+  "C4": "pole-section start points (|y| <= 0.45, 2 cm grid) with footprint clearance >= 0.07 m all connected to A and B, share >= 25 %",
+  "categories": "A = [0.4, x0 - 0.4], B = [x1 + 0.4, 6.6], P = [x0, x1], |y| <= 0.45; every valid P start admits a goal >= 1.0 m away in A and in B"
+ },
+ "regions": {
+  "end_margin_m": 0.4,
+  "section_gap_m": 0.4,
+  "lateral_m": 0.45
+ },
+ "training_categories": [
+  [
+   "A",
+   "B",
+   0.35
+  ],
+  [
+   "B",
+   "A",
+   0.35
+  ],
+  [
+   "P",
+   "A",
+   0.15
+  ],
+  [
+   "P",
+   "B",
+   0.15
+  ]
+ ],
+ "source": {
+  "study": "Navigation/diagnostics/DES03_variable_pole_section",
+  "generation_seed": 20261202,
+  "candidates_per_config": 100000,
+  "coordinates_precision_m": 1e-05,
+  "configs": [
+   {
+    "id": "L1.5_N3",
+    "L": 1.5,
+    "N": 3,
+    "saved": 746,
+    "source_sha256": "1c89990d76d70243b205a57d49327a687c5713ad405a1622eca66cb91563a8ff"
+   },
+   {
+    "id": "L1.5_N4",
+    "L": 1.5,
+    "N": 4,
+    "saved": 2598,
+    "source_sha256": "25d9d0c410a8d47485cc82c6c294c891e4413f390a1313c403678541e080fbca"
+   },
+   {
+    "id": "L1.5_N5",
+    "L": 1.5,
+    "N": 5,
+    "saved": 3201,
+    "source_sha256": "c25762960b5e716cb4343d4abe317186633b83e77b674cebb3bfeeedbc885150"
+   },
+   {
+    "id": "L2.0_N3",
+    "L": 2.0,
+    "N": 3,
+    "saved": 1151,
+    "source_sha256": "7c11258a9fa0bc7b0821559a84643dd2407a4f49f18d30ff574deee751824255"
+   },
+   {
+    "id": "L2.0_N4",
+    "L": 2.0,
+    "N": 4,
+    "saved": 4571,
+    "source_sha256": "8a66d0001e97f5f6afdf8199bd1da997b91f26341f27d485d2c06fae3699c6ab"
+   },
+   {
+    "id": "L2.0_N5",
+    "L": 2.0,
+    "N": 5,
+    "saved": 6773,
+    "source_sha256": "5d5f38a1348b0a1b71a8425357a08c42daf09695a2af7041791670005b8ad0aa"
+   },
+   {
+    "id": "L2.0_N6",
+    "L": 2.0,
+    "N": 6,
+    "saved": 6520,
+    "source_sha256": "71e8678fea216b70123c4b6a637e0b8375ae66fc34aa6f1d3761d25bedf39376"
+   },
+   {
+    "id": "L2.2_N4",
+    "L": 2.2,
+    "N": 4,
+    "saved": 5204,
+    "source_sha256": "4f51b3616bd208ae28ed4b020b5e2d38f993e9221dbdb4013099756d10239f12"
+   },
+   {
+    "id": "L2.5_N4",
+    "L": 2.5,
+    "N": 4,
+    "saved": 5957,
+    "source_sha256": "0cfcf2afa73bcfd8692acecdd6312dfee76aa065eb7258d817639d7432316d87"
+   },
+   {
+    "id": "L2.5_N5",
+    "L": 2.5,
+    "N": 5,
+    "saved": 9871,
+    "source_sha256": "9655e80c4da23c15dc090f591fe4b8da9ae67094503cfcfa2c52feb93ec50600"
+   },
+   {
+    "id": "L2.5_N6",
+    "L": 2.5,
+    "N": 6,
+    "saved": 10584,
+    "source_sha256": "c64af7a7182a719cd739a8fd5ca850d991b08fdd5add4e5389f9f5a17a91239f"
+   },
+   {
+    "id": "L2.5_N8",
+    "L": 2.5,
+    "N": 8,
+    "saved": 6028,
+    "source_sha256": "b4db70b77fc55f90a8cd514f759a5e98efe32511b022d4098d9ce1973d19ea73"
+   },
+   {
+    "id": "L3.0_N5",
+    "L": 3.0,
+    "N": 5,
+    "saved": 12447,
+    "source_sha256": "a2a9fc48be53268d4c5edfeadd83b0f904ac68ff02287dfd9b1ef600ae7be691"
+   },
+   {
+    "id": "L3.0_N6",
+    "L": 3.0,
+    "N": 6,
+    "saved": 14508,
+    "source_sha256": "7dfb4dbf24634c0768f90f77d5c173573dac7377f1191e0b3c3a42e032ba19cb"
+   },
+   {
+    "id": "L3.0_N8",
+    "L": 3.0,
+    "N": 8,
+    "saved": 10092,
+    "source_sha256": "cf581338141dfdec8014507a636217b55138e58c0fb3409b1754254f263127f9"
+   },
+   {
+    "id": "L3.0_N9",
+    "L": 3.0,
+    "N": 9,
+    "saved": 6866,
+    "source_sha256": "892a5412f2730934a15b8f05fa35299280374b472b3caf47ed1bbddda0e1f290"
+   },
+   {
+    "id": "L3.5_N5",
+    "L": 3.5,
+    "N": 5,
+    "saved": 13997,
+    "source_sha256": "5ec977f6be9bcd9673f59447993350f7def0d62e93b89e24865fc5e2b6c9b44f"
+   },
+   {
+    "id": "L3.5_N7",
+    "L": 3.5,
+    "N": 7,
+    "saved": 17143,
+    "source_sha256": "5afb7586b48f6c466af275bc6f5392343cb224b8fa049177302c2a1fead14d82"
+   },
+   {
+    "id": "L3.5_N9",
+    "L": 3.5,
+    "N": 9,
+    "saved": 10534,
+    "source_sha256": "0ed626b0f8e9e9c283f3189c6d8e6c589e3b664d2eaf97f1182373e3be61e335"
+   },
+   {
+    "id": "L3.5_N11",
+    "L": 3.5,
+    "N": 11,
+    "saved": 4475,
+    "source_sha256": "2090578a82f787d2fc57fc808827b74df1b583f948db27fa08149041d80ab0ee"
+   },
+   {
+    "id": "L4.0_N6",
+    "L": 4.0,
+    "N": 6,
+    "saved": 20225,
+    "source_sha256": "882236ef71d527d9f95f0904a6dbac5e50325f32d2daccb3ef00b1a5f05b1e55"
+   },
+   {
+    "id": "L4.0_N8",
+    "L": 4.0,
+    "N": 8,
+    "saved": 18281,
+    "source_sha256": "70b9caf06e3ce0bd3ef168e5d784815629ce20d8a3b706e75c27fb722fa8a68e"
+   },
+   {
+    "id": "L4.0_N10",
+    "L": 4.0,
+    "N": 10,
+    "saved": 10364,
+    "source_sha256": "e04a9512abc3bebda3036d41c0c328eb864400f6ce1ef1c6d9d1fdc0db5272ba"
+   },
+   {
+    "id": "L4.0_N12",
+    "L": 4.0,
+    "N": 12,
+    "saved": 4371,
+    "source_sha256": "5d03598d78e59bd2d5fce4f162aef0cd1fa20e54d58e956232a4602e2547b835"
+   }
+  ]
+ },
+ "dedup": {
+  "metric": "symmetric Chamfer distance (mean nearest-pole distance, both directions), same (L, N)",
+  "threshold_m": 0.05,
+  "order": "seeded random",
+  "seed": 20261203
+ },
+ "split": {
+  "fractions": [
+   0.8,
+   0.1,
+   0.1
+  ],
+  "per_configuration": true,
+  "seed": 20261203
+ },
+ "configs": [
+  {
+   "cid": 0,
+   "id": "L1.5_N3",
+   "L": 1.5,
+   "N": 3
+  },
+  {
+   "cid": 1,
+   "id": "L1.5_N4",
+   "L": 1.5,
+   "N": 4
+  },
+  {
+   "cid": 2,
+   "id": "L1.5_N5",
+   "L": 1.5,
+   "N": 5
+  },
+  {
+   "cid": 3,
+   "id": "L2.0_N3",
+   "L": 2.0,
+   "N": 3
+  },
+  {
+   "cid": 4,
+   "id": "L2.0_N4",
+   "L": 2.0,
+   "N": 4
+  },
+  {
+   "cid": 5,
+   "id": "L2.0_N5",
+   "L": 2.0,
+   "N": 5
+  },
+  {
+   "cid": 6,
+   "id": "L2.0_N6",
+   "L": 2.0,
+   "N": 6
+  },
+  {
+   "cid": 7,
+   "id": "L2.2_N4",
+   "L": 2.2,
+   "N": 4
+  },
+  {
+   "cid": 8,
+   "id": "L2.5_N4",
+   "L": 2.5,
+   "N": 4
+  },
+  {
+   "cid": 9,
+   "id": "L2.5_N5",
+   "L": 2.5,
+   "N": 5
+  },
+  {
+   "cid": 10,
+   "id": "L2.5_N6",
+   "L": 2.5,
+   "N": 6
+  },
+  {
+   "cid": 11,
+   "id": "L2.5_N8",
+   "L": 2.5,
+   "N": 8
+  },
+  {
+   "cid": 12,
+   "id": "L3.0_N5",
+   "L": 3.0,
+   "N": 5
+  },
+  {
+   "cid": 13,
+   "id": "L3.0_N6",
+   "L": 3.0,
+   "N": 6
+  },
+  {
+   "cid": 14,
+   "id": "L3.0_N8",
+   "L": 3.0,
+   "N": 8
+  },
+  {
+   "cid": 15,
+   "id": "L3.0_N9",
+   "L": 3.0,
+   "N": 9
+  },
+  {
+   "cid": 16,
+   "id": "L3.5_N5",
+   "L": 3.5,
+   "N": 5
+  },
+  {
+   "cid": 17,
+   "id": "L3.5_N7",
+   "L": 3.5,
+   "N": 7
+  },
+  {
+   "cid": 18,
+   "id": "L3.5_N9",
+   "L": 3.5,
+   "N": 9
+  },
+  {
+   "cid": 19,
+   "id": "L3.5_N11",
+   "L": 3.5,
+   "N": 11
+  },
+  {
+   "cid": 20,
+   "id": "L4.0_N6",
+   "L": 4.0,
+   "N": 6
+  },
+  {
+   "cid": 21,
+   "id": "L4.0_N8",
+   "L": 4.0,
+   "N": 8
+  },
+  {
+   "cid": 22,
+   "id": "L4.0_N10",
+   "L": 4.0,
+   "N": 10
+  },
+  {
+   "cid": 23,
+   "id": "L4.0_N12",
+   "L": 4.0,
+   "N": 12
+  }
+ ],
+ "fallback_start": "p_fallback: per layout, the valid connected pole-section start (2 cm grid) with the largest footprint clearance; used when all random start candidates of a pole-section start are invalid",
+ "pool_size": 12,
+ "built_by": "tools/build_varsec_layout_banks.py",
+ "built_s": 610.2,
+ "files": {
+  "train": {
+   "path": "train.npz",
+   "layouts": 164830,
+   "sha256": "ecc91eb83a663dd8f3e14bb89c149e131eda5c00c35b10be7f7cc5bdaa9785d6"
+  },
+  "val": {
+   "path": "val.npz",
+   "layouts": 20603,
+   "sha256": "ce299a6b2170cd0f39a702bf8713f20275870e642d8f3769855e245e62f21ddb"
+  },
+  "test": {
+   "path": "test.npz",
+   "layouts": 20606,
+   "sha256": "c63f1c17a8a01875afafd8043fdb785013d44a7718ca0159edeba80942b57e1c"
+  }
+ }
+}

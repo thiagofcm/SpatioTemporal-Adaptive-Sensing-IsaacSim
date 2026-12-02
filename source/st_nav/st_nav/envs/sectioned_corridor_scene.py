@@ -3,7 +3,8 @@ from the layout (3 sections: empty A | poles | empty B; or 4), a fixed pool of k
 
 Everything not listed here is the validated CorridorScene path (robot, command model, contact sensor, LiDAR, floor,
 episode seeds, resets, stepping).
-  * build_scene_cfg: + MAX_POLES kinematic cylinders P1..P4 (pole radius / height of the layout), tracked ray-caster
+  * build_scene_cfg: + MAX_POLES kinematic cylinders P1..P4 (pole radius / height of the layout; varsec_bank mode:
+    layout.pole_pool_size cylinders), tracked ray-caster
     targets (their poses are re-read at every cast);
   * _reset_start_goal: layout draw = st_nav.scenes.sectioned.geometry.sample_episodes(layout, episode_seed): a pure
     function of the episode seed (crng, stream LAYOUT_STREAM), so a (seed, env, episode) always gives the same family,
@@ -38,7 +39,9 @@ class SectionedCorridorScene(CorridorScene):
         self.layout = cfg.layout if cfg.layout is not None else SC.LAYOUT
         self.wall_specs = tuple(SC.walls_env_local(self.layout))
         self.x_offset = -self.layout.length / 2                       # corridor frame -> env-local
-        self.n_poles = MAX_POLES
+        # template mode: MAX_POLES bodies (unchanged scene); varsec_bank mode: the configured pool (unused poles parked)
+        self.varsec = self.layout.pole_layout_mode == "varsec_bank"
+        self.n_poles = int(self.layout.pole_pool_size) if self.varsec else MAX_POLES
 
     def build_scene_cfg(self, scene_cfg: InteractiveSceneCfg | None = None) -> InteractiveSceneCfg:
         sc = super().build_scene_cfg(scene_cfg)
@@ -66,6 +69,12 @@ class SectionedCorridorScene(CorridorScene):
         self.layout_variant = torch.zeros(n, dtype=torch.long, device=dev)
         self.layout_poles_first = torch.zeros(n, dtype=torch.bool, device=dev)
         self.episode_category = torch.full((n,), -1, dtype=torch.long, device=dev)   # index into layout.category_names
+        if self.varsec:                                                # varsec_bank: the episode's bank layout
+            self.bank_uid = torch.full((n,), -1, dtype=torch.long, device=dev)
+            self.section = torch.zeros(n, 2, device=dev)                # pole section [x0, x1], corridor frame
+            self.n_active_poles = torch.zeros(n, dtype=torch.long, device=dev)
+            self.start_fallbacks = 0                                    # pole-section starts placed at the safe fallback
+            self.start_unresolved = 0                                   # must stay 0 (no valid start and no fallback)
         super().attach(scene, sim)
         self.pole_bodies = [self.scene[f"p{i + 1}"] for i in range(self.n_poles)]
         draw = sample_episodes(self.layout, torch.zeros(1, dtype=torch.int64, device=dev))
@@ -79,6 +88,8 @@ class SectionedCorridorScene(CorridorScene):
         displaced poles) replace the template's; their number must match the layout's."""
         if len(episodes) != self.n:
             raise ValueError(f"layout_episodes: {len(episodes)} entries for {self.n} envs")
+        if self.varsec:
+            return self._forced_bank_episodes(episodes)
         fam, var, first, poles, start, goal = [], [], [], [], [], []
         for lid, sx, sy, syaw, gx, gy, *rest in episodes:
             key = next((k for k in enumerate_keys(self.layout) if k.id == lid), None)
@@ -107,6 +118,34 @@ class SectionedCorridorScene(CorridorScene):
                 "start": torch.tensor(start, dtype=torch.float32, device=dev),
                 "goal": torch.tensor(goal, dtype=torch.float32, device=dev)}
 
+    def _forced_bank_episodes(self, episodes):
+        """varsec_bank evaluation protocols: per env (layout_id, start x, y, yaw, goal x, y, pole positions ((x, y), ...),
+        (x0, x1), bank uid), corridor frame; any number of poles up to the pool size."""
+        poles, start, goal, sec, uid, npl = [], [], [], [], [], []
+        for lid, sx, sy, syaw, gx, gy, pp, (x0, x1), u in episodes:
+            pp = np.asarray(pp, dtype=float).reshape(-1, 2)
+            if len(pp) > self.n_poles:
+                raise ValueError(f"layout_episodes: {len(pp)} poles for a pool of {self.n_poles}")
+            p = torch.zeros(self.n_poles, 3)
+            p[:len(pp), :2] = torch.tensor(pp, dtype=torch.float32)
+            p[:len(pp), 0] += self.x_offset
+            p[:len(pp), 2] = self.layout.pole_radius
+            poles.append(p)
+            start.append((sx + self.x_offset, sy, syaw))
+            goal.append((gx + self.x_offset, gy))
+            sec.append((x0, x1))
+            uid.append(int(u))
+            npl.append(len(pp))
+        dev, n = self.device, len(episodes)
+        return {"family_index": torch.zeros(n, dtype=torch.long, device=dev),
+                "variant_index": torch.zeros(n, dtype=torch.long, device=dev),
+                "poles_first": torch.ones(n, dtype=torch.bool, device=dev), "poles": torch.stack(poles).to(dev),
+                "start": torch.tensor(start, dtype=torch.float32, device=dev),
+                "goal": torch.tensor(goal, dtype=torch.float32, device=dev),
+                "section": torch.tensor(sec, dtype=torch.float32, device=dev),
+                "bank_uid": torch.tensor(uid, dtype=torch.long, device=dev),
+                "n_poles": torch.tensor(npl, dtype=torch.long, device=dev)}
+
     def _reset_start_goal(self, env_ids: torch.Tensor):
         L, k, dev = self.layout, len(env_ids), self.device
         if self._forced is not None:                                   # evaluation protocol: fixed episode per env
@@ -126,6 +165,13 @@ class SectionedCorridorScene(CorridorScene):
         self.layout_variant[env_ids] = draw["variant_index"]
         self.layout_poles_first[env_ids] = draw["poles_first"]
         self.episode_category[env_ids] = draw["category_index"] if "category_index" in draw else -1
+        if self.varsec:
+            self.bank_uid[env_ids] = draw["bank_uid"]
+            self.section[env_ids] = draw["section"].to(self.section.dtype)
+            self.n_active_poles[env_ids] = draw["n_poles"]
+            if "start_fallback" in draw:
+                self.start_fallbacks += int(draw["start_fallback"].sum())
+                self.start_unresolved += int(draw["start_unresolved"].sum())
         start = draw["start"].clone()
         start[:, 0] += self.x_offset
         if self.cfg.start_poses is not None:                           # evaluation override (as CorridorScene)
@@ -156,6 +202,9 @@ class SectionedCorridorScene(CorridorScene):
     def layout_ids(self, env_ids=None) -> list:
         """Structural configuration id per env (e.g. 'zigzag-mirror_poles_middle', 'zigzag-mirror_poles_first')."""
         ids = range(self.n) if env_ids is None else [int(i) for i in env_ids]
+        if self.varsec:
+            u = self.bank_uid.tolist()
+            return [f"varsec-{u[i]}" for i in ids]
         f, v, o = self.layout_family.tolist(), self.layout_variant.tolist(), self.layout_poles_first.tolist()
         return [f"{self.layout_families[f[i]]}-{self.layout_variants[f[i]][v[i]]}_{self.layout_orders[0] if o[i] else self.layout_orders[-1]}"
                 for i in ids]

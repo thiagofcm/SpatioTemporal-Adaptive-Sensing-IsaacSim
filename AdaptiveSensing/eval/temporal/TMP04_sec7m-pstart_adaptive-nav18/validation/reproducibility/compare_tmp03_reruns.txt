@@ -1,0 +1,4 @@
+tmp03rep_gpu6 return diffs>2e-3: 0 outcome diffs 0 frames total 2205 navret 46.8476
+tmp03rep_gpu7 return diffs>2e-3: 0 outcome diffs 0 frames total 2205 navret 46.8476
+tmp03rep2_gpu6 return diffs>2e-3: 90 outcome diffs 6 frames total 2216 navret 47.676
+tmp03rep2_gpu7 return diffs>2e-3: 0 outcome diffs 0 frames total 2205 navret 46.8476

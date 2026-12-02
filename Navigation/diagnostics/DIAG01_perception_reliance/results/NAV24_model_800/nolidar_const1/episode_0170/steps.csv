@@ -1,0 +1,3 @@
+step,t_sim,action_v,action_w,cmd_v_mps,cmd_w_radps,act_v_mps,act_w_radps,reward,r_progress,r_proximity,r_time,r_goal,r_collision,r_timeout,cumulative_reward,scan_fresh,beams_acquired,min_lidar_m,goal_distance_m,clearance_m,done,outcome,action_raw_v,action_raw_w
+1,0.2,1.0,0.889333,0.22,1.778665,0.06,0.998299,-0.299375,0.01099,-0.290365,-0.02,0.0,-0.0,-0.0,-0.299375,0,0,1.190339,1.977796,0.069172,0,,9.654194,0.889333
+2,0.4,1.0,0.203046,0.22,0.406091,0.219713,0.530478,-30.268444,0.26697,-0.515415,-0.02,0.0,-30.0,-0.0,-30.56782,0,0,1.190339,1.951099,0.042311,1,safety_violation,8.941279,0.203046

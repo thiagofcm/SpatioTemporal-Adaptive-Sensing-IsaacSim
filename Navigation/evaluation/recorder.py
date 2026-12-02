@@ -52,6 +52,9 @@ class EpisodeRecorder:
         # static poles and structural layout of every env's first episode (sectioned corridor; None for other scenes)
         self.poles0 = _np(c.pole_circles()) if hasattr(c, "pole_circles") else None
         self.layout0 = c.layout_ids() if hasattr(c, "layout_ids") else None
+        # varsec_bank mode: bank layout, pole section and pole count of every env's first episode
+        self.varsec0 = {"uid": c.bank_uid.cpu().tolist(), "section": _np(c.section),
+                        "n_poles": c.n_active_poles.cpu().tolist()} if getattr(c, "varsec", False) else None
         om = c.obs_model
         self.ob0 = None if om is None else {"active": om.active.cpu().numpy().copy(), "speed": _np(om.speed),
                                             "path_y": _np(om.path_y)}
@@ -177,6 +180,12 @@ class EpisodeRecorder:
         if self.poles0 is not None:
             add_static_poles(g, self.poles0[e], self.corr)
             g["layout_id"] = self.layout0[e]
+        if self.varsec0 is not None:
+            x0, x1 = (float(v) for v in self.varsec0["section"][e])
+            off = self.corr.layout.length / 2
+            g["pole_section"] = {"bank_uid": int(self.varsec0["uid"][e]), "n_poles": int(self.varsec0["n_poles"][e]),
+                                 "length_m": round(x1 - x0, 6), "x0_corridor": x0, "x1_corridor": x1,
+                                 "x0_env_local": x0 - off, "x1_env_local": x1 - off}
         return g
 
     def fixed_geometry(self) -> dict:

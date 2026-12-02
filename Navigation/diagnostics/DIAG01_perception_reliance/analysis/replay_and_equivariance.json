@@ -1,0 +1,86 @@
+{
+ "NAV18 dense 15x10": {
+  "mirrored_replay": {
+   "all:replay_violates": "31/109",
+   "all:replay_safe": "67/67",
+   "intra:replay_violates": "0/0",
+   "intra:replay_safe": "60/60",
+   "inter:replay_violates": "10/60",
+   "inter:replay_safe": "0/0",
+   "pole_start:replay_violates": "21/49",
+   "pole_start:replay_safe": "7/7"
+  },
+  "wide_lateral_replay": {
+   "all:replay_violates": "6/18",
+   "all:replay_safe": "154/158",
+   "intra:replay_violates": "0/0",
+   "intra:replay_safe": "60/60",
+   "inter:replay_violates": "4/11",
+   "inter:replay_safe": "46/49",
+   "pole_start:replay_violates": "2/7",
+   "pole_start:replay_safe": "48/49"
+  },
+  "mirror_equivariance": {
+   "intra": {
+    "episodes": 0,
+    "median_dev_from_reflected_ref_m": NaN,
+    "median_dev_from_unreflected_ref_m": NaN,
+    "closer_to_reflected": 0
+   },
+   "inter": {
+    "episodes": 60,
+    "median_dev_from_reflected_ref_m": 0.479,
+    "median_dev_from_unreflected_ref_m": 0.237,
+    "closer_to_reflected": 10
+   },
+   "pole_start": {
+    "episodes": 60,
+    "median_dev_from_reflected_ref_m": 0.042,
+    "median_dev_from_unreflected_ref_m": 0.573,
+    "closer_to_reflected": 55
+   }
+  }
+ },
+ "NAV24 sparse 2x10": {
+  "mirrored_replay": {
+   "all:replay_violates": "15/105",
+   "all:replay_safe": "67/67",
+   "intra:replay_violates": "0/0",
+   "intra:replay_safe": "60/60",
+   "inter:replay_violates": "1/60",
+   "inter:replay_safe": "0/0",
+   "pole_start:replay_violates": "14/45",
+   "pole_start:replay_safe": "7/7"
+  },
+  "wide_lateral_replay": {
+   "all:replay_violates": "5/18",
+   "all:replay_safe": "149/154",
+   "intra:replay_violates": "0/0",
+   "intra:replay_safe": "60/60",
+   "inter:replay_violates": "3/12",
+   "inter:replay_safe": "44/48",
+   "pole_start:replay_violates": "2/6",
+   "pole_start:replay_safe": "45/46"
+  },
+  "mirror_equivariance": {
+   "intra": {
+    "episodes": 0,
+    "median_dev_from_reflected_ref_m": NaN,
+    "median_dev_from_unreflected_ref_m": NaN,
+    "closer_to_reflected": 0
+   },
+   "inter": {
+    "episodes": 58,
+    "median_dev_from_reflected_ref_m": 0.382,
+    "median_dev_from_unreflected_ref_m": 0.222,
+    "closer_to_reflected": 10
+   },
+   "pole_start": {
+    "episodes": 60,
+    "median_dev_from_reflected_ref_m": 0.07,
+    "median_dev_from_unreflected_ref_m": 0.557,
+    "closer_to_reflected": 56
+   }
+  }
+ }
+}

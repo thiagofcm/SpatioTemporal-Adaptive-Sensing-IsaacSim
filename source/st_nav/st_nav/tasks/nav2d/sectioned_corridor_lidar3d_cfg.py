@@ -52,6 +52,13 @@ class SectionedLayoutEnvCfg:
     # bank); "" = nominal templates (as NAV06-NAV13). Training draws only: the evaluation protocols (episodes below)
     # keep the nominal templates.
     pole_jitter_bank: str = "Navigation/layouts/zigzag_jitter/zigzag_dx10_dy2.json"
+    # pole layout mode (LayoutCfg): "template" (default, every experiment up to NAV24) or "varsec_bank" (one layout of a
+    # precomputed variable-section bank per episode; regions A / B / P follow its pole section; up to pole_pool_size poles)
+    pole_layout_mode: str = "template"
+    pole_bank: str = ""
+    pole_bank_split: str = "train"
+    pole_pool_size: int = 12
+    bank_region_gap: float = 0.4
     start_x: float = 0.40
     start_y: tuple = (-0.30, 0.30)
     start_yaw_noise_deg: float = 10.0
@@ -79,7 +86,10 @@ class SectionedLayoutEnvCfg:
                          p_poles_first=float(self.p_poles_first), pole_jitter_bank=str(self.pole_jitter_bank or ""),
                          start_x=float(self.start_x),
                          start_y=tuple(self.start_y), start_yaw_noise_deg=float(self.start_yaw_noise_deg),
-                         goal_x_from_end=float(self.goal_x_from_end), goal_y=tuple(self.goal_y))
+                         goal_x_from_end=float(self.goal_x_from_end), goal_y=tuple(self.goal_y),
+                         pole_layout_mode=str(self.pole_layout_mode), pole_bank=str(self.pole_bank or ""),
+                         pole_bank_split=str(self.pole_bank_split), pole_pool_size=int(self.pole_pool_size),
+                         bank_region_gap=float(self.bank_region_gap))
 
 
 @configclass

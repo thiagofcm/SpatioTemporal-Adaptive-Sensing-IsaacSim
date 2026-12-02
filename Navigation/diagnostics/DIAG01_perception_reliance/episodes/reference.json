@@ -1,0 +1,6675 @@
+{
+ "set": "reference",
+ "protocol": "sec3p_c180",
+ "protocol_settings": {
+  "episodes": 180,
+  "seed": 7000,
+  "timeout_s": 60.0,
+  "sections": 3
+ },
+ "layout_id": "zigzag-base_poles_middle",
+ "pole_section_center_x": 3.5,
+ "dy_half_width": null,
+ "episodes": [
+  {
+   "index": 0,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 112,
+   "start": [
+    1.001641,
+    0.189436,
+    -0.517817
+   ],
+   "goal": [
+    1.891024,
+    -0.448669
+   ],
+   "poles": [
+    [
+     2.7009,
+     0.37247
+    ],
+    [
+     3.29715,
+     -0.11616
+    ],
+    [
+     3.72951,
+     0.09559
+    ],
+    [
+     4.24012,
+     -0.39628
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 756,
+   "start": [
+    0.415764,
+    0.42715,
+    -0.897692
+   ],
+   "goal": [
+    1.18198,
+    -0.427858
+   ],
+   "poles": [
+    [
+     2.62795,
+     0.38428
+    ],
+    [
+     3.31931,
+     -0.11218
+    ],
+    [
+     3.74883,
+     0.10294
+    ],
+    [
+     4.42422,
+     -0.3713
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 831,
+   "start": [
+    0.612949,
+    -0.079691,
+    -0.42831
+   ],
+   "goal": [
+    1.923927,
+    -0.449004
+   ],
+   "poles": [
+    [
+     2.75848,
+     0.40722
+    ],
+    [
+     3.16659,
+     -0.10662
+    ],
+    [
+     3.80459,
+     0.10132
+    ],
+    [
+     4.41263,
+     -0.39339
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 475,
+   "start": [
+    1.775975,
+    0.225045,
+    -2.899117
+   ],
+   "goal": [
+    0.409427,
+    0.09421
+   ],
+   "poles": [
+    [
+     2.62971,
+     0.38395
+    ],
+    [
+     3.12751,
+     -0.11845
+    ],
+    [
+     3.80356,
+     0.10098
+    ],
+    [
+     4.29912,
+     -0.37577
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 1057,
+   "start": [
+    1.121008,
+    -0.298131,
+    0.846262
+   ],
+   "goal": [
+    1.957226,
+    0.44263
+   ],
+   "poles": [
+    [
+     2.6879,
+     0.3843
+    ],
+    [
+     3.22196,
+     -0.10465
+    ],
+    [
+     3.85792,
+     0.10211
+    ],
+    [
+     4.28227,
+     -0.39183
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 302,
+   "start": [
+    1.651016,
+    0.137265,
+    -2.644477
+   ],
+   "goal": [
+    0.442165,
+    -0.422139
+   ],
+   "poles": [
+    [
+     2.70558,
+     0.38374
+    ],
+    [
+     3.18607,
+     -0.1014
+    ],
+    [
+     3.68412,
+     0.08873
+    ],
+    [
+     4.26977,
+     -0.40839
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 773,
+   "start": [
+    1.499839,
+    -0.269024,
+    2.462362
+   ],
+   "goal": [
+    0.550929,
+    0.414272
+   ],
+   "poles": [
+    [
+     2.67356,
+     0.38325
+    ],
+    [
+     3.21268,
+     -0.0814
+    ],
+    [
+     3.79698,
+     0.10643
+    ],
+    [
+     4.37893,
+     -0.37863
+    ]
+   ]
+  },
+  {
+   "index": 7,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 189,
+   "start": [
+    1.26153,
+    -0.207006,
+    2.616853
+   ],
+   "goal": [
+    0.465464,
+    0.405855
+   ],
+   "poles": [
+    [
+     2.72881,
+     0.37009
+    ],
+    [
+     3.2825,
+     -0.0853
+    ],
+    [
+     3.8176,
+     0.10757
+    ],
+    [
+     4.3278,
+     -0.37026
+    ]
+   ]
+  },
+  {
+   "index": 8,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 580,
+   "start": [
+    1.660168,
+    -0.438094,
+    2.926628
+   ],
+   "goal": [
+    0.602538,
+    -0.311638
+   ],
+   "poles": [
+    [
+     2.75774,
+     0.37571
+    ],
+    [
+     3.32059,
+     -0.10851
+    ],
+    [
+     3.68922,
+     0.09441
+    ],
+    [
+     4.25498,
+     -0.40531
+    ]
+   ]
+  },
+  {
+   "index": 9,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 530,
+   "start": [
+    0.457622,
+    -0.182761,
+    0.173396
+   ],
+   "goal": [
+    1.754907,
+    -0.107339
+   ],
+   "poles": [
+    [
+     2.68629,
+     0.40746
+    ],
+    [
+     3.27221,
+     -0.10551
+    ],
+    [
+     3.74899,
+     0.09669
+    ],
+    [
+     4.35279,
+     -0.37041
+    ]
+   ]
+  },
+  {
+   "index": 10,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 307,
+   "start": [
+    1.676607,
+    0.219656,
+    -3.094657
+   ],
+   "goal": [
+    0.573942,
+    0.277998
+   ],
+   "poles": [
+    [
+     2.63398,
+     0.40086
+    ],
+    [
+     3.2593,
+     -0.09949
+    ],
+    [
+     3.68448,
+     0.11016
+    ],
+    [
+     4.36092,
+     -0.40537
+    ]
+   ]
+  },
+  {
+   "index": 11,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 725,
+   "start": [
+    0.782369,
+    0.205629,
+    -0.308758
+   ],
+   "goal": [
+    1.998442,
+    -0.088729
+   ],
+   "poles": [
+    [
+     2.61866,
+     0.38667
+    ],
+    [
+     3.24003,
+     -0.08597
+    ],
+    [
+     3.7179,
+     0.1094
+    ],
+    [
+     4.38361,
+     -0.39387
+    ]
+   ]
+  },
+  {
+   "index": 12,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 372,
+   "start": [
+    1.893281,
+    0.375894,
+    2.968193
+   ],
+   "goal": [
+    0.517995,
+    0.42908
+   ],
+   "poles": [
+    [
+     2.76617,
+     0.388
+    ],
+    [
+     3.20582,
+     -0.09632
+    ],
+    [
+     3.70725,
+     0.0909
+    ],
+    [
+     4.35748,
+     -0.37501
+    ]
+   ]
+  },
+  {
+   "index": 13,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 374,
+   "start": [
+    0.719662,
+    0.399951,
+    0.101231
+   ],
+   "goal": [
+    1.953181,
+    0.443349
+   ],
+   "poles": [
+    [
+     2.63936,
+     0.4057
+    ],
+    [
+     3.19817,
+     -0.08643
+    ],
+    [
+     3.80647,
+     0.08087
+    ],
+    [
+     4.37437,
+     -0.40811
+    ]
+   ]
+  },
+  {
+   "index": 14,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 996,
+   "start": [
+    1.619425,
+    -0.132236,
+    2.510069
+   ],
+   "goal": [
+    0.751802,
+    0.424086
+   ],
+   "poles": [
+    [
+     2.60577,
+     0.38846
+    ],
+    [
+     3.22341,
+     -0.08959
+    ],
+    [
+     3.74176,
+     0.08281
+    ],
+    [
+     4.35076,
+     -0.40089
+    ]
+   ]
+  },
+  {
+   "index": 15,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 23,
+   "start": [
+    0.808524,
+    -0.096717,
+    -0.051883
+   ],
+   "goal": [
+    1.95211,
+    -0.085724
+   ],
+   "poles": [
+    [
+     2.57882,
+     0.39152
+    ],
+    [
+     3.12517,
+     -0.08705
+    ],
+    [
+     3.74971,
+     0.08796
+    ],
+    [
+     4.30068,
+     -0.40505
+    ]
+   ]
+  },
+  {
+   "index": 16,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 991,
+   "start": [
+    1.849209,
+    -0.070902,
+    2.699025
+   ],
+   "goal": [
+    0.551832,
+    0.387625
+   ],
+   "poles": [
+    [
+     2.66372,
+     0.37738
+    ],
+    [
+     3.12624,
+     -0.09723
+    ],
+    [
+     3.74764,
+     0.10302
+    ],
+    [
+     4.3277,
+     -0.37666
+    ]
+   ]
+  },
+  {
+   "index": 17,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 181,
+   "start": [
+    1.48974,
+    -0.280573,
+    2.753135
+   ],
+   "goal": [
+    0.556619,
+    0.272207
+   ],
+   "poles": [
+    [
+     2.6907,
+     0.3878
+    ],
+    [
+     3.28595,
+     -0.10806
+    ],
+    [
+     3.80812,
+     0.09474
+    ],
+    [
+     4.39064,
+     -0.37789
+    ]
+   ]
+  },
+  {
+   "index": 18,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 734,
+   "start": [
+    1.340814,
+    -0.350019,
+    2.204292
+   ],
+   "goal": [
+    0.659821,
+    0.388599
+   ],
+   "poles": [
+    [
+     2.74757,
+     0.37173
+    ],
+    [
+     3.14376,
+     -0.11857
+    ],
+    [
+     3.75743,
+     0.09513
+    ],
+    [
+     4.4143,
+     -0.3703
+    ]
+   ]
+  },
+  {
+   "index": 19,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 772,
+   "start": [
+    1.735881,
+    0.129179,
+    -2.973216
+   ],
+   "goal": [
+    0.469282,
+    -0.196332
+   ],
+   "poles": [
+    [
+     2.68806,
+     0.39836
+    ],
+    [
+     3.18438,
+     -0.09709
+    ],
+    [
+     3.67739,
+     0.11288
+    ],
+    [
+     4.32193,
+     -0.37686
+    ]
+   ]
+  },
+  {
+   "index": 20,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 50,
+   "start": [
+    0.798702,
+    0.071741,
+    0.249906
+   ],
+   "goal": [
+    1.934935,
+    0.254593
+   ],
+   "poles": [
+    [
+     2.69111,
+     0.37757
+    ],
+    [
+     3.22714,
+     -0.11769
+    ],
+    [
+     3.73337,
+     0.10194
+    ],
+    [
+     4.30335,
+     -0.37202
+    ]
+   ]
+  },
+  {
+   "index": 21,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 197,
+   "start": [
+    1.847092,
+    -0.432333,
+    2.569988
+   ],
+   "goal": [
+    0.56984,
+    0.325108
+   ],
+   "poles": [
+    [
+     2.73661,
+     0.39024
+    ],
+    [
+     3.22476,
+     -0.11496
+    ],
+    [
+     3.78525,
+     0.09882
+    ],
+    [
+     4.23059,
+     -0.37268
+    ]
+   ]
+  },
+  {
+   "index": 22,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 871,
+   "start": [
+    1.42816,
+    0.083084,
+    2.667997
+   ],
+   "goal": [
+    0.434912,
+    0.396336
+   ],
+   "poles": [
+    [
+     2.76916,
+     0.38226
+    ],
+    [
+     3.23084,
+     -0.10489
+    ],
+    [
+     3.75573,
+     0.08148
+    ],
+    [
+     4.23264,
+     -0.40121
+    ]
+   ]
+  },
+  {
+   "index": 23,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 282,
+   "start": [
+    1.547326,
+    -0.324693,
+    2.590323
+   ],
+   "goal": [
+    0.548815,
+    0.108486
+   ],
+   "poles": [
+    [
+     2.67222,
+     0.37796
+    ],
+    [
+     3.1981,
+     -0.0841
+    ],
+    [
+     3.84581,
+     0.08393
+    ],
+    [
+     4.34373,
+     -0.38638
+    ]
+   ]
+  },
+  {
+   "index": 24,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 478,
+   "start": [
+    1.28656,
+    0.213863,
+    -2.673957
+   ],
+   "goal": [
+    0.472752,
+    -0.393977
+   ],
+   "poles": [
+    [
+     2.67014,
+     0.40277
+    ],
+    [
+     3.15875,
+     -0.0975
+    ],
+    [
+     3.83483,
+     0.09779
+    ],
+    [
+     4.26846,
+     -0.37183
+    ]
+   ]
+  },
+  {
+   "index": 25,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 851,
+   "start": [
+    0.608249,
+    -0.076776,
+    0.215619
+   ],
+   "goal": [
+    1.620664,
+    0.224402
+   ],
+   "poles": [
+    [
+     2.65516,
+     0.37555
+    ],
+    [
+     3.23626,
+     -0.09206
+    ],
+    [
+     3.81754,
+     0.10034
+    ],
+    [
+     4.35869,
+     -0.4051
+    ]
+   ]
+  },
+  {
+   "index": 26,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 17,
+   "start": [
+    1.239947,
+    0.345152,
+    -2.407409
+   ],
+   "goal": [
+    0.562131,
+    -0.416759
+   ],
+   "poles": [
+    [
+     2.61172,
+     0.38501
+    ],
+    [
+     3.3224,
+     -0.09027
+    ],
+    [
+     3.8109,
+     0.11813
+    ],
+    [
+     4.30811,
+     -0.39913
+    ]
+   ]
+  },
+  {
+   "index": 27,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 933,
+   "start": [
+    0.568959,
+    0.146821,
+    0.004128
+   ],
+   "goal": [
+    1.824743,
+    0.044252
+   ],
+   "poles": [
+    [
+     2.74326,
+     0.40671
+    ],
+    [
+     3.24238,
+     -0.11296
+    ],
+    [
+     3.78003,
+     0.0911
+    ],
+    [
+     4.37509,
+     -0.38054
+    ]
+   ]
+  },
+  {
+   "index": 28,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 650,
+   "start": [
+    1.654007,
+    -0.345849,
+    2.926126
+   ],
+   "goal": [
+    0.487957,
+    -0.076032
+   ],
+   "poles": [
+    [
+     2.65356,
+     0.40664
+    ],
+    [
+     3.17271,
+     -0.08358
+    ],
+    [
+     3.75766,
+     0.08166
+    ],
+    [
+     4.39655,
+     -0.39334
+    ]
+   ]
+  },
+  {
+   "index": 29,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->A",
+   "group": "intra",
+   "jitter_index": 1033,
+   "start": [
+    0.406623,
+    -0.15427,
+    0.050646
+   ],
+   "goal": [
+    1.733414,
+    -0.271925
+   ],
+   "poles": [
+    [
+     2.65059,
+     0.38195
+    ],
+    [
+     3.17186,
+     -0.09033
+    ],
+    [
+     3.77721,
+     0.08655
+    ],
+    [
+     4.41202,
+     -0.40002
+    ]
+   ]
+  },
+  {
+   "index": 30,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 758,
+   "start": [
+    6.060506,
+    -0.309394,
+    2.370193
+   ],
+   "goal": [
+    5.297654,
+    0.394141
+   ],
+   "poles": [
+    [
+     2.73942,
+     0.40099
+    ],
+    [
+     3.30826,
+     -0.10877
+    ],
+    [
+     3.83779,
+     0.11742
+    ],
+    [
+     4.24372,
+     -0.39021
+    ]
+   ]
+  },
+  {
+   "index": 31,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 891,
+   "start": [
+    5.172942,
+    0.222692,
+    0.019472
+   ],
+   "goal": [
+    6.214499,
+    0.414756
+   ],
+   "poles": [
+    [
+     2.68699,
+     0.40339
+    ],
+    [
+     3.19059,
+     -0.10025
+    ],
+    [
+     3.81298,
+     0.11261
+    ],
+    [
+     4.23344,
+     -0.40823
+    ]
+   ]
+  },
+  {
+   "index": 32,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 909,
+   "start": [
+    5.470458,
+    -0.230494,
+    0.47916
+   ],
+   "goal": [
+    6.597282,
+    0.369991
+   ],
+   "poles": [
+    [
+     2.65907,
+     0.39551
+    ],
+    [
+     3.16797,
+     -0.08514
+    ],
+    [
+     3.73229,
+     0.08208
+    ],
+    [
+     4.40388,
+     -0.37253
+    ]
+   ]
+  },
+  {
+   "index": 33,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 841,
+   "start": [
+    5.385943,
+    -0.091019,
+    0.197961
+   ],
+   "goal": [
+    6.386709,
+    0.285339
+   ],
+   "poles": [
+    [
+     2.65781,
+     0.39498
+    ],
+    [
+     3.29216,
+     -0.11512
+    ],
+    [
+     3.75556,
+     0.11604
+    ],
+    [
+     4.26762,
+     -0.37655
+    ]
+   ]
+  },
+  {
+   "index": 34,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 346,
+   "start": [
+    6.242015,
+    0.248193,
+    -2.672522
+   ],
+   "goal": [
+    5.31103,
+    -0.2369
+   ],
+   "poles": [
+    [
+     2.70217,
+     0.38014
+    ],
+    [
+     3.18092,
+     -0.11176
+    ],
+    [
+     3.70424,
+     0.09699
+    ],
+    [
+     4.39714,
+     -0.38907
+    ]
+   ]
+  },
+  {
+   "index": 35,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 508,
+   "start": [
+    5.128578,
+    0.238935,
+    -0.120475
+   ],
+   "goal": [
+    6.351182,
+    0.263333
+   ],
+   "poles": [
+    [
+     2.62514,
+     0.37363
+    ],
+    [
+     3.1985,
+     -0.09062
+    ],
+    [
+     3.7382,
+     0.08915
+    ],
+    [
+     4.31232,
+     -0.40063
+    ]
+   ]
+  },
+  {
+   "index": 36,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 493,
+   "start": [
+    5.287311,
+    0.049521,
+    -0.333091
+   ],
+   "goal": [
+    6.303789,
+    -0.276369
+   ],
+   "poles": [
+    [
+     2.77283,
+     0.37486
+    ],
+    [
+     3.17455,
+     -0.11235
+    ],
+    [
+     3.76837,
+     0.10715
+    ],
+    [
+     4.2342,
+     -0.38685
+    ]
+   ]
+  },
+  {
+   "index": 37,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 813,
+   "start": [
+    6.221811,
+    0.180141,
+    3.08733
+   ],
+   "goal": [
+    5.216232,
+    0.092451
+   ],
+   "poles": [
+    [
+     2.60767,
+     0.40807
+    ],
+    [
+     3.18003,
+     -0.09643
+    ],
+    [
+     3.71972,
+     0.08025
+    ],
+    [
+     4.35842,
+     -0.39378
+    ]
+   ]
+  },
+  {
+   "index": 38,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 287,
+   "start": [
+    6.321576,
+    0.028273,
+    -2.767979
+   ],
+   "goal": [
+    5.086581,
+    -0.411118
+   ],
+   "poles": [
+    [
+     2.61265,
+     0.37077
+    ],
+    [
+     3.2018,
+     -0.09982
+    ],
+    [
+     3.70111,
+     0.09834
+    ],
+    [
+     4.36288,
+     -0.37455
+    ]
+   ]
+  },
+  {
+   "index": 39,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 470,
+   "start": [
+    5.364489,
+    -0.314797,
+    0.44293
+   ],
+   "goal": [
+    6.301985,
+    0.252674
+   ],
+   "poles": [
+    [
+     2.65007,
+     0.37662
+    ],
+    [
+     3.24333,
+     -0.0814
+    ],
+    [
+     3.83362,
+     0.11598
+    ],
+    [
+     4.42492,
+     -0.39893
+    ]
+   ]
+  },
+  {
+   "index": 40,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 815,
+   "start": [
+    6.035339,
+    0.285144,
+    -2.558922
+   ],
+   "goal": [
+    5.000371,
+    -0.229682
+   ],
+   "poles": [
+    [
+     2.58002,
+     0.3722
+    ],
+    [
+     3.31904,
+     -0.11661
+    ],
+    [
+     3.8696,
+     0.09394
+    ],
+    [
+     4.37197,
+     -0.4063
+    ]
+   ]
+  },
+  {
+   "index": 41,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 554,
+   "start": [
+    6.433164,
+    0.005665,
+    2.89639
+   ],
+   "goal": [
+    5.114315,
+    0.160354
+   ],
+   "poles": [
+    [
+     2.60668,
+     0.40147
+    ],
+    [
+     3.22783,
+     -0.08928
+    ],
+    [
+     3.80431,
+     0.11966
+    ],
+    [
+     4.2619,
+     -0.40888
+    ]
+   ]
+  },
+  {
+   "index": 42,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 963,
+   "start": [
+    5.807513,
+    0.251835,
+    -0.929778
+   ],
+   "goal": [
+    6.536675,
+    -0.448809
+   ],
+   "poles": [
+    [
+     2.74491,
+     0.39632
+    ],
+    [
+     3.14448,
+     -0.09354
+    ],
+    [
+     3.68147,
+     0.09523
+    ],
+    [
+     4.23702,
+     -0.37703
+    ]
+   ]
+  },
+  {
+   "index": 43,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 744,
+   "start": [
+    5.656688,
+    -0.007258,
+    -0.371202
+   ],
+   "goal": [
+    6.59894,
+    -0.438803
+   ],
+   "poles": [
+    [
+     2.65645,
+     0.40574
+    ],
+    [
+     3.2466,
+     -0.10366
+    ],
+    [
+     3.76916,
+     0.11372
+    ],
+    [
+     4.35949,
+     -0.4034
+    ]
+   ]
+  },
+  {
+   "index": 44,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 291,
+   "start": [
+    5.905478,
+    -0.069948,
+    2.826391
+   ],
+   "goal": [
+    5.000528,
+    0.363636
+   ],
+   "poles": [
+    [
+     2.712,
+     0.38822
+    ],
+    [
+     3.27167,
+     -0.08018
+    ],
+    [
+     3.86419,
+     0.10211
+    ],
+    [
+     4.3922,
+     -0.37837
+    ]
+   ]
+  },
+  {
+   "index": 45,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 326,
+   "start": [
+    5.070623,
+    -0.428013,
+    0.891462
+   ],
+   "goal": [
+    5.609993,
+    0.437425
+   ],
+   "poles": [
+    [
+     2.76664,
+     0.3794
+    ],
+    [
+     3.28758,
+     -0.11297
+    ],
+    [
+     3.70176,
+     0.10417
+    ],
+    [
+     4.3502,
+     -0.4091
+    ]
+   ]
+  },
+  {
+   "index": 46,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 688,
+   "start": [
+    5.808534,
+    0.242548,
+    -0.698815
+   ],
+   "goal": [
+    6.599825,
+    -0.385775
+   ],
+   "poles": [
+    [
+     2.68477,
+     0.38331
+    ],
+    [
+     3.14104,
+     -0.11161
+    ],
+    [
+     3.8373,
+     0.10319
+    ],
+    [
+     4.22541,
+     -0.37989
+    ]
+   ]
+  },
+  {
+   "index": 47,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 905,
+   "start": [
+    5.454216,
+    0.022487,
+    0.077205
+   ],
+   "goal": [
+    6.538103,
+    -0.050916
+   ],
+   "poles": [
+    [
+     2.66447,
+     0.37287
+    ],
+    [
+     3.30966,
+     -0.10554
+    ],
+    [
+     3.71802,
+     0.08781
+    ],
+    [
+     4.39224,
+     -0.37516
+    ]
+   ]
+  },
+  {
+   "index": 48,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 648,
+   "start": [
+    5.887989,
+    0.294476,
+    -2.544261
+   ],
+   "goal": [
+    5.090233,
+    -0.316781
+   ],
+   "poles": [
+    [
+     2.64045,
+     0.40628
+    ],
+    [
+     3.13998,
+     -0.08572
+    ],
+    [
+     3.7824,
+     0.08218
+    ],
+    [
+     4.37693,
+     -0.37792
+    ]
+   ]
+  },
+  {
+   "index": 49,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 566,
+   "start": [
+    6.232389,
+    -0.280199,
+    2.589075
+   ],
+   "goal": [
+    5.257106,
+    0.416136
+   ],
+   "poles": [
+    [
+     2.58234,
+     0.38768
+    ],
+    [
+     3.28599,
+     -0.08347
+    ],
+    [
+     3.77379,
+     0.1095
+    ],
+    [
+     4.38006,
+     -0.38492
+    ]
+   ]
+  },
+  {
+   "index": 50,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 707,
+   "start": [
+    6.148527,
+    -0.052787,
+    3.082933
+   ],
+   "goal": [
+    5.006073,
+    0.199725
+   ],
+   "poles": [
+    [
+     2.76736,
+     0.40307
+    ],
+    [
+     3.19962,
+     -0.10441
+    ],
+    [
+     3.76366,
+     0.09546
+    ],
+    [
+     4.2662,
+     -0.40622
+    ]
+   ]
+  },
+  {
+   "index": 51,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 153,
+   "start": [
+    5.922346,
+    0.307601,
+    -2.447313
+   ],
+   "goal": [
+    5.076692,
+    -0.356951
+   ],
+   "poles": [
+    [
+     2.67106,
+     0.37482
+    ],
+    [
+     3.32163,
+     -0.10388
+    ],
+    [
+     3.85403,
+     0.10764
+    ],
+    [
+     4.34395,
+     -0.38526
+    ]
+   ]
+  },
+  {
+   "index": 52,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 520,
+   "start": [
+    5.268522,
+    0.021064,
+    -0.452574
+   ],
+   "goal": [
+    6.447985,
+    -0.36788
+   ],
+   "poles": [
+    [
+     2.70926,
+     0.37219
+    ],
+    [
+     3.29558,
+     -0.09963
+    ],
+    [
+     3.7481,
+     0.08169
+    ],
+    [
+     4.3635,
+     -0.40931
+    ]
+   ]
+  },
+  {
+   "index": 53,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 873,
+   "start": [
+    5.864082,
+    -0.421598,
+    1.121332
+   ],
+   "goal": [
+    6.425007,
+    0.412025
+   ],
+   "poles": [
+    [
+     2.63002,
+     0.37061
+    ],
+    [
+     3.15127,
+     -0.11051
+    ],
+    [
+     3.70397,
+     0.10839
+    ],
+    [
+     4.38549,
+     -0.37233
+    ]
+   ]
+  },
+  {
+   "index": 54,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 999,
+   "start": [
+    5.928699,
+    0.216906,
+    -2.429271
+   ],
+   "goal": [
+    5.133942,
+    -0.426045
+   ],
+   "poles": [
+    [
+     2.60378,
+     0.37826
+    ],
+    [
+     3.15646,
+     -0.11579
+    ],
+    [
+     3.70682,
+     0.11545
+    ],
+    [
+     4.25889,
+     -0.40081
+    ]
+   ]
+  },
+  {
+   "index": 55,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 586,
+   "start": [
+    6.34715,
+    0.353248,
+    -2.47105
+   ],
+   "goal": [
+    5.25728,
+    -0.310406
+   ],
+   "poles": [
+    [
+     2.57738,
+     0.40674
+    ],
+    [
+     3.31348,
+     -0.11474
+    ],
+    [
+     3.75961,
+     0.11096
+    ],
+    [
+     4.33284,
+     -0.3738
+    ]
+   ]
+  },
+  {
+   "index": 56,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 358,
+   "start": [
+    5.374973,
+    0.06412,
+    0.29217
+   ],
+   "goal": [
+    6.555686,
+    0.449611
+   ],
+   "poles": [
+    [
+     2.60155,
+     0.39828
+    ],
+    [
+     3.19066,
+     -0.08374
+    ],
+    [
+     3.69498,
+     0.099
+    ],
+    [
+     4.2966,
+     -0.39001
+    ]
+   ]
+  },
+  {
+   "index": 57,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 346,
+   "start": [
+    6.549526,
+    -0.353198,
+    2.748572
+   ],
+   "goal": [
+    5.335895,
+    0.005559
+   ],
+   "poles": [
+    [
+     2.70217,
+     0.38014
+    ],
+    [
+     3.18092,
+     -0.11176
+    ],
+    [
+     3.70424,
+     0.09699
+    ],
+    [
+     4.39714,
+     -0.38907
+    ]
+   ]
+  },
+  {
+   "index": 58,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 238,
+   "start": [
+    5.292739,
+    -0.332947,
+    0.431799
+   ],
+   "goal": [
+    6.260064,
+    0.218183
+   ],
+   "poles": [
+    [
+     2.76556,
+     0.3831
+    ],
+    [
+     3.31216,
+     -0.09497
+    ],
+    [
+     3.79389,
+     0.11131
+    ],
+    [
+     4.41748,
+     -0.40672
+    ]
+   ]
+  },
+  {
+   "index": 59,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->B",
+   "group": "intra",
+   "jitter_index": 509,
+   "start": [
+    5.240679,
+    -0.117775,
+    0.201302
+   ],
+   "goal": [
+    6.263634,
+    -0.074566
+   ],
+   "poles": [
+    [
+     2.73948,
+     0.40297
+    ],
+    [
+     3.2864,
+     -0.08978
+    ],
+    [
+     3.81463,
+     0.08279
+    ],
+    [
+     4.3074,
+     -0.40597
+    ]
+   ]
+  },
+  {
+   "index": 60,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 663,
+   "start": [
+    0.498452,
+    -0.078641,
+    0.165384
+   ],
+   "goal": [
+    5.216782,
+    0.112348
+   ],
+   "poles": [
+    [
+     2.58783,
+     0.39277
+    ],
+    [
+     3.31478,
+     -0.10377
+    ],
+    [
+     3.75996,
+     0.08027
+    ],
+    [
+     4.32731,
+     -0.40498
+    ]
+   ]
+  },
+  {
+   "index": 61,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 412,
+   "start": [
+    1.507009,
+    -0.432165,
+    0.060544
+   ],
+   "goal": [
+    5.235198,
+    -0.193366
+   ],
+   "poles": [
+    [
+     2.66555,
+     0.38148
+    ],
+    [
+     3.13836,
+     -0.11966
+    ],
+    [
+     3.80907,
+     0.10327
+    ],
+    [
+     4.35687,
+     -0.40186
+    ]
+   ]
+  },
+  {
+   "index": 62,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 66,
+   "start": [
+    1.590445,
+    0.042929,
+    -0.206788
+   ],
+   "goal": [
+    5.28408,
+    -0.328948
+   ],
+   "poles": [
+    [
+     2.74722,
+     0.37358
+    ],
+    [
+     3.271,
+     -0.10758
+    ],
+    [
+     3.81388,
+     0.09399
+    ],
+    [
+     4.32317,
+     -0.40972
+    ]
+   ]
+  },
+  {
+   "index": 63,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 603,
+   "start": [
+    0.413114,
+    -0.409408,
+    0.07425
+   ],
+   "goal": [
+    5.589368,
+    -0.268066
+   ],
+   "poles": [
+    [
+     2.62231,
+     0.37566
+    ],
+    [
+     3.31643,
+     -0.09543
+    ],
+    [
+     3.84438,
+     0.1149
+    ],
+    [
+     4.24301,
+     -0.39799
+    ]
+   ]
+  },
+  {
+   "index": 64,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 163,
+   "start": [
+    1.368291,
+    -0.248877,
+    -0.190386
+   ],
+   "goal": [
+    5.1568,
+    -0.419277
+   ],
+   "poles": [
+    [
+     2.66868,
+     0.37209
+    ],
+    [
+     3.27274,
+     -0.08558
+    ],
+    [
+     3.72647,
+     0.08074
+    ],
+    [
+     4.34141,
+     -0.39986
+    ]
+   ]
+  },
+  {
+   "index": 65,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 503,
+   "start": [
+    0.830327,
+    0.00389,
+    -0.083065
+   ],
+   "goal": [
+    5.930507,
+    0.107478
+   ],
+   "poles": [
+    [
+     2.57947,
+     0.40159
+    ],
+    [
+     3.13455,
+     -0.10379
+    ],
+    [
+     3.79016,
+     0.10602
+    ],
+    [
+     4.35711,
+     -0.37932
+    ]
+   ]
+  },
+  {
+   "index": 66,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 563,
+   "start": [
+    1.117367,
+    0.209073,
+    0.076729
+   ],
+   "goal": [
+    5.40386,
+    0.274057
+   ],
+   "poles": [
+    [
+     2.60009,
+     0.38102
+    ],
+    [
+     3.19637,
+     -0.09986
+    ],
+    [
+     3.69882,
+     0.11561
+    ],
+    [
+     4.40264,
+     -0.40551
+    ]
+   ]
+  },
+  {
+   "index": 67,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 855,
+   "start": [
+    1.372918,
+    -0.123966,
+    -0.202708
+   ],
+   "goal": [
+    5.291002,
+    -0.303044
+   ],
+   "poles": [
+    [
+     2.66797,
+     0.38724
+    ],
+    [
+     3.32259,
+     -0.10848
+    ],
+    [
+     3.859,
+     0.11583
+    ],
+    [
+     4.41937,
+     -0.38345
+    ]
+   ]
+  },
+  {
+   "index": 68,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 345,
+   "start": [
+    1.719907,
+    -0.36427,
+    -0.151831
+   ],
+   "goal": [
+    6.483814,
+    -0.307115
+   ],
+   "poles": [
+    [
+     2.59354,
+     0.39042
+    ],
+    [
+     3.23546,
+     -0.08022
+    ],
+    [
+     3.68253,
+     0.11705
+    ],
+    [
+     4.41957,
+     -0.38105
+    ]
+   ]
+  },
+  {
+   "index": 69,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 975,
+   "start": [
+    0.765201,
+    -0.389625,
+    0.034502
+   ],
+   "goal": [
+    5.803934,
+    -0.192383
+   ],
+   "poles": [
+    [
+     2.61279,
+     0.38172
+    ],
+    [
+     3.22862,
+     -0.10256
+    ],
+    [
+     3.70145,
+     0.11421
+    ],
+    [
+     4.366,
+     -0.39706
+    ]
+   ]
+  },
+  {
+   "index": 70,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 340,
+   "start": [
+    1.156427,
+    -0.16704,
+    -0.100777
+   ],
+   "goal": [
+    5.322564,
+    -0.3944
+   ],
+   "poles": [
+    [
+     2.68725,
+     0.39718
+    ],
+    [
+     3.28061,
+     -0.10677
+    ],
+    [
+     3.77151,
+     0.11175
+    ],
+    [
+     4.4017,
+     -0.39291
+    ]
+   ]
+  },
+  {
+   "index": 71,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 1,
+   "start": [
+    1.291649,
+    -0.041997,
+    -0.019988
+   ],
+   "goal": [
+    6.263901,
+    0.146295
+   ],
+   "poles": [
+    [
+     2.66225,
+     0.38982
+    ],
+    [
+     3.21734,
+     -0.09914
+    ],
+    [
+     3.77644,
+     0.09419
+    ],
+    [
+     4.36132,
+     -0.38561
+    ]
+   ]
+  },
+  {
+   "index": 72,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 1052,
+   "start": [
+    0.740399,
+    -0.092128,
+    -0.065256
+   ],
+   "goal": [
+    5.178359,
+    0.017862
+   ],
+   "poles": [
+    [
+     2.66006,
+     0.38989
+    ],
+    [
+     3.18143,
+     -0.08259
+    ],
+    [
+     3.73679,
+     0.08309
+    ],
+    [
+     4.30494,
+     -0.4071
+    ]
+   ]
+  },
+  {
+   "index": 73,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 56,
+   "start": [
+    0.845103,
+    -0.004911,
+    -0.168108
+   ],
+   "goal": [
+    5.252316,
+    -0.352506
+   ],
+   "poles": [
+    [
+     2.60008,
+     0.39783
+    ],
+    [
+     3.24481,
+     -0.0966
+    ],
+    [
+     3.76196,
+     0.11691
+    ],
+    [
+     4.30352,
+     -0.37874
+    ]
+   ]
+  },
+  {
+   "index": 74,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 224,
+   "start": [
+    1.395125,
+    0.185181,
+    -0.186666
+   ],
+   "goal": [
+    5.570154,
+    -0.100625
+   ],
+   "poles": [
+    [
+     2.66188,
+     0.4047
+    ],
+    [
+     3.31562,
+     -0.09792
+    ],
+    [
+     3.78646,
+     0.11382
+    ],
+    [
+     4.28829,
+     -0.3981
+    ]
+   ]
+  },
+  {
+   "index": 75,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 617,
+   "start": [
+    0.920454,
+    -0.106869,
+    0.089836
+   ],
+   "goal": [
+    6.537779,
+    -0.331215
+   ],
+   "poles": [
+    [
+     2.66327,
+     0.37083
+    ],
+    [
+     3.22113,
+     -0.08367
+    ],
+    [
+     3.79721,
+     0.10763
+    ],
+    [
+     4.323,
+     -0.388
+    ]
+   ]
+  },
+  {
+   "index": 76,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 975,
+   "start": [
+    0.408084,
+    -0.242846,
+    0.076439
+   ],
+   "goal": [
+    5.132872,
+    0.198419
+   ],
+   "poles": [
+    [
+     2.61279,
+     0.38172
+    ],
+    [
+     3.22862,
+     -0.10256
+    ],
+    [
+     3.70145,
+     0.11421
+    ],
+    [
+     4.366,
+     -0.39706
+    ]
+   ]
+  },
+  {
+   "index": 77,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 672,
+   "start": [
+    1.914771,
+    0.393687,
+    -0.011433
+   ],
+   "goal": [
+    6.539715,
+    -0.439971
+   ],
+   "poles": [
+    [
+     2.74077,
+     0.3843
+    ],
+    [
+     3.19504,
+     -0.1096
+    ],
+    [
+     3.75641,
+     0.08825
+    ],
+    [
+     4.26965,
+     -0.39669
+    ]
+   ]
+  },
+  {
+   "index": 78,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 635,
+   "start": [
+    0.666188,
+    0.041729,
+    -0.174762
+   ],
+   "goal": [
+    5.048777,
+    -0.434643
+   ],
+   "poles": [
+    [
+     2.65711,
+     0.39357
+    ],
+    [
+     3.24225,
+     -0.11724
+    ],
+    [
+     3.79287,
+     0.09699
+    ],
+    [
+     4.37134,
+     -0.40098
+    ]
+   ]
+  },
+  {
+   "index": 79,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 641,
+   "start": [
+    0.567012,
+    -0.445404,
+    0.083127
+   ],
+   "goal": [
+    5.655708,
+    -0.142941
+   ],
+   "poles": [
+    [
+     2.63147,
+     0.40109
+    ],
+    [
+     3.15609,
+     -0.09236
+    ],
+    [
+     3.7126,
+     0.09524
+    ],
+    [
+     4.28739,
+     -0.38934
+    ]
+   ]
+  },
+  {
+   "index": 80,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 482,
+   "start": [
+    0.55153,
+    0.18717,
+    -0.19875
+   ],
+   "goal": [
+    5.081096,
+    -0.387651
+   ],
+   "poles": [
+    [
+     2.69268,
+     0.38629
+    ],
+    [
+     3.26818,
+     -0.08393
+    ],
+    [
+     3.86819,
+     0.09963
+    ],
+    [
+     4.26705,
+     -0.37679
+    ]
+   ]
+  },
+  {
+   "index": 81,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 955,
+   "start": [
+    1.771765,
+    0.23971,
+    -0.214398
+   ],
+   "goal": [
+    5.17381,
+    -0.325057
+   ],
+   "poles": [
+    [
+     2.6167,
+     0.37841
+    ],
+    [
+     3.1426,
+     -0.10179
+    ],
+    [
+     3.84769,
+     0.11684
+    ],
+    [
+     4.30933,
+     -0.40688
+    ]
+   ]
+  },
+  {
+   "index": 82,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 869,
+   "start": [
+    1.351889,
+    0.287324,
+    -0.14358
+   ],
+   "goal": [
+    5.3301,
+    0.100464
+   ],
+   "poles": [
+    [
+     2.76016,
+     0.39345
+    ],
+    [
+     3.23044,
+     -0.10666
+    ],
+    [
+     3.73753,
+     0.09616
+    ],
+    [
+     4.36052,
+     -0.40249
+    ]
+   ]
+  },
+  {
+   "index": 83,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 1071,
+   "start": [
+    1.878791,
+    -0.286558,
+    0.338029
+   ],
+   "goal": [
+    5.226887,
+    0.266214
+   ],
+   "poles": [
+    [
+     2.67851,
+     0.39975
+    ],
+    [
+     3.15668,
+     -0.11241
+    ],
+    [
+     3.76606,
+     0.08763
+    ],
+    [
+     4.3226,
+     -0.40996
+    ]
+   ]
+  },
+  {
+   "index": 84,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 425,
+   "start": [
+    0.752556,
+    -0.413425,
+    0.22902
+   ],
+   "goal": [
+    5.302416,
+    0.048036
+   ],
+   "poles": [
+    [
+     2.6876,
+     0.37725
+    ],
+    [
+     3.14193,
+     -0.10485
+    ],
+    [
+     3.7935,
+     0.11876
+    ],
+    [
+     4.29635,
+     -0.38108
+    ]
+   ]
+  },
+  {
+   "index": 85,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 727,
+   "start": [
+    1.202479,
+    0.170057,
+    0.093792
+   ],
+   "goal": [
+    6.515083,
+    -0.244232
+   ],
+   "poles": [
+    [
+     2.69287,
+     0.40193
+    ],
+    [
+     3.13995,
+     -0.11476
+    ],
+    [
+     3.75837,
+     0.10958
+    ],
+    [
+     4.32576,
+     -0.38559
+    ]
+   ]
+  },
+  {
+   "index": 86,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 627,
+   "start": [
+    1.065419,
+    0.214857,
+    0.088613
+   ],
+   "goal": [
+    6.173138,
+    0.197788
+   ],
+   "poles": [
+    [
+     2.57708,
+     0.37893
+    ],
+    [
+     3.3152,
+     -0.11478
+    ],
+    [
+     3.73867,
+     0.11351
+    ],
+    [
+     4.26719,
+     -0.37998
+    ]
+   ]
+  },
+  {
+   "index": 87,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 635,
+   "start": [
+    0.915223,
+    -0.023508,
+    0.190986
+   ],
+   "goal": [
+    5.470668,
+    0.436535
+   ],
+   "poles": [
+    [
+     2.65711,
+     0.39357
+    ],
+    [
+     3.24225,
+     -0.11724
+    ],
+    [
+     3.79287,
+     0.09699
+    ],
+    [
+     4.37134,
+     -0.40098
+    ]
+   ]
+  },
+  {
+   "index": 88,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 549,
+   "start": [
+    1.539642,
+    0.065544,
+    -0.099251
+   ],
+   "goal": [
+    6.481872,
+    -0.104065
+   ],
+   "poles": [
+    [
+     2.72206,
+     0.40169
+    ],
+    [
+     3.20771,
+     -0.09408
+    ],
+    [
+     3.7511,
+     0.11857
+    ],
+    [
+     4.29951,
+     -0.37864
+    ]
+   ]
+  },
+  {
+   "index": 89,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "A->B",
+   "group": "inter",
+   "jitter_index": 854,
+   "start": [
+    1.921697,
+    0.101336,
+    -0.153217
+   ],
+   "goal": [
+    6.500443,
+    -0.306393
+   ],
+   "poles": [
+    [
+     2.72779,
+     0.40996
+    ],
+    [
+     3.29551,
+     -0.10297
+    ],
+    [
+     3.73239,
+     0.10528
+    ],
+    [
+     4.36571,
+     -0.37162
+    ]
+   ]
+  },
+  {
+   "index": 90,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 901,
+   "start": [
+    5.259593,
+    0.354374,
+    3.10792
+   ],
+   "goal": [
+    0.428507,
+    0.199889
+   ],
+   "poles": [
+    [
+     2.62704,
+     0.37141
+    ],
+    [
+     3.19375,
+     -0.09364
+    ],
+    [
+     3.7447,
+     0.10696
+    ],
+    [
+     4.34203,
+     -0.37476
+    ]
+   ]
+  },
+  {
+   "index": 91,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 116,
+   "start": [
+    5.877806,
+    0.146474,
+    -2.972743
+   ],
+   "goal": [
+    1.202276,
+    0.086123
+   ],
+   "poles": [
+    [
+     2.61921,
+     0.37269
+    ],
+    [
+     3.2838,
+     -0.11518
+    ],
+    [
+     3.85489,
+     0.11178
+    ],
+    [
+     4.22915,
+     -0.40753
+    ]
+   ]
+  },
+  {
+   "index": 92,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 644,
+   "start": [
+    6.583179,
+    0.352685,
+    3.132236
+   ],
+   "goal": [
+    1.543863,
+    -0.233944
+   ],
+   "poles": [
+    [
+     2.67591,
+     0.409
+    ],
+    [
+     3.15446,
+     -0.10932
+    ],
+    [
+     3.78573,
+     0.0883
+    ],
+    [
+     4.34159,
+     -0.37057
+    ]
+   ]
+  },
+  {
+   "index": 93,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 1006,
+   "start": [
+    6.280361,
+    -0.245067,
+    3.041065
+   ],
+   "goal": [
+    0.605925,
+    0.201558
+   ],
+   "poles": [
+    [
+     2.68168,
+     0.38908
+    ],
+    [
+     3.16036,
+     -0.10695
+    ],
+    [
+     3.86017,
+     0.10087
+    ],
+    [
+     4.42391,
+     -0.37422
+    ]
+   ]
+  },
+  {
+   "index": 94,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 848,
+   "start": [
+    6.22662,
+    -0.313961,
+    -3.111448
+   ],
+   "goal": [
+    1.77608,
+    -0.196363
+   ],
+   "poles": [
+    [
+     2.60892,
+     0.38371
+    ],
+    [
+     3.29429,
+     -0.09049
+    ],
+    [
+     3.75317,
+     0.09919
+    ],
+    [
+     4.39146,
+     -0.37837
+    ]
+   ]
+  },
+  {
+   "index": 95,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 60,
+   "start": [
+    5.080877,
+    -0.132027,
+    -3.09296
+   ],
+   "goal": [
+    0.834889,
+    0.049879
+   ],
+   "poles": [
+    [
+     2.58344,
+     0.38685
+    ],
+    [
+     3.29826,
+     -0.09512
+    ],
+    [
+     3.75114,
+     0.10551
+    ],
+    [
+     4.23405,
+     -0.37582
+    ]
+   ]
+  },
+  {
+   "index": 96,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 342,
+   "start": [
+    5.849109,
+    0.397074,
+    -3.078659
+   ],
+   "goal": [
+    1.990003,
+    0.012671
+   ],
+   "poles": [
+    [
+     2.68413,
+     0.40213
+    ],
+    [
+     3.22102,
+     -0.09503
+    ],
+    [
+     3.80388,
+     0.11006
+    ],
+    [
+     4.29494,
+     -0.39072
+    ]
+   ]
+  },
+  {
+   "index": 97,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 569,
+   "start": [
+    5.087108,
+    0.031075,
+    3.140262
+   ],
+   "goal": [
+    0.589353,
+    0.40884
+   ],
+   "poles": [
+    [
+     2.74748,
+     0.39878
+    ],
+    [
+     3.27391,
+     -0.10055
+    ],
+    [
+     3.85837,
+     0.11051
+    ],
+    [
+     4.25737,
+     -0.40889
+    ]
+   ]
+  },
+  {
+   "index": 98,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 395,
+   "start": [
+    6.37189,
+    -0.25225,
+    -3.061993
+   ],
+   "goal": [
+    0.831714,
+    -0.161104
+   ],
+   "poles": [
+    [
+     2.75474,
+     0.40426
+    ],
+    [
+     3.14358,
+     -0.09547
+    ],
+    [
+     3.85826,
+     0.08669
+    ],
+    [
+     4.34587,
+     -0.38401
+    ]
+   ]
+  },
+  {
+   "index": 99,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 691,
+   "start": [
+    5.993085,
+    -0.423236,
+    3.059422
+   ],
+   "goal": [
+    1.81593,
+    -0.071172
+   ],
+   "poles": [
+    [
+     2.72183,
+     0.37233
+    ],
+    [
+     3.27709,
+     -0.08016
+    ],
+    [
+     3.80395,
+     0.111
+    ],
+    [
+     4.38645,
+     -0.38541
+    ]
+   ]
+  },
+  {
+   "index": 100,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 75,
+   "start": [
+    5.422903,
+    0.392758,
+    -2.829512
+   ],
+   "goal": [
+    0.8994,
+    -0.348961
+   ],
+   "poles": [
+    [
+     2.75973,
+     0.37862
+    ],
+    [
+     3.22846,
+     -0.08002
+    ],
+    [
+     3.85463,
+     0.11579
+    ],
+    [
+     4.22939,
+     -0.40839
+    ]
+   ]
+  },
+  {
+   "index": 101,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 1023,
+   "start": [
+    5.166955,
+    -0.355318,
+    3.105529
+   ],
+   "goal": [
+    1.431069,
+    0.178796
+   ],
+   "poles": [
+    [
+     2.63138,
+     0.38368
+    ],
+    [
+     3.16577,
+     -0.09161
+    ],
+    [
+     3.67563,
+     0.10941
+    ],
+    [
+     4.27659,
+     -0.38552
+    ]
+   ]
+  },
+  {
+   "index": 102,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 493,
+   "start": [
+    5.427982,
+    0.320343,
+    -3.0269
+   ],
+   "goal": [
+    1.157441,
+    0.102336
+   ],
+   "poles": [
+    [
+     2.77283,
+     0.37486
+    ],
+    [
+     3.17455,
+     -0.11235
+    ],
+    [
+     3.76837,
+     0.10715
+    ],
+    [
+     4.2342,
+     -0.38685
+    ]
+   ]
+  },
+  {
+   "index": 103,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 929,
+   "start": [
+    5.436417,
+    0.363818,
+    3.036863
+   ],
+   "goal": [
+    0.573908,
+    0.06424
+   ],
+   "poles": [
+    [
+     2.7196,
+     0.38806
+    ],
+    [
+     3.21626,
+     -0.11699
+    ],
+    [
+     3.87049,
+     0.09983
+    ],
+    [
+     4.37799,
+     -0.375
+    ]
+   ]
+  },
+  {
+   "index": 104,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 135,
+   "start": [
+    6.435332,
+    -0.033445,
+    3.000747
+   ],
+   "goal": [
+    1.520548,
+    -0.078435
+   ],
+   "poles": [
+    [
+     2.75216,
+     0.38589
+    ],
+    [
+     3.20192,
+     -0.11152
+    ],
+    [
+     3.77243,
+     0.09469
+    ],
+    [
+     4.27876,
+     -0.39784
+    ]
+   ]
+  },
+  {
+   "index": 105,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 1026,
+   "start": [
+    6.49279,
+    -0.330388,
+    2.911161
+   ],
+   "goal": [
+    1.802774,
+    0.047738
+   ],
+   "poles": [
+    [
+     2.74014,
+     0.40516
+    ],
+    [
+     3.30664,
+     -0.10344
+    ],
+    [
+     3.8082,
+     0.08054
+    ],
+    [
+     4.29565,
+     -0.3765
+    ]
+   ]
+  },
+  {
+   "index": 106,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 483,
+   "start": [
+    5.056976,
+    -0.135123,
+    2.895858
+   ],
+   "goal": [
+    1.264502,
+    0.440809
+   ],
+   "poles": [
+    [
+     2.62992,
+     0.39405
+    ],
+    [
+     3.28682,
+     -0.1122
+    ],
+    [
+     3.85401,
+     0.11624
+    ],
+    [
+     4.31891,
+     -0.3839
+    ]
+   ]
+  },
+  {
+   "index": 107,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 120,
+   "start": [
+    6.001076,
+    0.348899,
+    3.109943
+   ],
+   "goal": [
+    1.866099,
+    0.07606
+   ],
+   "poles": [
+    [
+     2.65998,
+     0.38673
+    ],
+    [
+     3.18179,
+     -0.10232
+    ],
+    [
+     3.80487,
+     0.08804
+    ],
+    [
+     4.35972,
+     -0.39003
+    ]
+   ]
+  },
+  {
+   "index": 108,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 123,
+   "start": [
+    6.526736,
+    0.204732,
+    3.10672
+   ],
+   "goal": [
+    1.678902,
+    0.446303
+   ],
+   "poles": [
+    [
+     2.71451,
+     0.38715
+    ],
+    [
+     3.16951,
+     -0.09485
+    ],
+    [
+     3.7838,
+     0.1186
+    ],
+    [
+     4.35713,
+     -0.40497
+    ]
+   ]
+  },
+  {
+   "index": 109,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 54,
+   "start": [
+    5.391096,
+    0.390173,
+    -3.018547
+   ],
+   "goal": [
+    1.149487,
+    0.414948
+   ],
+   "poles": [
+    [
+     2.75056,
+     0.39257
+    ],
+    [
+     3.29623,
+     -0.0966
+    ],
+    [
+     3.74627,
+     0.11337
+    ],
+    [
+     4.26519,
+     -0.38871
+    ]
+   ]
+  },
+  {
+   "index": 110,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 798,
+   "start": [
+    5.076577,
+    0.360043,
+    -2.972126
+   ],
+   "goal": [
+    1.720831,
+    -0.053794
+   ],
+   "poles": [
+    [
+     2.59335,
+     0.40555
+    ],
+    [
+     3.22284,
+     -0.11235
+    ],
+    [
+     3.87302,
+     0.11649
+    ],
+    [
+     4.29968,
+     -0.38093
+    ]
+   ]
+  },
+  {
+   "index": 111,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 481,
+   "start": [
+    6.079337,
+    -0.207102,
+    3.046319
+   ],
+   "goal": [
+    0.497483,
+    -0.414726
+   ],
+   "poles": [
+    [
+     2.75761,
+     0.40082
+    ],
+    [
+     3.30107,
+     -0.11686
+    ],
+    [
+     3.79609,
+     0.09904
+    ],
+    [
+     4.24125,
+     -0.37462
+    ]
+   ]
+  },
+  {
+   "index": 112,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 61,
+   "start": [
+    5.763843,
+    -0.280279,
+    2.968607
+   ],
+   "goal": [
+    1.694257,
+    0.421147
+   ],
+   "poles": [
+    [
+     2.68467,
+     0.39862
+    ],
+    [
+     3.26445,
+     -0.11995
+    ],
+    [
+     3.75244,
+     0.08519
+    ],
+    [
+     4.22702,
+     -0.39449
+    ]
+   ]
+  },
+  {
+   "index": 113,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 350,
+   "start": [
+    5.985291,
+    -0.019527,
+    -3.087995
+   ],
+   "goal": [
+    1.583376,
+    0.072762
+   ],
+   "poles": [
+    [
+     2.65685,
+     0.38195
+    ],
+    [
+     3.16335,
+     -0.09388
+    ],
+    [
+     3.76731,
+     0.08604
+    ],
+    [
+     4.36363,
+     -0.37393
+    ]
+   ]
+  },
+  {
+   "index": 114,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 376,
+   "start": [
+    5.249712,
+    0.378103,
+    2.979867
+   ],
+   "goal": [
+    1.83229,
+    0.423243
+   ],
+   "poles": [
+    [
+     2.60544,
+     0.37225
+    ],
+    [
+     3.224,
+     -0.11082
+    ],
+    [
+     3.82137,
+     0.09403
+    ],
+    [
+     4.32531,
+     -0.38418
+    ]
+   ]
+  },
+  {
+   "index": 115,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 378,
+   "start": [
+    5.768474,
+    0.069836,
+    -3.026052
+   ],
+   "goal": [
+    1.598246,
+    -0.364919
+   ],
+   "poles": [
+    [
+     2.60702,
+     0.3782
+    ],
+    [
+     3.20728,
+     -0.08633
+    ],
+    [
+     3.83526,
+     0.10772
+    ],
+    [
+     4.23107,
+     -0.37713
+    ]
+   ]
+  },
+  {
+   "index": 116,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 379,
+   "start": [
+    5.336956,
+    -0.26405,
+    2.896145
+   ],
+   "goal": [
+    0.614836,
+    0.191719
+   ],
+   "poles": [
+    [
+     2.71176,
+     0.39835
+    ],
+    [
+     3.26452,
+     -0.08874
+    ],
+    [
+     3.77261,
+     0.1184
+    ],
+    [
+     4.30984,
+     -0.38623
+    ]
+   ]
+  },
+  {
+   "index": 117,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 128,
+   "start": [
+    6.192588,
+    -0.383169,
+    -3.053053
+   ],
+   "goal": [
+    0.753881,
+    -0.255989
+   ],
+   "poles": [
+    [
+     2.67767,
+     0.40493
+    ],
+    [
+     3.23266,
+     -0.0935
+    ],
+    [
+     3.76657,
+     0.10186
+    ],
+    [
+     4.38247,
+     -0.38802
+    ]
+   ]
+  },
+  {
+   "index": 118,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 404,
+   "start": [
+    5.448469,
+    0.14784,
+    -3.127326
+   ],
+   "goal": [
+    1.285183,
+    0.442176
+   ],
+   "poles": [
+    [
+     2.61692,
+     0.39575
+    ],
+    [
+     3.18713,
+     -0.08233
+    ],
+    [
+     3.68392,
+     0.11629
+    ],
+    [
+     4.24583,
+     -0.38659
+    ]
+   ]
+  },
+  {
+   "index": 119,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "B->A",
+   "group": "inter",
+   "jitter_index": 360,
+   "start": [
+    6.57658,
+    0.156355,
+    -3.050974
+   ],
+   "goal": [
+    0.640681,
+    0.240704
+   ],
+   "poles": [
+    [
+     2.64301,
+     0.38979
+    ],
+    [
+     3.13852,
+     -0.09648
+    ],
+    [
+     3.68536,
+     0.10233
+    ],
+    [
+     4.38658,
+     -0.40361
+    ]
+   ]
+  },
+  {
+   "index": 120,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 591,
+   "start": [
+    4.322583,
+    0.031091,
+    -2.751728
+   ],
+   "goal": [
+    0.6961,
+    -0.30075
+   ],
+   "poles": [
+    [
+     2.71789,
+     0.39788
+    ],
+    [
+     3.27623,
+     -0.10827
+    ],
+    [
+     3.85145,
+     0.08562
+    ],
+    [
+     4.31985,
+     -0.40796
+    ]
+   ]
+  },
+  {
+   "index": 121,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 335,
+   "start": [
+    2.638127,
+    0.022468,
+    -2.866645
+   ],
+   "goal": [
+    1.00239,
+    0.16686
+   ],
+   "poles": [
+    [
+     2.62489,
+     0.40143
+    ],
+    [
+     3.181,
+     -0.08111
+    ],
+    [
+     3.71914,
+     0.08206
+    ],
+    [
+     4.33833,
+     -0.3913
+    ]
+   ]
+  },
+  {
+   "index": 122,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 876,
+   "start": [
+    2.484169,
+    -0.337648,
+    2.487162
+   ],
+   "goal": [
+    0.531899,
+    0.056199
+   ],
+   "poles": [
+    [
+     2.6419,
+     0.38012
+    ],
+    [
+     3.3247,
+     -0.09186
+    ],
+    [
+     3.82593,
+     0.10508
+    ],
+    [
+     4.2378,
+     -0.39302
+    ]
+   ]
+  },
+  {
+   "index": 123,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 640,
+   "start": [
+    2.867806,
+    -0.188117,
+    2.706434
+   ],
+   "goal": [
+    1.440531,
+    0.414703
+   ],
+   "poles": [
+    [
+     2.67337,
+     0.37233
+    ],
+    [
+     3.15189,
+     -0.10378
+    ],
+    [
+     3.69082,
+     0.08852
+    ],
+    [
+     4.27308,
+     -0.40831
+    ]
+   ]
+  },
+  {
+   "index": 124,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 916,
+   "start": [
+    3.940934,
+    -0.221469,
+    2.932312
+   ],
+   "goal": [
+    0.75823,
+    -0.304458
+   ],
+   "poles": [
+    [
+     2.58291,
+     0.40263
+    ],
+    [
+     3.30494,
+     -0.09335
+    ],
+    [
+     3.71122,
+     0.08909
+    ],
+    [
+     4.31509,
+     -0.3963
+    ]
+   ]
+  },
+  {
+   "index": 125,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 681,
+   "start": [
+    4.203302,
+    0.273634,
+    -2.463871
+   ],
+   "goal": [
+    1.434227,
+    -0.350315
+   ],
+   "poles": [
+    [
+     2.70906,
+     0.37283
+    ],
+    [
+     3.29871,
+     -0.10623
+    ],
+    [
+     3.76536,
+     0.10962
+    ],
+    [
+     4.34375,
+     -0.38329
+    ]
+   ]
+  },
+  {
+   "index": 126,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 1037,
+   "start": [
+    3.52255,
+    -0.253807,
+    2.630997
+   ],
+   "goal": [
+    0.938794,
+    -0.192782
+   ],
+   "poles": [
+    [
+     2.60469,
+     0.40624
+    ],
+    [
+     3.14507,
+     -0.09504
+    ],
+    [
+     3.87063,
+     0.11177
+    ],
+    [
+     4.33799,
+     -0.37301
+    ]
+   ]
+  },
+  {
+   "index": 127,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 218,
+   "start": [
+    4.562447,
+    -0.264282,
+    2.881811
+   ],
+   "goal": [
+    1.325137,
+    -0.084747
+   ],
+   "poles": [
+    [
+     2.62151,
+     0.38119
+    ],
+    [
+     3.12809,
+     -0.11896
+    ],
+    [
+     3.84165,
+     0.09731
+    ],
+    [
+     4.30229,
+     -0.40099
+    ]
+   ]
+  },
+  {
+   "index": 128,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 960,
+   "start": [
+    3.151852,
+    0.239995,
+    2.896976
+   ],
+   "goal": [
+    1.684107,
+    0.235236
+   ],
+   "poles": [
+    [
+     2.58558,
+     0.39755
+    ],
+    [
+     3.31295,
+     -0.08839
+    ],
+    [
+     3.71889,
+     0.11883
+    ],
+    [
+     4.29426,
+     -0.40227
+    ]
+   ]
+  },
+  {
+   "index": 129,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 412,
+   "start": [
+    4.434615,
+    0.046446,
+    2.994317
+   ],
+   "goal": [
+    0.712216,
+    -0.284758
+   ],
+   "poles": [
+    [
+     2.66555,
+     0.38148
+    ],
+    [
+     3.13836,
+     -0.11966
+    ],
+    [
+     3.80907,
+     0.10327
+    ],
+    [
+     4.35687,
+     -0.40186
+    ]
+   ]
+  },
+  {
+   "index": 130,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 491,
+   "start": [
+    4.429106,
+    -0.007303,
+    -3.061954
+   ],
+   "goal": [
+    1.647138,
+    -0.426016
+   ],
+   "poles": [
+    [
+     2.76106,
+     0.38655
+    ],
+    [
+     3.28087,
+     -0.08172
+    ],
+    [
+     3.71508,
+     0.08152
+    ],
+    [
+     4.29954,
+     -0.40971
+    ]
+   ]
+  },
+  {
+   "index": 131,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 349,
+   "start": [
+    2.724206,
+    0.079624,
+    -2.688585
+   ],
+   "goal": [
+    0.943577,
+    -0.364195
+   ],
+   "poles": [
+    [
+     2.60673,
+     0.38314
+    ],
+    [
+     3.28451,
+     -0.08792
+    ],
+    [
+     3.67581,
+     0.09448
+    ],
+    [
+     4.31914,
+     -0.39372
+    ]
+   ]
+  },
+  {
+   "index": 132,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 463,
+   "start": [
+    4.347085,
+    0.363076,
+    -3.133362
+   ],
+   "goal": [
+    0.973509,
+    -0.075077
+   ],
+   "poles": [
+    [
+     2.66549,
+     0.39475
+    ],
+    [
+     3.31202,
+     -0.11085
+    ],
+    [
+     3.82681,
+     0.09398
+    ],
+    [
+     4.4101,
+     -0.40987
+    ]
+   ]
+  },
+  {
+   "index": 133,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 847,
+   "start": [
+    3.937519,
+    0.392903,
+    -2.977742
+   ],
+   "goal": [
+    0.533656,
+    -0.283366
+   ],
+   "poles": [
+    [
+     2.6612,
+     0.40715
+    ],
+    [
+     3.20009,
+     -0.08412
+    ],
+    [
+     3.76294,
+     0.11232
+    ],
+    [
+     4.32055,
+     -0.3811
+    ]
+   ]
+  },
+  {
+   "index": 134,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 198,
+   "start": [
+    3.138385,
+    0.384461,
+    -2.680459
+   ],
+   "goal": [
+    0.825614,
+    -0.439234
+   ],
+   "poles": [
+    [
+     2.66386,
+     0.37835
+    ],
+    [
+     3.16143,
+     -0.11378
+    ],
+    [
+     3.71949,
+     0.08262
+    ],
+    [
+     4.24356,
+     -0.40092
+    ]
+   ]
+  },
+  {
+   "index": 135,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 764,
+   "start": [
+    2.654315,
+    0.059242,
+    -2.707023
+   ],
+   "goal": [
+    0.465171,
+    -0.307189
+   ],
+   "poles": [
+    [
+     2.71619,
+     0.37323
+    ],
+    [
+     3.14888,
+     -0.10726
+    ],
+    [
+     3.86655,
+     0.10309
+    ],
+    [
+     4.33869,
+     -0.39964
+    ]
+   ]
+  },
+  {
+   "index": 136,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 478,
+   "start": [
+    3.737588,
+    -0.26349,
+    -3.041359
+   ],
+   "goal": [
+    0.470639,
+    0.161166
+   ],
+   "poles": [
+    [
+     2.67014,
+     0.40277
+    ],
+    [
+     3.15875,
+     -0.0975
+    ],
+    [
+     3.83483,
+     0.09779
+    ],
+    [
+     4.26846,
+     -0.37183
+    ]
+   ]
+  },
+  {
+   "index": 137,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 916,
+   "start": [
+    2.511157,
+    -0.348645,
+    -2.989465
+   ],
+   "goal": [
+    1.09072,
+    -0.41441
+   ],
+   "poles": [
+    [
+     2.58291,
+     0.40263
+    ],
+    [
+     3.30494,
+     -0.09335
+    ],
+    [
+     3.71122,
+     0.08909
+    ],
+    [
+     4.31509,
+     -0.3963
+    ]
+   ]
+  },
+  {
+   "index": 138,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 277,
+   "start": [
+    2.750976,
+    -0.134492,
+    -3.117511
+   ],
+   "goal": [
+    1.270785,
+    -0.093972
+   ],
+   "poles": [
+    [
+     2.60452,
+     0.37029
+    ],
+    [
+     3.27355,
+     -0.09809
+    ],
+    [
+     3.7327,
+     0.08565
+    ],
+    [
+     4.22847,
+     -0.38803
+    ]
+   ]
+  },
+  {
+   "index": 139,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 691,
+   "start": [
+    3.520821,
+    -0.365818,
+    3.1179
+   ],
+   "goal": [
+    0.991312,
+    0.300974
+   ],
+   "poles": [
+    [
+     2.72183,
+     0.37233
+    ],
+    [
+     3.27709,
+     -0.08016
+    ],
+    [
+     3.80395,
+     0.111
+    ],
+    [
+     4.38645,
+     -0.38541
+    ]
+   ]
+  },
+  {
+   "index": 140,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 611,
+   "start": [
+    2.970613,
+    0.313822,
+    -3.014198
+   ],
+   "goal": [
+    1.075052,
+    0.139296
+   ],
+   "poles": [
+    [
+     2.57913,
+     0.37176
+    ],
+    [
+     3.13505,
+     -0.11129
+    ],
+    [
+     3.71314,
+     0.09615
+    ],
+    [
+     4.26709,
+     -0.37573
+    ]
+   ]
+  },
+  {
+   "index": 141,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 675,
+   "start": [
+    2.470608,
+    0.368369,
+    -2.46495
+   ],
+   "goal": [
+    0.652883,
+    -0.319092
+   ],
+   "poles": [
+    [
+     2.77178,
+     0.37917
+    ],
+    [
+     3.17393,
+     -0.10987
+    ],
+    [
+     3.69997,
+     0.11183
+    ],
+    [
+     4.28672,
+     -0.40869
+    ]
+   ]
+  },
+  {
+   "index": 142,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 43,
+   "start": [
+    3.081141,
+    0.116332,
+    -2.392535
+   ],
+   "goal": [
+    1.664751,
+    -0.333068
+   ],
+   "poles": [
+    [
+     2.58022,
+     0.37538
+    ],
+    [
+     3.32056,
+     -0.08665
+    ],
+    [
+     3.73873,
+     0.09407
+    ],
+    [
+     4.3998,
+     -0.39693
+    ]
+   ]
+  },
+  {
+   "index": 143,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 375,
+   "start": [
+    4.38559,
+    0.429503,
+    -2.929169
+   ],
+   "goal": [
+    1.543629,
+    -0.123812
+   ],
+   "poles": [
+    [
+     2.59679,
+     0.38024
+    ],
+    [
+     3.30422,
+     -0.08411
+    ],
+    [
+     3.86819,
+     0.11239
+    ],
+    [
+     4.25548,
+     -0.40082
+    ]
+   ]
+  },
+  {
+   "index": 144,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 535,
+   "start": [
+    4.563188,
+    0.19234,
+    3.060296
+   ],
+   "goal": [
+    1.365866,
+    -0.153139
+   ],
+   "poles": [
+    [
+     2.76579,
+     0.39503
+    ],
+    [
+     3.24802,
+     -0.09933
+    ],
+    [
+     3.79894,
+     0.10975
+    ],
+    [
+     4.33297,
+     -0.39889
+    ]
+   ]
+  },
+  {
+   "index": 145,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 844,
+   "start": [
+    4.191057,
+    0.411375,
+    3.017264
+   ],
+   "goal": [
+    0.843812,
+    -0.145284
+   ],
+   "poles": [
+    [
+     2.76314,
+     0.3744
+    ],
+    [
+     3.24623,
+     -0.10634
+    ],
+    [
+     3.84914,
+     0.09663
+    ],
+    [
+     4.31799,
+     -0.38996
+    ]
+   ]
+  },
+  {
+   "index": 146,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 809,
+   "start": [
+    4.59886,
+    0.27305,
+    3.07075
+   ],
+   "goal": [
+    1.680137,
+    0.01971
+   ],
+   "poles": [
+    [
+     2.75909,
+     0.37286
+    ],
+    [
+     3.28909,
+     -0.08563
+    ],
+    [
+     3.68625,
+     0.10817
+    ],
+    [
+     4.31178,
+     -0.37611
+    ]
+   ]
+  },
+  {
+   "index": 147,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 514,
+   "start": [
+    4.515109,
+    0.372679,
+    2.782087
+   ],
+   "goal": [
+    1.006704,
+    -0.152268
+   ],
+   "poles": [
+    [
+     2.72773,
+     0.38485
+    ],
+    [
+     3.29111,
+     -0.11932
+    ],
+    [
+     3.85431,
+     0.11252
+    ],
+    [
+     4.31005,
+     -0.38968
+    ]
+   ]
+  },
+  {
+   "index": 148,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 195,
+   "start": [
+    3.634779,
+    0.442384,
+    2.851106
+   ],
+   "goal": [
+    0.943383,
+    -0.054355
+   ],
+   "poles": [
+    [
+     2.66846,
+     0.40591
+    ],
+    [
+     3.19128,
+     -0.10031
+    ],
+    [
+     3.75633,
+     0.11548
+    ],
+    [
+     4.25389,
+     -0.39839
+    ]
+   ]
+  },
+  {
+   "index": 149,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->A",
+   "group": "pole_start",
+   "jitter_index": 605,
+   "start": [
+    3.264867,
+    0.282176,
+    3.140247
+   ],
+   "goal": [
+    1.593462,
+    0.145897
+   ],
+   "poles": [
+    [
+     2.60726,
+     0.38588
+    ],
+    [
+     3.2154,
+     -0.08735
+    ],
+    [
+     3.69892,
+     0.11036
+    ],
+    [
+     4.4219,
+     -0.38811
+    ]
+   ]
+  },
+  {
+   "index": 150,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 273,
+   "start": [
+    3.53546,
+    0.438952,
+    -0.021807
+   ],
+   "goal": [
+    5.953454,
+    0.387712
+   ],
+   "poles": [
+    [
+     2.65468,
+     0.40382
+    ],
+    [
+     3.20814,
+     -0.11502
+    ],
+    [
+     3.74161,
+     0.0964
+    ],
+    [
+     4.27085,
+     -0.39335
+    ]
+   ]
+  },
+  {
+   "index": 151,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 250,
+   "start": [
+    4.485647,
+    0.033812,
+    0.185294
+   ],
+   "goal": [
+    6.441145,
+    -0.180968
+   ],
+   "poles": [
+    [
+     2.68544,
+     0.38612
+    ],
+    [
+     3.20654,
+     -0.10954
+    ],
+    [
+     3.7287,
+     0.08863
+    ],
+    [
+     4.34715,
+     -0.40445
+    ]
+   ]
+  },
+  {
+   "index": 152,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 798,
+   "start": [
+    4.535688,
+    0.29067,
+    0.399897
+   ],
+   "goal": [
+    6.467777,
+    0.371768
+   ],
+   "poles": [
+    [
+     2.59335,
+     0.40555
+    ],
+    [
+     3.22284,
+     -0.11235
+    ],
+    [
+     3.87302,
+     0.11649
+    ],
+    [
+     4.29968,
+     -0.38093
+    ]
+   ]
+  },
+  {
+   "index": 153,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 966,
+   "start": [
+    3.362007,
+    0.319588,
+    -0.186983
+   ],
+   "goal": [
+    5.441226,
+    -0.087016
+   ],
+   "poles": [
+    [
+     2.66156,
+     0.40986
+    ],
+    [
+     3.32421,
+     -0.1084
+    ],
+    [
+     3.78405,
+     0.11947
+    ],
+    [
+     4.3216,
+     -0.39794
+    ]
+   ]
+  },
+  {
+   "index": 154,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 59,
+   "start": [
+    3.688826,
+    -0.396106,
+    0.393116
+   ],
+   "goal": [
+    6.163158,
+    0.383012
+   ],
+   "poles": [
+    [
+     2.59679,
+     0.39896
+    ],
+    [
+     3.16277,
+     -0.098
+    ],
+    [
+     3.74035,
+     0.09066
+    ],
+    [
+     4.4043,
+     -0.39238
+    ]
+   ]
+  },
+  {
+   "index": 155,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 835,
+   "start": [
+    2.654812,
+    -0.237987,
+    0.584382
+   ],
+   "goal": [
+    5.172715,
+    0.017208
+   ],
+   "poles": [
+    [
+     2.63973,
+     0.38752
+    ],
+    [
+     3.15232,
+     -0.11604
+    ],
+    [
+     3.85715,
+     0.10245
+    ],
+    [
+     4.29794,
+     -0.38042
+    ]
+   ]
+  },
+  {
+   "index": 156,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 436,
+   "start": [
+    3.470839,
+    0.17396,
+    0.132211
+   ],
+   "goal": [
+    5.888077,
+    -0.106332
+   ],
+   "poles": [
+    [
+     2.59121,
+     0.37058
+    ],
+    [
+     3.18534,
+     -0.08044
+    ],
+    [
+     3.77114,
+     0.09765
+    ],
+    [
+     4.37339,
+     -0.38114
+    ]
+   ]
+  },
+  {
+   "index": 157,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 252,
+   "start": [
+    2.504843,
+    0.004267,
+    0.411637
+   ],
+   "goal": [
+    6.557978,
+    0.023961
+   ],
+   "poles": [
+    [
+     2.7351,
+     0.3809
+    ],
+    [
+     3.27306,
+     -0.09815
+    ],
+    [
+     3.74149,
+     0.11325
+    ],
+    [
+     4.31775,
+     -0.37894
+    ]
+   ]
+  },
+  {
+   "index": 158,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 1010,
+   "start": [
+    3.093835,
+    -0.392599,
+    0.5243
+   ],
+   "goal": [
+    6.237369,
+    -0.099161
+   ],
+   "poles": [
+    [
+     2.65114,
+     0.37231
+    ],
+    [
+     3.15264,
+     -0.09073
+    ],
+    [
+     3.78114,
+     0.09941
+    ],
+    [
+     4.37809,
+     -0.40461
+    ]
+   ]
+  },
+  {
+   "index": 159,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 167,
+   "start": [
+    3.441511,
+    0.213595,
+    -0.046422
+   ],
+   "goal": [
+    5.324786,
+    0.339435
+   ],
+   "poles": [
+    [
+     2.72113,
+     0.39425
+    ],
+    [
+     3.26607,
+     -0.09749
+    ],
+    [
+     3.82151,
+     0.08188
+    ],
+    [
+     4.2917,
+     -0.40818
+    ]
+   ]
+  },
+  {
+   "index": 160,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 715,
+   "start": [
+    4.476391,
+    -0.075698,
+    0.887964
+   ],
+   "goal": [
+    5.527104,
+    0.421522
+   ],
+   "poles": [
+    [
+     2.68331,
+     0.37762
+    ],
+    [
+     3.31857,
+     -0.08666
+    ],
+    [
+     3.71541,
+     0.11651
+    ],
+    [
+     4.39292,
+     -0.40894
+    ]
+   ]
+  },
+  {
+   "index": 161,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 735,
+   "start": [
+    3.809226,
+    -0.35478,
+    -0.165147
+   ],
+   "goal": [
+    5.742086,
+    -0.119756
+   ],
+   "poles": [
+    [
+     2.6638,
+     0.39453
+    ],
+    [
+     3.19439,
+     -0.0834
+    ],
+    [
+     3.84325,
+     0.08516
+    ],
+    [
+     4.34971,
+     -0.38075
+    ]
+   ]
+  },
+  {
+   "index": 162,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 1007,
+   "start": [
+    4.514413,
+    -0.12578,
+    -0.055299
+   ],
+   "goal": [
+    5.603777,
+    0.189052
+   ],
+   "poles": [
+    [
+     2.70139,
+     0.37387
+    ],
+    [
+     3.17066,
+     -0.09409
+    ],
+    [
+     3.79615,
+     0.08156
+    ],
+    [
+     4.3046,
+     -0.37934
+    ]
+   ]
+  },
+  {
+   "index": 163,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 191,
+   "start": [
+    4.069658,
+    0.212851,
+    0.327138
+   ],
+   "goal": [
+    6.53726,
+    -0.047864
+   ],
+   "poles": [
+    [
+     2.73919,
+     0.40868
+    ],
+    [
+     3.24641,
+     -0.09308
+    ],
+    [
+     3.76448,
+     0.08529
+    ],
+    [
+     4.2281,
+     -0.40281
+    ]
+   ]
+  },
+  {
+   "index": 164,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 545,
+   "start": [
+    3.654445,
+    0.390973,
+    -0.038267
+   ],
+   "goal": [
+    5.147684,
+    -0.30884
+   ],
+   "poles": [
+    [
+     2.76627,
+     0.39866
+    ],
+    [
+     3.20294,
+     -0.08973
+    ],
+    [
+     3.7162,
+     0.08077
+    ],
+    [
+     4.34325,
+     -0.3966
+    ]
+   ]
+  },
+  {
+   "index": 165,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 596,
+   "start": [
+    3.248992,
+    0.21417,
+    -0.55925
+   ],
+   "goal": [
+    5.046692,
+    -0.197245
+   ],
+   "poles": [
+    [
+     2.73332,
+     0.39805
+    ],
+    [
+     3.2292,
+     -0.10904
+    ],
+    [
+     3.75252,
+     0.0931
+    ],
+    [
+     4.35627,
+     -0.39498
+    ]
+   ]
+  },
+  {
+   "index": 166,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 753,
+   "start": [
+    2.466695,
+    0.143833,
+    0.162319
+   ],
+   "goal": [
+    5.468529,
+    0.267942
+   ],
+   "poles": [
+    [
+     2.69412,
+     0.38799
+    ],
+    [
+     3.21134,
+     -0.10139
+    ],
+    [
+     3.71785,
+     0.08037
+    ],
+    [
+     4.24234,
+     -0.40637
+    ]
+   ]
+  },
+  {
+   "index": 167,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 764,
+   "start": [
+    3.78939,
+    -0.36686,
+    0.670754
+   ],
+   "goal": [
+    5.773208,
+    0.29723
+   ],
+   "poles": [
+    [
+     2.71619,
+     0.37323
+    ],
+    [
+     3.14888,
+     -0.10726
+    ],
+    [
+     3.86655,
+     0.10309
+    ],
+    [
+     4.33869,
+     -0.39964
+    ]
+   ]
+  },
+  {
+   "index": 168,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 362,
+   "start": [
+    4.473395,
+    0.341523,
+    -0.40189
+   ],
+   "goal": [
+    6.551136,
+    0.230275
+   ],
+   "poles": [
+    [
+     2.61994,
+     0.39904
+    ],
+    [
+     3.24937,
+     -0.11546
+    ],
+    [
+     3.84816,
+     0.08379
+    ],
+    [
+     4.40858,
+     -0.38677
+    ]
+   ]
+  },
+  {
+   "index": 169,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 638,
+   "start": [
+    3.676384,
+    0.380323,
+    -0.173947
+   ],
+   "goal": [
+    5.502414,
+    0.195646
+   ],
+   "poles": [
+    [
+     2.61202,
+     0.3892
+    ],
+    [
+     3.20084,
+     -0.09756
+    ],
+    [
+     3.81751,
+     0.09523
+    ],
+    [
+     4.35727,
+     -0.37238
+    ]
+   ]
+  },
+  {
+   "index": 170,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 827,
+   "start": [
+    3.410907,
+    0.160852,
+    -0.609897
+   ],
+   "goal": [
+    5.373385,
+    -0.093532
+   ],
+   "poles": [
+    [
+     2.57988,
+     0.37052
+    ],
+    [
+     3.14306,
+     -0.11514
+    ],
+    [
+     3.69442,
+     0.11443
+    ],
+    [
+     4.29053,
+     -0.37015
+    ]
+   ]
+  },
+  {
+   "index": 171,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 221,
+   "start": [
+    3.294339,
+    0.41165,
+    -0.254401
+   ],
+   "goal": [
+    5.846239,
+    0.054306
+   ],
+   "poles": [
+    [
+     2.62614,
+     0.37669
+    ],
+    [
+     3.24309,
+     -0.08975
+    ],
+    [
+     3.76599,
+     0.08024
+    ],
+    [
+     4.39552,
+     -0.37186
+    ]
+   ]
+  },
+  {
+   "index": 172,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 51,
+   "start": [
+    3.393477,
+    0.381751,
+    -0.475122
+   ],
+   "goal": [
+    6.552826,
+    -0.162065
+   ],
+   "poles": [
+    [
+     2.60852,
+     0.37385
+    ],
+    [
+     3.15082,
+     -0.11613
+    ],
+    [
+     3.79198,
+     0.09963
+    ],
+    [
+     4.35965,
+     -0.38009
+    ]
+   ]
+  },
+  {
+   "index": 173,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 679,
+   "start": [
+    4.556973,
+    0.389126,
+    -0.197806
+   ],
+   "goal": [
+    5.75198,
+    0.409853
+   ],
+   "poles": [
+    [
+     2.71279,
+     0.39096
+    ],
+    [
+     3.2753,
+     -0.10793
+    ],
+    [
+     3.74541,
+     0.08299
+    ],
+    [
+     4.34687,
+     -0.40144
+    ]
+   ]
+  },
+  {
+   "index": 174,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 735,
+   "start": [
+    2.943381,
+    0.323963,
+    -0.428013
+   ],
+   "goal": [
+    6.446342,
+    0.277695
+   ],
+   "poles": [
+    [
+     2.6638,
+     0.39453
+    ],
+    [
+     3.19439,
+     -0.0834
+    ],
+    [
+     3.84325,
+     0.08516
+    ],
+    [
+     4.34971,
+     -0.38075
+    ]
+   ]
+  },
+  {
+   "index": 175,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 570,
+   "start": [
+    2.804167,
+    -0.397501,
+    0.647413
+   ],
+   "goal": [
+    6.185845,
+    0.073125
+   ],
+   "poles": [
+    [
+     2.71945,
+     0.40925
+    ],
+    [
+     3.13392,
+     -0.09996
+    ],
+    [
+     3.83815,
+     0.10605
+    ],
+    [
+     4.34449,
+     -0.39042
+    ]
+   ]
+  },
+  {
+   "index": 176,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 748,
+   "start": [
+    3.243421,
+    0.354225,
+    -0.324018
+   ],
+   "goal": [
+    5.261806,
+    -0.40083
+   ],
+   "poles": [
+    [
+     2.59501,
+     0.38569
+    ],
+    [
+     3.20395,
+     -0.1124
+    ],
+    [
+     3.86063,
+     0.11171
+    ],
+    [
+     4.39378,
+     -0.38137
+    ]
+   ]
+  },
+  {
+   "index": 177,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 162,
+   "start": [
+    3.239141,
+    0.22339,
+    -0.28194
+   ],
+   "goal": [
+    6.502444,
+    0.372766
+   ],
+   "poles": [
+    [
+     2.59604,
+     0.39051
+    ],
+    [
+     3.22854,
+     -0.10323
+    ],
+    [
+     3.69843,
+     0.11571
+    ],
+    [
+     4.41859,
+     -0.4074
+    ]
+   ]
+  },
+  {
+   "index": 178,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 322,
+   "start": [
+    3.00905,
+    -0.437147,
+    0.499642
+   ],
+   "goal": [
+    6.174996,
+    -0.277855
+   ],
+   "poles": [
+    [
+     2.73618,
+     0.38868
+    ],
+    [
+     3.13529,
+     -0.09587
+    ],
+    [
+     3.78153,
+     0.11803
+    ],
+    [
+     4.26251,
+     -0.37342
+    ]
+   ]
+  },
+  {
+   "index": 179,
+   "layout_id": "zigzag-base_poles_middle",
+   "family": "zigzag",
+   "variant": "base",
+   "order": "poles_middle",
+   "category": "P->B",
+   "group": "pole_start",
+   "jitter_index": 860,
+   "start": [
+    3.937085,
+    0.407579,
+    -0.081937
+   ],
+   "goal": [
+    5.046686,
+    -0.312319
+   ],
+   "poles": [
+    [
+     2.76569,
+     0.37665
+    ],
+    [
+     3.19322,
+     -0.08735
+    ],
+    [
+     3.68453,
+     0.088
+    ],
+    [
+     4.25203,
+     -0.37012
+    ]
+   ]
+  }
+ ]
+}

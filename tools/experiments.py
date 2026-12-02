@@ -90,7 +90,8 @@ def exp_id_from_run_path_3d(path) -> str | None:
 def load_config(path) -> dict:
     path = Path(path)
     cfg = yaml.safe_load(path.read_text()) or {}
-    unknown = set(cfg) - {"exp_id", "task", "run_name", "sweep", "description", "init_from", *SECTIONS}  # init_from: train_3d.py only
+    unknown = set(cfg) - {"exp_id", "task", "run_name", "sweep", "description", "init_from", "action_std_init",
+                          *SECTIONS}  # init_from / action_std_init: training scripts only
     if unknown:
         raise SystemExit(f"{path}: unknown top-level keys {sorted(unknown)}")
     check_exp_id(cfg.get("exp_id"))

@@ -1,0 +1,383 @@
+{
+ "schema_version": "1.1",
+ "episode_index": 172,
+ "exp_id": "TMP04_sec7m-pstart_adaptive-nav18",
+ "protocol": "sec3p_c180",
+ "policy": "2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke_model_00003_forced2Hz",
+ "checkpoint": "AdaptiveSensing/runs/temporal/TMP04_sec7m-pstart_adaptive-nav18/2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke/checkpoints/model_00003.pt",
+ "nav_checkpoint": "Navigation/runs_3d/NAV18_sectioned7m-pstart_lidar3d-dense15x10_cnn/2026-12-01_00-56-49_ppo_cnn_dense_n4096_s42/model_1999.pt",
+ "layout_id": "zigzag-base_poles_middle",
+ "category": "P->B",
+ "group": "pole_start",
+ "jitter_index": 51,
+ "seeds": {
+  "env_seed": 42,
+  "protocol_seed": 7000
+ },
+ "start": {
+  "x": 3.393477,
+  "y": 0.381751,
+  "yaw": -0.475122
+ },
+ "goal": {
+  "x": 6.552826,
+  "y": -0.162065
+ },
+ "frame": "start / goal: corridor frame (x from the start wall)",
+ "deterministic_policy": true,
+ "scan_gate": {
+  "policy": "forced constant rate (validation)",
+  "checkpoint": "AdaptiveSensing/runs/temporal/TMP04_sec7m-pstart_adaptive-nav18/2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke/checkpoints/model_00003.pt",
+  "iteration": 3,
+  "global_step": 786432,
+  "fps_choices": [
+   0.2,
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "reset_hz": 2.0,
+  "frame_cost": 0.0,
+  "budget": 500,
+  "budget_penalty": 15.0,
+  "gate": "real-robot gate + set_target_fps (AdaptiveSensing/evaluation/temporal/scan_gate.py), decision at each control instant gates that instant's native scan (temporal_sensing.py)",
+  "scope": "whole range image (all rays of the FoV gated together)",
+  "native_lidar_period_s": 0.25,
+  "control_dt_s": 0.2,
+  "physics_dt_s": 0.01,
+  "rays_per_scan": 150,
+  "lidar_image_shape": [
+   1,
+   10,
+   15
+  ],
+  "mean_fps": 2.0,
+  "sensing_return": 58.662010192871094,
+  "native_scans": 57,
+  "accepted_scans": 29,
+  "charged_frames": 28,
+  "accepted_points": 4350,
+  "native_hz": 3.8889,
+  "measured_hz": 1.9444,
+  "mean_applied_fps": 2.0,
+  "applied_decisions_by_fps": {
+   "0.2": 0,
+   "0.5": 0,
+   "1": 0,
+   "2": 28,
+   "4": 0
+  },
+  "mean_interval_s": 0.5,
+  "min_interval_s": 0.4,
+  "max_interval_s": 0.6,
+  "mean_obs_age_s": 0.1583,
+  "max_obs_age_s": 0.4,
+  "accepted_scan_times_s": "0.00 0.60 1.00 1.60 2.00 2.60 3.00 3.60 4.00 4.60 5.00 5.60 6.00 6.60 7.00 7.60 8.00 8.60 9.00 9.60 10.00 10.60 11.00 11.60 12.00 12.60 13.00 13.60 14.00",
+  "note": "lidar.npz and steps.csv scan_fresh hold the ACCEPTED scans (the navigation policy's input)"
+ },
+ "outcome": "goal",
+ "success": true,
+ "n_steps": 72,
+ "duration_s": 14.4,
+ "episode_return": 58.662,
+ "final_goal_distance_m": 0.1759,
+ "distance_traveled_m": 3.072,
+ "min_clearance_m": 0.1236,
+ "task": "navigation",
+ "scene": "sectioned_corridor",
+ "control": {
+  "control_dt_s": 0.2,
+  "physics_dt_s": 0.01,
+  "decimation": 20,
+  "episode_length_s": 60.0,
+  "max_steps": 300
+ },
+ "robot": {
+  "model": "TurtleBot4 Standard (articulated, PhysX)",
+  "footprint_radius_m": 0.177,
+  "wheel_radius_m": 0.03575,
+  "track_width_m": 0.233,
+  "wheel_speed_max_mps": 0.305,
+  "v_max_mps": 0.22,
+  "w_max_radps": 2.0,
+  "action": "a in [-1, 1]^2 -> command (a0 * v_max, a1 * w_max)"
+ },
+ "actuator": {
+  "model": "calibrated command model (delay, first-order lag, gains, wheel saturation)",
+  "delay_s": 0.14,
+  "delay_w_s": 0.12,
+  "tau_v_s": 0.01,
+  "tau_w_s": 0.05,
+  "k_v": 1.0,
+  "k_w": 0.9,
+  "accel_v_max": 1.0,
+  "accel_w_max": 0.0
+ },
+ "lidar": {
+  "type": "lidar3d",
+  "layout": "per_scan",
+  "num_rays": 150,
+  "grid_shape": [
+   10,
+   15
+  ],
+  "ray_order": "row_major_top_left",
+  "range_max_m": 12.0,
+  "range_min_m": 0.0,
+  "mount_offset_xyz_m": [
+   0.0,
+   0.0,
+   0.4
+  ],
+  "mount_rpy_deg": [
+   0.0,
+   6.75,
+   0.0
+  ],
+  "rotation_convention": "REP-103: R = Rz(yaw) Ry(pitch) Rx(roll) (sensor -> base_link); pitch > 0 tilts the sensor's forward axis down",
+  "ray_alignment": "base",
+  "include_floor": true,
+  "azimuth_range_deg": [
+   -14.0,
+   14.0
+  ],
+  "elevation_range_deg": [
+   -7.0,
+   7.0
+  ],
+  "config": {
+   "h_fov_deg": [
+    -14.0,
+    14.0
+   ],
+   "v_fov_deg": [
+    -7.0,
+    7.0
+   ],
+   "cols": 15,
+   "rows": 10,
+   "placement": "endpoints",
+   "ray_order": "row_major_top_left",
+   "ray_table": null,
+   "azimuths_deg": null,
+   "elevations_deg": null,
+   "grid_row": null,
+   "grid_col": null,
+   "mount_pos": [
+    0.0,
+    0.0,
+    0.4
+   ],
+   "mount_rpy_deg": [
+    0.0,
+    6.75,
+    0.0
+   ],
+   "range_max": 12.0,
+   "range_min": 0.0,
+   "noise_type": "gaussian",
+   "noise_sigma": 0.01,
+   "period_s": 0.25,
+   "include_floor": true
+  },
+  "noise": {
+   "enabled": true,
+   "model": "additive Gaussian N(0, sigma^2) on rays with a return, clamped to [0, range_max]; no-return rays unchanged",
+   "sigma_m": 0.01,
+   "seeding": "per episode, acquisition physics tick and ray (see random_seeds)"
+  },
+  "geometry_note": "azimuth_deg / elevation_deg / ray_dirs_s in the sensor frame (x forward, y left, z up), ray_dirs_b in base_link (mount rotation applied); see lidar_scans_note"
+ },
+ "sensing": {
+  "mode": "fixed_rate",
+  "period_s": 0.25,
+  "beams_per_scan": 150,
+  "timing": "control-quantized: a scan is acquired at the first control instant at or after each due time (due times every period_s); all rays of a scan acquired simultaneously",
+  "note": "lidar.npz per-scan layout: fresh[k] = a scan was acquired at step k"
+ },
+ "geometry_heights_m": {
+  "wall": 0.6,
+  "baffle": 0.6,
+  "moving_obstacle": 0.5,
+  "floor_z": 0.0,
+  "pole": 0.6
+ },
+ "terminations": {
+  "goal_tolerance_m": 0.2,
+  "safety_margin_m": 0.05,
+  "clearance": "footprint clearance = distance to the nearest wall / pole - footprint radius"
+ },
+ "rewards": {
+  "progress_scale": 10.0,
+  "proximity_scale": 1.0,
+  "proximity_clearance": 0.15,
+  "time_penalty_per_s": 0.1,
+  "goal_reward": 30.0,
+  "collision_penalty": 30.0,
+  "timeout_penalty": 0.0
+ },
+ "dr": {
+  "start_pose_dr": true,
+  "obstacle_presence_dr": false,
+  "obstacle_speed_dr": false,
+  "obstacle_y_dr": false,
+  "obstacle_radius_dr": false,
+  "lidar_noise": true,
+  "static_obstacle_dr": false
+ },
+ "layout": {
+  "cfg": {
+   "section_lengths": [
+    2.4,
+    2.2,
+    2.4
+   ],
+   "width": 1.5,
+   "wall_thickness": 0.15,
+   "wall_height": 0.6,
+   "footprint_radius": 0.177,
+   "safety_margin": 0.05,
+   "pole_radius": 0.04,
+   "pole_height": 0.6,
+   "family_probs": [
+    [
+     "zigzag",
+     1.0
+    ],
+    [
+     "diagonal",
+     0.0
+    ],
+    [
+     "triangle",
+     0.0
+    ],
+    [
+     "row",
+     0.0
+    ]
+   ],
+   "p_poles_first": 0.5,
+   "pole_jitter_bank": "Navigation/layouts/zigzag_jitter/zigzag_dx10_dy2.json",
+   "family_variants": [
+    [
+     "zigzag",
+     [
+      "base"
+     ]
+    ]
+   ],
+   "start_regions": [
+    [
+     "A",
+     0.4,
+     2.0,
+     -0.45,
+     0.45
+    ],
+    [
+     "B",
+     5.0,
+     6.6,
+     -0.45,
+     0.45
+    ],
+    [
+     "P",
+     2.4,
+     4.6,
+     -0.45,
+     0.45
+    ]
+   ],
+   "episode_categories": [
+    [
+     "A",
+     "A",
+     0.15,
+     10.0
+    ],
+    [
+     "B",
+     "B",
+     0.15,
+     10.0
+    ],
+    [
+     "A",
+     "B",
+     0.25,
+     10.0
+    ],
+    [
+     "B",
+     "A",
+     0.25,
+     10.0
+    ],
+    [
+     "P",
+     "A",
+     0.1,
+     30.0
+    ],
+    [
+     "P",
+     "B",
+     0.1,
+     30.0
+    ]
+   ],
+   "min_goal_distance_same_region": 1.0,
+   "start_min_clearance": 0.07,
+   "start_x": 0.4,
+   "start_y": [
+    -0.3,
+    0.3
+   ],
+   "start_yaw_noise_deg": 10.0,
+   "goal_x_from_end": 0.4,
+   "goal_y": [
+    -0.3,
+    0.3
+   ],
+   "goal_tolerance": 0.2,
+   "region_margin": 0.05,
+   "grid_resolution": 0.01,
+   "segment_step": 0.005,
+   "fabrication_min_gap": 0.03,
+   "min_pole_deviation": 0.1,
+   "lidar_hfov_deg": 28.0,
+   "lidar_range": 12.0,
+   "dense_columns": 15,
+   "sparse_columns": 5
+  },
+  "cfg_digest": "2b5ae48a0813",
+  "frame": "env-local x = corridor x - 3.5 m"
+ },
+ "random_seeds": {
+  "episode_seed": 8807797618413619607,
+  "obstacle_seed": -1365098530622829781,
+  "lidar_noise_seed": 7543732159065249847,
+  "episode_number": 1,
+  "note": "counter-based (st_nav/crng.py): episode_seed = key(env seed, env index, episode number); obstacle draws = uniform(obstacle_seed, stream, obstacle, counter); LiDAR noise of beam b acquired at physics tick t = uniform(lidar_noise_seed, t, b)"
+ },
+ "timebase": "t_sim = simulated seconds since reset; trajectory / lidar / obstacles row k = after step k (row 0 = reset); steps row k = step k",
+ "lidar_scans_note": "per-scan layout: ranges / ranges_clean (S, R) = acquired scans (observed with noise / noise-free), scan_step / scan_t_sim = control-step row and time of acquisition, origin_xyz / base_quat_wxyz = sensor origin (env-local) and base orientation at acquisition; row_scan_index[k] = scan in the observation after step k (terminal row: the last acquired scan, not observed); ray r points along R(base_quat_wxyz) @ ray_dirs_b[r] from origin_xyz; range image cell (grid_row[r], grid_col[r])",
+ "lidar_rows_note": "ranges = the observation the policy received after step k (row 0: reset observation; last row NaN: the terminal state is not observed); ranges_clean = noise-free ranges at the end of step k for every row; origin_* = sensor pose when `ranges` was acquired (terminal row: the pose of ranges_clean)",
+ "files": {
+  "metadata.json": "episode, outcome, seeds, robot, actuator, LiDAR, sensing, moving obstacles, DR flags",
+  "world_geometry.json": "all walls of this episode (cx, cy, length, thickness, yaw) and moving-obstacle paths",
+  "trajectory.csv": "row k = robot state after step k (row 0 = reset): pose, base_link velocity, goal distance, clearance",
+  "steps.csv": "row k = step k: policy action in [-1, 1], command (m/s, rad/s), actuator output, reward terms, sensing, done, raw (pre-clip) policy action",
+  "lidar.npz": "2D: row k = scan of the observation after step k: ranges (observed, noisy; NaN where not observed), ranges_clean, per-beam acquisition time/flag, sensor origin pose at acquisition. 3D (layout per_scan): acquired scans only + row_scan_index (see lidar_scans_note)",
+  "obstacles.npz": "moving obstacles: ids, radius, active, x/y per row (row k = after step k)"
+ },
+ "rows": {
+  "trajectory": 73,
+  "steps": 72,
+  "lidar_scans": 29,
+  "obstacles": 73
+ }
+}

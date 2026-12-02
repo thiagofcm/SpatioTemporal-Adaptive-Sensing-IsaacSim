@@ -1,0 +1,5861 @@
+{
+ "diagnostic": "DIAG01_perception_reliance",
+ "exp_id": "NAV24_sectioned7m-pstart_lidar3d-sparse2x10_cnn",
+ "mode": "sparse2",
+ "episode_set": "wide_lateral",
+ "lidar_input": {
+  "mode": "normal"
+ },
+ "checkpoint": "Navigation/runs_3d/NAV24_sectioned7m-pstart_lidar3d-sparse2x10_cnn/2026-12-01_07-00-23_ppo_cnn_sparse2_n4096_s42/model_800.pt",
+ "settings": {
+  "episodes": 180,
+  "timeout_s": 60.0,
+  "seed": 42
+ },
+ "training_run_config": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/Navigation/runs_3d/NAV24_sectioned7m-pstart_lidar3d-sparse2x10_cnn/2026-12-01_07-00-23_ppo_cnn_sparse2_n4096_s42/params/config.yaml",
+ "command": [
+  "Navigation/diagnostics/DIAG01_perception_reliance/evaluate_diag.py",
+  "--headless",
+  "--checkpoint",
+  "Navigation/runs_3d/NAV24_sectioned7m-pstart_lidar3d-sparse2x10_cnn/2026-12-01_07-00-23_ppo_cnn_sparse2_n4096_s42/model_800.pt",
+  "--episode_set",
+  "wide_lateral",
+  "--out_dir",
+  "Navigation/diagnostics/DIAG01_perception_reliance/results/NAV24_model_800/wide_lateral"
+ ],
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "recording_schema": "1.1",
+ "env_cfg_resolved": {
+  "viewer": {
+   "eye": [
+    7.5,
+    7.5,
+    7.5
+   ],
+   "lookat": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cam_prim_path": "/OmniverseKit_Persp",
+   "resolution": [
+    1280,
+    720
+   ],
+   "origin_type": "world",
+   "env_index": 0,
+   "asset_name": null,
+   "body_name": null
+  },
+  "sim": {
+   "physics_prim_path": "/physicsScene",
+   "device": "cuda:0",
+   "dt": 0.01,
+   "render_interval": 20,
+   "gravity": [
+    0.0,
+    0.0,
+    -9.81
+   ],
+   "enable_scene_query_support": false,
+   "use_fabric": true,
+   "physx": {
+    "solver_type": 1,
+    "solve_articulation_contact_last": false,
+    "min_position_iteration_count": 1,
+    "max_position_iteration_count": 255,
+    "min_velocity_iteration_count": 0,
+    "max_velocity_iteration_count": 255,
+    "enable_ccd": false,
+    "enable_stabilization": false,
+    "enable_external_forces_every_iteration": false,
+    "enable_enhanced_determinism": false,
+    "bounce_threshold_velocity": 0.5,
+    "friction_offset_threshold": 0.04,
+    "friction_correlation_distance": 0.025,
+    "gpu_max_rigid_contact_count": 8388608,
+    "gpu_max_rigid_patch_count": 524288,
+    "gpu_found_lost_pairs_capacity": 2097152,
+    "gpu_found_lost_aggregate_pairs_capacity": 33554432,
+    "gpu_total_aggregate_pairs_capacity": 2097152,
+    "gpu_collision_stack_size": 67108864,
+    "gpu_heap_capacity": 67108864,
+    "gpu_temp_buffer_capacity": 16777216,
+    "gpu_max_num_partitions": 8,
+    "gpu_max_soft_body_contacts": 1048576,
+    "gpu_max_particle_contacts": 1048576
+   },
+   "physics_material": {
+    "func": "isaaclab.sim.spawners.materials.physics_materials:spawn_rigid_body_material",
+    "static_friction": 1.0,
+    "dynamic_friction": 1.0,
+    "restitution": 0.0,
+    "friction_combine_mode": "average",
+    "restitution_combine_mode": "average",
+    "compliant_contact_stiffness": 0.0,
+    "compliant_contact_damping": 0.0
+   },
+   "render": {
+    "enable_translucency": null,
+    "enable_reflections": null,
+    "enable_global_illumination": null,
+    "antialiasing_mode": null,
+    "enable_dlssg": null,
+    "enable_dl_denoiser": null,
+    "dlss_mode": null,
+    "enable_direct_lighting": null,
+    "samples_per_pixel": null,
+    "enable_shadows": null,
+    "enable_ambient_occlusion": null,
+    "dome_light_upper_lower_strategy": null,
+    "carb_settings": null,
+    "rendering_mode": null
+   },
+   "create_stage_in_memory": false,
+   "logging_level": "WARNING",
+   "save_logs_to_file": true,
+   "log_dir": null
+  },
+  "ui_window_class_type": "isaaclab.envs.ui.base_env_window:BaseEnvWindow",
+  "seed": 42,
+  "decimation": 20,
+  "is_finite_horizon": false,
+  "episode_length_s": 60.0,
+  "scene": {
+   "num_envs": 180,
+   "env_spacing": 8.0,
+   "lazy_sensor_update": true,
+   "replicate_physics": false,
+   "filter_collisions": true,
+   "clone_in_fabric": false,
+   "terrain": {
+    "class_type": "isaaclab.terrains.terrain_importer:TerrainImporter",
+    "collision_group": -1,
+    "prim_path": "/World/ground",
+    "num_envs": 180,
+    "terrain_type": "plane",
+    "terrain_generator": null,
+    "usd_path": null,
+    "env_spacing": 8.0,
+    "use_terrain_origins": true,
+    "visual_material": {
+     "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+     "diffuse_color": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "emissive_color": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "roughness": 0.5,
+     "metallic": 0.0,
+     "opacity": 1.0
+    },
+    "physics_material": {
+     "func": "isaaclab.sim.spawners.materials.physics_materials:spawn_rigid_body_material",
+     "static_friction": 1.0,
+     "dynamic_friction": 1.0,
+     "restitution": 0.0,
+     "friction_combine_mode": "average",
+     "restitution_combine_mode": "average",
+     "compliant_contact_stiffness": 0.0,
+     "compliant_contact_damping": 0.0
+    },
+    "max_init_terrain_level": null,
+    "debug_vis": false
+   },
+   "robot": {
+    "class_type": "isaaclab.assets.articulation.articulation:Articulation",
+    "prim_path": "/World/envs/env_.*/Robot",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.from_files.from_files:spawn_from_usd",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": null,
+     "deformable_props": null,
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": null,
+      "disable_gravity": false,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": 1.0,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": true,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": null,
+     "activate_contact_sensors": true,
+     "scale": null,
+     "articulation_props": {
+      "articulation_enabled": null,
+      "enabled_self_collisions": false,
+      "solver_position_iteration_count": 16,
+      "solver_velocity_iteration_count": 2,
+      "sleep_threshold": 0.0,
+      "stabilization_threshold": 0.001,
+      "fix_root_link": null
+     },
+     "fixed_tendons_props": null,
+     "spatial_tendons_props": null,
+     "joint_drive_props": null,
+     "visual_material_path": "material",
+     "visual_material": null,
+     "usd_path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing/assets/turtlebot4_standard/usd/turtlebot4_standard.usd",
+     "variants": null
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      0.005
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "joint_pos": {
+      ".*": 0.0
+     },
+     "joint_vel": {
+      ".*": 0.0
+     }
+    },
+    "collision_group": 0,
+    "debug_vis": false,
+    "articulation_root_prim_path": null,
+    "soft_joint_pos_limit_factor": 1.0,
+    "actuators": {
+     "wheels": {
+      "class_type": "isaaclab.actuators.actuator_pd:ImplicitActuator",
+      "joint_names_expr": [
+       "left_wheel_joint",
+       "right_wheel_joint"
+      ],
+      "effort_limit": null,
+      "velocity_limit": null,
+      "effort_limit_sim": 1.0,
+      "velocity_limit_sim": 10.237762237762238,
+      "stiffness": 0.0,
+      "damping": 5.0,
+      "armature": null,
+      "friction": null,
+      "dynamic_friction": null,
+      "viscous_friction": null
+     }
+    },
+    "actuator_value_resolution_debug_print": false
+   },
+   "walls": {
+    "class_type": null,
+    "prim_path": "/World/envs/env_.*/Walls",
+    "spawn": {
+     "func": "st_nav.scenes.spawners:spawn_static_primitive_group",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "boxes": [
+      [
+       0.0,
+       0.825,
+       7.3,
+       0.15,
+       0.6,
+       0.0
+      ],
+      [
+       0.0,
+       -0.825,
+       7.3,
+       0.15,
+       0.6,
+       0.0
+      ],
+      [
+       -3.575,
+       0.0,
+       1.8,
+       0.15,
+       0.6,
+       1.5707963267948966
+      ],
+      [
+       3.575,
+       0.0,
+       1.8,
+       0.15,
+       0.6,
+       1.5707963267948966
+      ]
+     ],
+     "cylinders": [],
+     "collision": true,
+     "box_color": [
+      0.55,
+      0.55,
+      0.6
+     ],
+     "cylinder_color": [
+      0.75,
+      0.45,
+      0.2
+     ]
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "lidar_floor": {
+    "class_type": null,
+    "prim_path": "/World/LidarFloor",
+    "spawn": {
+     "func": "st_nav.scenes.spawners:spawn_static_primitive_group",
+     "visible": false,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "boxes": [
+      [
+       0.0,
+       0.0,
+       154.0,
+       154.0,
+       0.01,
+       0.0
+      ]
+     ],
+     "cylinders": [],
+     "collision": false,
+     "box_color": [
+      0.55,
+      0.55,
+      0.6
+     ],
+     "cylinder_color": [
+      0.75,
+      0.45,
+      0.2
+     ]
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.01
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "lidar": {
+    "class_type": "isaaclab.sensors.ray_caster.multi_mesh_ray_caster:MultiMeshRayCaster",
+    "prim_path": "/World/envs/env_.*/Robot/base_link",
+    "update_period": 0.0,
+    "history_length": 0,
+    "debug_vis": false,
+    "mesh_prim_paths": [
+     {
+      "prim_expr": "{ENV_REGEX_NS}/Walls",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": false
+     },
+     {
+      "prim_expr": "/World/LidarFloor",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": false
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P1",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P2",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P3",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     },
+     {
+      "prim_expr": "{ENV_REGEX_NS}/P4",
+      "is_shared": false,
+      "merge_prim_meshes": true,
+      "track_mesh_transforms": true
+     }
+    ],
+    "offset": {
+     "pos": [
+      0.0,
+      0.0,
+      0.4
+     ],
+     "rot": [
+      0.9982656101847159,
+      0.0,
+      0.05887080365118903,
+      0.0
+     ]
+    },
+    "attach_yaw_only": null,
+    "ray_alignment": "base",
+    "pattern_cfg": {
+     "func": "st_nav.sensors.patterns:beam_list_pattern",
+     "azimuths_deg": [
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0,
+      14.0,
+      -14.0
+     ],
+     "elevations_deg": [
+      7.0,
+      7.0,
+      5.444444444444445,
+      5.444444444444445,
+      3.8888888888888893,
+      3.8888888888888893,
+      2.333333333333334,
+      2.333333333333334,
+      0.7777777777777777,
+      0.7777777777777777,
+      -0.7777777777777777,
+      -0.7777777777777777,
+      -2.333333333333333,
+      -2.333333333333333,
+      -3.888888888888889,
+      -3.888888888888889,
+      -5.444444444444445,
+      -5.444444444444445,
+      -7.0,
+      -7.0
+     ]
+    },
+    "max_distance": 12.0,
+    "drift_range": [
+     0.0,
+     0.0
+    ],
+    "ray_cast_drift_range": {
+     "x": [
+      0.0,
+      0.0
+     ],
+     "y": [
+      0.0,
+      0.0
+     ],
+     "z": [
+      0.0,
+      0.0
+     ]
+    },
+    "visualizer_cfg": {
+     "prim_path": "/Visuals/RayCaster",
+     "markers": {
+      "hit": {
+       "func": "isaaclab.sim.spawners.shapes.shapes:spawn_sphere",
+       "visible": true,
+       "semantic_tags": null,
+       "copy_from_source": true,
+       "mass_props": null,
+       "rigid_props": null,
+       "collision_props": null,
+       "activate_contact_sensors": false,
+       "visual_material_path": "material",
+       "visual_material": {
+        "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+        "diffuse_color": [
+         1.0,
+         0.0,
+         0.0
+        ],
+        "emissive_color": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "opacity": 1.0
+       },
+       "physics_material_path": "material",
+       "physics_material": null,
+       "radius": 0.02
+      }
+     }
+    },
+    "update_mesh_ids": false,
+    "reference_meshes": true
+   },
+   "contact": {
+    "class_type": "isaaclab.sensors.contact_sensor.contact_sensor:ContactSensor",
+    "prim_path": "/World/envs/env_.*/Robot/base_link",
+    "update_period": 0.0,
+    "history_length": 1,
+    "debug_vis": false,
+    "track_pose": false,
+    "track_contact_points": false,
+    "track_friction_forces": false,
+    "max_contact_data_count_per_prim": 4,
+    "track_air_time": false,
+    "force_threshold": 1.0,
+    "filter_prim_paths_expr": [],
+    "visualizer_cfg": {
+     "prim_path": "/Visuals/ContactSensor",
+     "markers": {
+      "contact": {
+       "func": "isaaclab.sim.spawners.shapes.shapes:spawn_sphere",
+       "visible": true,
+       "semantic_tags": null,
+       "copy_from_source": true,
+       "mass_props": null,
+       "rigid_props": null,
+       "collision_props": null,
+       "activate_contact_sensors": false,
+       "visual_material_path": "material",
+       "visual_material": {
+        "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+        "diffuse_color": [
+         1.0,
+         0.0,
+         0.0
+        ],
+        "emissive_color": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "opacity": 1.0
+       },
+       "physics_material_path": "material",
+       "physics_material": null,
+       "radius": 0.02
+      },
+      "no_contact": {
+       "func": "isaaclab.sim.spawners.shapes.shapes:spawn_sphere",
+       "visible": false,
+       "semantic_tags": null,
+       "copy_from_source": true,
+       "mass_props": null,
+       "rigid_props": null,
+       "collision_props": null,
+       "activate_contact_sensors": false,
+       "visual_material_path": "material",
+       "visual_material": {
+        "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+        "diffuse_color": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "emissive_color": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "opacity": 1.0
+       },
+       "physics_material_path": "material",
+       "physics_material": null,
+       "radius": 0.02
+      }
+     }
+    }
+   },
+   "p1": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P1",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "p2": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P2",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "p3": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P3",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   },
+   "p4": {
+    "class_type": "isaaclab.assets.rigid_object.rigid_object:RigidObject",
+    "prim_path": "/World/envs/env_.*/P4",
+    "spawn": {
+     "func": "isaaclab.sim.spawners.shapes.shapes:spawn_cylinder",
+     "visible": true,
+     "semantic_tags": null,
+     "copy_from_source": true,
+     "mass_props": {
+      "mass": 5.0,
+      "density": null
+     },
+     "rigid_props": {
+      "rigid_body_enabled": null,
+      "kinematic_enabled": true,
+      "disable_gravity": true,
+      "linear_damping": null,
+      "angular_damping": null,
+      "max_linear_velocity": null,
+      "max_angular_velocity": null,
+      "max_depenetration_velocity": null,
+      "max_contact_impulse": null,
+      "enable_gyroscopic_forces": null,
+      "retain_accelerations": null,
+      "solver_position_iteration_count": null,
+      "solver_velocity_iteration_count": null,
+      "sleep_threshold": null,
+      "stabilization_threshold": null
+     },
+     "collision_props": {
+      "collision_enabled": null,
+      "contact_offset": null,
+      "rest_offset": null,
+      "torsional_patch_radius": null,
+      "min_torsional_patch_radius": null
+     },
+     "activate_contact_sensors": false,
+     "visual_material_path": "material",
+     "visual_material": {
+      "func": "isaaclab.sim.spawners.materials.visual_materials:spawn_preview_surface",
+      "diffuse_color": [
+       0.15,
+       0.15,
+       0.17
+      ],
+      "emissive_color": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "opacity": 1.0
+     },
+     "physics_material_path": "material",
+     "physics_material": null,
+     "radius": 0.04,
+     "height": 0.6,
+     "axis": "Z"
+    },
+    "init_state": {
+     "pos": [
+      0.0,
+      0.0,
+      -1.2
+     ],
+     "rot": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "lin_vel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ang_vel": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "collision_group": 0,
+    "debug_vis": false
+   }
+  },
+  "events": null,
+  "observation_space": 7,
+  "num_observations": null,
+  "state_space": 0,
+  "num_states": null,
+  "observation_noise_model": null,
+  "action_space": 2,
+  "num_actions": null,
+  "action_noise_model": null,
+  "rerender_on_reset": false,
+  "num_rerenders_on_reset": 0,
+  "wait_for_textures": true,
+  "xr": null,
+  "log_dir": null,
+  "v_max": 0.22,
+  "w_max": 2.0,
+  "sensor": "lidar3d",
+  "lidar3d": {
+   "h_fov_deg": [
+    -14.0,
+    14.0
+   ],
+   "v_fov_deg": [
+    -7.0,
+    7.0
+   ],
+   "cols": 2,
+   "rows": 10,
+   "placement": "endpoints",
+   "ray_order": "row_major_top_left",
+   "ray_table": null,
+   "azimuths_deg": null,
+   "elevations_deg": null,
+   "grid_row": null,
+   "grid_col": null,
+   "mount_pos": [
+    0.0,
+    0.0,
+    0.4
+   ],
+   "mount_rpy_deg": [
+    0.0,
+    6.75,
+    0.0
+   ],
+   "range_max": 12.0,
+   "range_min": 0.0,
+   "noise_type": "gaussian",
+   "noise_sigma": 0.01,
+   "period_s": 0.25,
+   "include_floor": true
+  },
+  "lidar_period_s": 0.2,
+  "lidar_noise": true,
+  "goal_distance_norm": 7.0,
+  "goal_tolerance": 0.2,
+  "safety_margin": 0.05,
+  "rewards": {
+   "progress_scale": 10.0,
+   "proximity_scale": 1.0,
+   "proximity_clearance": 0.15,
+   "time_penalty_per_s": 0.1,
+   "goal_reward": 30.0,
+   "collision_penalty": 30.0,
+   "timeout_penalty": 0.0
+  },
+  "wall_height": 0.6,
+  "baffle_height": 0.6,
+  "obstacle_height": 0.5,
+  "scene_name": "sectioned_corridor",
+  "active_obstacles": [
+   1,
+   2
+  ],
+  "obstacle_presence_dr": false,
+  "obstacle_speed_dr": false,
+  "obstacle_y_dr": false,
+  "obstacle_radius_dr": false,
+  "start_pose_dr": true,
+  "bank_size": 1024,
+  "privileged_critic": false,
+  "obs_layout": "image",
+  "bank_seed": 0,
+  "bank_assignment": "random",
+  "offsets_from_bank": false,
+  "start_poses": null,
+  "goals": null,
+  "fast_path": [],
+  "layout": {
+   "section_lengths": [
+    2.4,
+    2.2,
+    2.4
+   ],
+   "family_probs": [
+    [
+     "zigzag",
+     1.0
+    ],
+    [
+     "diagonal",
+     0.0
+    ],
+    [
+     "triangle",
+     0.0
+    ],
+    [
+     "row",
+     0.0
+    ]
+   ],
+   "family_variants": [
+    [
+     "zigzag",
+     [
+      "base"
+     ]
+    ]
+   ],
+   "start_regions": [
+    [
+     "A",
+     0.4,
+     2.0,
+     -0.45,
+     0.45
+    ],
+    [
+     "B",
+     5.0,
+     6.6,
+     -0.45,
+     0.45
+    ],
+    [
+     "P",
+     2.4,
+     4.6,
+     -0.45,
+     0.45
+    ]
+   ],
+   "episode_categories": [
+    [
+     "A",
+     "A",
+     0.15,
+     10.0
+    ],
+    [
+     "B",
+     "B",
+     0.15,
+     10.0
+    ],
+    [
+     "A",
+     "B",
+     0.25,
+     10.0
+    ],
+    [
+     "B",
+     "A",
+     0.25,
+     10.0
+    ],
+    [
+     "P",
+     "A",
+     0.1,
+     30.0
+    ],
+    [
+     "P",
+     "B",
+     0.1,
+     30.0
+    ]
+   ],
+   "min_goal_distance_same_region": 1.0,
+   "start_min_clearance": 0.07,
+   "p_poles_first": 0.5,
+   "pole_jitter_bank": "Navigation/layouts/zigzag_jitter/zigzag_dx10_dy2.json",
+   "start_x": 0.4,
+   "start_y": [
+    -0.3,
+    0.3
+   ],
+   "start_yaw_noise_deg": 10.0,
+   "goal_x_from_end": 0.4,
+   "goal_y": [
+    -0.3,
+    0.3
+   ],
+   "episodes": [
+    [
+     "zigzag-base_poles_middle",
+     1.001641,
+     0.189436,
+     -0.517817,
+     1.891024,
+     -0.448669,
+     [
+      [
+       2.7009,
+       0.416663
+      ],
+      [
+       3.29715,
+       -0.171011
+      ],
+      [
+       3.72951,
+       0.082169
+      ],
+      [
+       4.24012,
+       -0.413469
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.415764,
+     0.42715,
+     -0.897692,
+     1.18198,
+     -0.427858,
+     [
+      [
+       2.62795,
+       0.37505
+      ],
+      [
+       3.31931,
+       -0.162978
+      ],
+      [
+       3.74883,
+       0.145103
+      ],
+      [
+       4.42422,
+       -0.453662
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.612949,
+     -0.079691,
+     -0.42831,
+     1.923927,
+     -0.449004,
+     [
+      [
+       2.75848,
+       0.454794
+      ],
+      [
+       3.16659,
+       -0.07
+      ],
+      [
+       3.80459,
+       0.13424
+      ],
+      [
+       4.41263,
+       -0.351644
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.775975,
+     0.225045,
+     -2.899117,
+     0.409427,
+     0.09421,
+     [
+      [
+       2.62971,
+       0.445436
+      ],
+      [
+       3.12751,
+       -0.039286
+      ],
+      [
+       3.80356,
+       0.022136
+      ],
+      [
+       4.29912,
+       -0.323547
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.121008,
+     -0.298131,
+     0.846262,
+     1.957226,
+     0.44263,
+     [
+      [
+       2.6879,
+       0.381631
+      ],
+      [
+       3.22196,
+       -0.045913
+      ],
+      [
+       3.85792,
+       0.086967
+      ],
+      [
+       4.28227,
+       -0.433809
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.651016,
+     0.137265,
+     -2.644477,
+     0.442165,
+     -0.422139,
+     [
+      [
+       2.70558,
+       0.348371
+      ],
+      [
+       3.18607,
+       -0.141611
+      ],
+      [
+       3.68412,
+       0.085311
+      ],
+      [
+       4.26977,
+       -0.419003
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.499839,
+     -0.269024,
+     2.462362,
+     0.550929,
+     0.414272,
+     [
+      [
+       2.67356,
+       0.363062
+      ],
+      [
+       3.21268,
+       -0.14062
+      ],
+      [
+       3.79698,
+       0.106428
+      ],
+      [
+       4.37893,
+       -0.436789
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.26153,
+     -0.207006,
+     2.616853,
+     0.465464,
+     0.405855,
+     [
+      [
+       2.72881,
+       0.399572
+      ],
+      [
+       3.2825,
+       -0.112705
+      ],
+      [
+       3.8176,
+       0.096409
+      ],
+      [
+       4.3278,
+       -0.378672
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.660168,
+     -0.438094,
+     2.926628,
+     0.602538,
+     -0.311638,
+     [
+      [
+       2.75774,
+       0.347775
+      ],
+      [
+       3.32059,
+       -0.021396
+      ],
+      [
+       3.68922,
+       0.170728
+      ],
+      [
+       4.25498,
+       -0.424095
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.457622,
+     -0.182761,
+     0.173396,
+     1.754907,
+     -0.107339,
+     [
+      [
+       2.68629,
+       0.383169
+      ],
+      [
+       3.27221,
+       -0.093493
+      ],
+      [
+       3.74899,
+       0.024784
+      ],
+      [
+       4.35279,
+       -0.350427
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.676607,
+     0.219656,
+     -3.094657,
+     0.573942,
+     0.277998,
+     [
+      [
+       2.63398,
+       0.424525
+      ],
+      [
+       3.2593,
+       -0.105995
+      ],
+      [
+       3.68448,
+       0.130867
+      ],
+      [
+       4.36092,
+       -0.419429
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.782369,
+     0.205629,
+     -0.308758,
+     1.998442,
+     -0.088729,
+     [
+      [
+       2.61866,
+       0.419843
+      ],
+      [
+       3.24003,
+       -0.136597
+      ],
+      [
+       3.7179,
+       0.105736
+      ],
+      [
+       4.38361,
+       -0.346035
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.893281,
+     0.375894,
+     2.968193,
+     0.517995,
+     0.42908,
+     [
+      [
+       2.76617,
+       0.379085
+      ],
+      [
+       3.20582,
+       -0.04701
+      ],
+      [
+       3.70725,
+       0.108672
+      ],
+      [
+       4.35748,
+       -0.379958
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.719662,
+     0.399951,
+     0.101231,
+     1.953181,
+     0.443349,
+     [
+      [
+       2.63936,
+       0.370132
+      ],
+      [
+       3.19817,
+       -0.096976
+      ],
+      [
+       3.80647,
+       0.103033
+      ],
+      [
+       4.37437,
+       -0.367269
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.619425,
+     -0.132236,
+     2.510069,
+     0.751802,
+     0.424086,
+     [
+      [
+       2.60577,
+       0.355768
+      ],
+      [
+       3.22341,
+       -0.053399
+      ],
+      [
+       3.74176,
+       0.167833
+      ],
+      [
+       4.35076,
+       -0.455899
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.808524,
+     -0.096717,
+     -0.051883,
+     1.95211,
+     -0.085724,
+     [
+      [
+       2.57882,
+       0.413067
+      ],
+      [
+       3.12517,
+       -0.088824
+      ],
+      [
+       3.74971,
+       0.126847
+      ],
+      [
+       4.30068,
+       -0.405751
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.849209,
+     -0.070902,
+     2.699025,
+     0.551832,
+     0.387625,
+     [
+      [
+       2.66372,
+       0.380076
+      ],
+      [
+       3.12624,
+       -0.062431
+      ],
+      [
+       3.74764,
+       0.027195
+      ],
+      [
+       4.3277,
+       -0.385769
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.48974,
+     -0.280573,
+     2.753135,
+     0.556619,
+     0.272207,
+     [
+      [
+       2.6907,
+       0.381186
+      ],
+      [
+       3.28595,
+       -0.092294
+      ],
+      [
+       3.80812,
+       0.081751
+      ],
+      [
+       4.39064,
+       -0.399808
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.340814,
+     -0.350019,
+     2.204292,
+     0.659821,
+     0.388599,
+     [
+      [
+       2.74757,
+       0.327867
+      ],
+      [
+       3.14376,
+       -0.124824
+      ],
+      [
+       3.75743,
+       0.069367
+      ],
+      [
+       4.4143,
+       -0.310988
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.735881,
+     0.129179,
+     -2.973216,
+     0.469282,
+     -0.196332,
+     [
+      [
+       2.68806,
+       0.453908
+      ],
+      [
+       3.18438,
+       -0.09351
+      ],
+      [
+       3.67739,
+       0.163354
+      ],
+      [
+       4.32193,
+       -0.386862
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.798702,
+     0.071741,
+     0.249906,
+     1.934935,
+     0.254593,
+     [
+      [
+       2.69111,
+       0.394916
+      ],
+      [
+       3.22714,
+       -0.039608
+      ],
+      [
+       3.73337,
+       0.062145
+      ],
+      [
+       4.30335,
+       -0.357613
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.847092,
+     -0.432333,
+     2.569988,
+     0.56984,
+     0.325108,
+     [
+      [
+       2.73661,
+       0.364056
+      ],
+      [
+       3.22476,
+       -0.105939
+      ],
+      [
+       3.78525,
+       0.161509
+      ],
+      [
+       4.23059,
+       -0.352894
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.42816,
+     0.083084,
+     2.667997,
+     0.434912,
+     0.396336,
+     [
+      [
+       2.76916,
+       0.328715
+      ],
+      [
+       3.23084,
+       -0.151637
+      ],
+      [
+       3.75573,
+       0.090331
+      ],
+      [
+       4.23264,
+       -0.348077
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.547326,
+     -0.324693,
+     2.590323,
+     0.548815,
+     0.108486,
+     [
+      [
+       2.67222,
+       0.43095
+      ],
+      [
+       3.1981,
+       -0.172037
+      ],
+      [
+       3.84581,
+       0.164635
+      ],
+      [
+       4.34373,
+       -0.45822
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.28656,
+     0.213863,
+     -2.673957,
+     0.472752,
+     -0.393977,
+     [
+      [
+       2.67014,
+       0.349166
+      ],
+      [
+       3.15875,
+       -0.087239
+      ],
+      [
+       3.83483,
+       0.149583
+      ],
+      [
+       4.26846,
+       -0.345021
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.608249,
+     -0.076776,
+     0.215619,
+     1.620664,
+     0.224402,
+     [
+      [
+       2.65516,
+       0.328988
+      ],
+      [
+       3.23626,
+       -0.167211
+      ],
+      [
+       3.81754,
+       0.112046
+      ],
+      [
+       4.35869,
+       -0.423791
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.239947,
+     0.345152,
+     -2.407409,
+     0.562131,
+     -0.416759,
+     [
+      [
+       2.61172,
+       0.372384
+      ],
+      [
+       3.3224,
+       -0.022377
+      ],
+      [
+       3.8109,
+       0.088051
+      ],
+      [
+       4.30811,
+       -0.396516
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.568959,
+     0.146821,
+     0.004128,
+     1.824743,
+     0.044252,
+     [
+      [
+       2.74326,
+       0.436427
+      ],
+      [
+       3.24238,
+       -0.133503
+      ],
+      [
+       3.78003,
+       0.144052
+      ],
+      [
+       4.37509,
+       -0.355828
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.654007,
+     -0.345849,
+     2.926126,
+     0.487957,
+     -0.076032,
+     [
+      [
+       2.65356,
+       0.39918
+      ],
+      [
+       3.17271,
+       -0.136591
+      ],
+      [
+       3.75766,
+       0.052534
+      ],
+      [
+       4.39655,
+       -0.423362
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.406623,
+     -0.15427,
+     0.050646,
+     1.733414,
+     -0.271925,
+     [
+      [
+       2.65059,
+       0.31168
+      ],
+      [
+       3.17186,
+       -0.110509
+      ],
+      [
+       3.77721,
+       0.043568
+      ],
+      [
+       4.41202,
+       -0.378721
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.060506,
+     -0.309394,
+     2.370193,
+     5.297654,
+     0.394141,
+     [
+      [
+       2.73942,
+       0.435409
+      ],
+      [
+       3.30826,
+       -0.038986
+      ],
+      [
+       3.83779,
+       0.035923
+      ],
+      [
+       4.24372,
+       -0.37001
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.172942,
+     0.222692,
+     0.019472,
+     6.214499,
+     0.414756,
+     [
+      [
+       2.68699,
+       0.377986
+      ],
+      [
+       3.19059,
+       -0.072251
+      ],
+      [
+       3.81298,
+       0.091542
+      ],
+      [
+       4.23344,
+       -0.398669
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.470458,
+     -0.230494,
+     0.47916,
+     6.597282,
+     0.369991,
+     [
+      [
+       2.65907,
+       0.408404
+      ],
+      [
+       3.16797,
+       -0.173096
+      ],
+      [
+       3.73229,
+       0.105315
+      ],
+      [
+       4.40388,
+       -0.388589
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.385943,
+     -0.091019,
+     0.197961,
+     6.386709,
+     0.285339,
+     [
+      [
+       2.65781,
+       0.401352
+      ],
+      [
+       3.29216,
+       -0.06941
+      ],
+      [
+       3.75556,
+       0.10926
+      ],
+      [
+       4.26762,
+       -0.447443
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.242015,
+     0.248193,
+     -2.672522,
+     5.31103,
+     -0.2369,
+     [
+      [
+       2.70217,
+       0.318847
+      ],
+      [
+       3.18092,
+       -0.10208
+      ],
+      [
+       3.70424,
+       0.136997
+      ],
+      [
+       4.39714,
+       -0.414911
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.128578,
+     0.238935,
+     -0.120475,
+     6.351182,
+     0.263333,
+     [
+      [
+       2.62514,
+       0.364109
+      ],
+      [
+       3.1985,
+       -0.075955
+      ],
+      [
+       3.7382,
+       0.056524
+      ],
+      [
+       4.31232,
+       -0.35491
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.287311,
+     0.049521,
+     -0.333091,
+     6.303789,
+     -0.276369,
+     [
+      [
+       2.77283,
+       0.468918
+      ],
+      [
+       3.17455,
+       -0.104276
+      ],
+      [
+       3.76837,
+       0.041007
+      ],
+      [
+       4.2342,
+       -0.402954
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.221811,
+     0.180141,
+     3.08733,
+     5.216232,
+     0.092451,
+     [
+      [
+       2.60767,
+       0.418007
+      ],
+      [
+       3.18003,
+       -0.136405
+      ],
+      [
+       3.71972,
+       0.11533
+      ],
+      [
+       4.35842,
+       -0.319965
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.321576,
+     0.028273,
+     -2.767979,
+     5.086581,
+     -0.411118,
+     [
+      [
+       2.61265,
+       0.433888
+      ],
+      [
+       3.2018,
+       -0.026112
+      ],
+      [
+       3.70111,
+       0.093106
+      ],
+      [
+       4.36288,
+       -0.455968
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.364489,
+     -0.314797,
+     0.44293,
+     6.301985,
+     0.252674,
+     [
+      [
+       2.65007,
+       0.373028
+      ],
+      [
+       3.24333,
+       -0.126814
+      ],
+      [
+       3.83362,
+       0.076463
+      ],
+      [
+       4.42492,
+       -0.441339
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.035339,
+     0.285144,
+     -2.558922,
+     5.000371,
+     -0.229682,
+     [
+      [
+       2.58002,
+       0.365779
+      ],
+      [
+       3.31904,
+       -0.152859
+      ],
+      [
+       3.8696,
+       0.122437
+      ],
+      [
+       4.37197,
+       -0.434274
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.433164,
+     0.005665,
+     2.89639,
+     5.114315,
+     0.160354,
+     [
+      [
+       2.60668,
+       0.399212
+      ],
+      [
+       3.22783,
+       -0.066848
+      ],
+      [
+       3.80431,
+       0.173317
+      ],
+      [
+       4.2619,
+       -0.347543
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.807513,
+     0.251835,
+     -0.929778,
+     6.536675,
+     -0.448809,
+     [
+      [
+       2.74491,
+       0.388295
+      ],
+      [
+       3.14448,
+       -0.045861
+      ],
+      [
+       3.68147,
+       0.096144
+      ],
+      [
+       4.23702,
+       -0.356134
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.656688,
+     -0.007258,
+     -0.371202,
+     6.59894,
+     -0.438803,
+     [
+      [
+       2.65645,
+       0.398219
+      ],
+      [
+       3.2466,
+       -0.093594
+      ],
+      [
+       3.76916,
+       0.11961
+      ],
+      [
+       4.35949,
+       -0.406712
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.905478,
+     -0.069948,
+     2.826391,
+     5.000528,
+     0.363636,
+     [
+      [
+       2.712,
+       0.377981
+      ],
+      [
+       3.27167,
+       -0.035342
+      ],
+      [
+       3.86419,
+       0.045943
+      ],
+      [
+       4.3922,
+       -0.312619
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.070623,
+     -0.428013,
+     0.891462,
+     5.609993,
+     0.437425,
+     [
+      [
+       2.76664,
+       0.46455
+      ],
+      [
+       3.28758,
+       -0.02847
+      ],
+      [
+       3.70176,
+       0.072753
+      ],
+      [
+       4.3502,
+       -0.404479
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.808534,
+     0.242548,
+     -0.698815,
+     6.599825,
+     -0.385775,
+     [
+      [
+       2.68477,
+       0.337741
+      ],
+      [
+       3.14104,
+       -0.099322
+      ],
+      [
+       3.8373,
+       0.077764
+      ],
+      [
+       4.22541,
+       -0.396612
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.454216,
+     0.022487,
+     0.077205,
+     6.538103,
+     -0.050916,
+     [
+      [
+       2.66447,
+       0.349672
+      ],
+      [
+       3.30966,
+       -0.09495
+      ],
+      [
+       3.71802,
+       0.099874
+      ],
+      [
+       4.39224,
+       -0.44007
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.887989,
+     0.294476,
+     -2.544261,
+     5.090233,
+     -0.316781,
+     [
+      [
+       2.64045,
+       0.338843
+      ],
+      [
+       3.13998,
+       -0.058193
+      ],
+      [
+       3.7824,
+       0.1041
+      ],
+      [
+       4.37693,
+       -0.331857
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.232389,
+     -0.280199,
+     2.589075,
+     5.257106,
+     0.416136,
+     [
+      [
+       2.58234,
+       0.469804
+      ],
+      [
+       3.28599,
+       -0.069601
+      ],
+      [
+       3.77379,
+       0.092788
+      ],
+      [
+       4.38006,
+       -0.396152
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.148527,
+     -0.052787,
+     3.082933,
+     5.006073,
+     0.199725,
+     [
+      [
+       2.76736,
+       0.4204
+      ],
+      [
+       3.19962,
+       -0.042877
+      ],
+      [
+       3.76366,
+       0.162666
+      ],
+      [
+       4.2662,
+       -0.312331
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.922346,
+     0.307601,
+     -2.447313,
+     5.076692,
+     -0.356951,
+     [
+      [
+       2.67106,
+       0.352794
+      ],
+      [
+       3.32163,
+       -0.146807
+      ],
+      [
+       3.85403,
+       0.042884
+      ],
+      [
+       4.34395,
+       -0.317088
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.268522,
+     0.021064,
+     -0.452574,
+     6.447985,
+     -0.36788,
+     [
+      [
+       2.70926,
+       0.388602
+      ],
+      [
+       3.29558,
+       -0.098779
+      ],
+      [
+       3.7481,
+       0.067422
+      ],
+      [
+       4.3635,
+       -0.398046
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.864082,
+     -0.421598,
+     1.121332,
+     6.425007,
+     0.412025,
+     [
+      [
+       2.63002,
+       0.324848
+      ],
+      [
+       3.15127,
+       -0.082987
+      ],
+      [
+       3.70397,
+       0.097351
+      ],
+      [
+       4.38549,
+       -0.444717
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.928699,
+     0.216906,
+     -2.429271,
+     5.133942,
+     -0.426045,
+     [
+      [
+       2.60378,
+       0.457809
+      ],
+      [
+       3.15646,
+       -0.125835
+      ],
+      [
+       3.70682,
+       0.129871
+      ],
+      [
+       4.25889,
+       -0.408117
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.34715,
+     0.353248,
+     -2.47105,
+     5.25728,
+     -0.310406,
+     [
+      [
+       2.57738,
+       0.372689
+      ],
+      [
+       3.31348,
+       -0.133471
+      ],
+      [
+       3.75961,
+       0.17259
+      ],
+      [
+       4.33284,
+       -0.413856
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.374973,
+     0.06412,
+     0.29217,
+     6.555686,
+     0.449611,
+     [
+      [
+       2.60155,
+       0.398312
+      ],
+      [
+       3.19066,
+       -0.115509
+      ],
+      [
+       3.69498,
+       0.162928
+      ],
+      [
+       4.2966,
+       -0.435032
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.549526,
+     -0.353198,
+     2.748572,
+     5.335895,
+     0.005559,
+     [
+      [
+       2.70217,
+       0.464635
+      ],
+      [
+       3.18092,
+       -0.087186
+      ],
+      [
+       3.70424,
+       0.075236
+      ],
+      [
+       4.39714,
+       -0.327568
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.292739,
+     -0.332947,
+     0.431799,
+     6.260064,
+     0.218183,
+     [
+      [
+       2.76556,
+       0.360467
+      ],
+      [
+       3.31216,
+       -0.10603
+      ],
+      [
+       3.79389,
+       0.029523
+      ],
+      [
+       4.41748,
+       -0.330711
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.240679,
+     -0.117775,
+     0.201302,
+     6.263634,
+     -0.074566,
+     [
+      [
+       2.73948,
+       0.385794
+      ],
+      [
+       3.2864,
+       -0.138993
+      ],
+      [
+       3.81463,
+       0.043998
+      ],
+      [
+       4.3074,
+       -0.446028
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.498452,
+     -0.078641,
+     0.165384,
+     5.216782,
+     0.112348,
+     [
+      [
+       2.58783,
+       0.442214
+      ],
+      [
+       3.31478,
+       -0.029428
+      ],
+      [
+       3.75996,
+       0.124033
+      ],
+      [
+       4.32731,
+       -0.349093
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.507009,
+     -0.432165,
+     0.060544,
+     5.235198,
+     -0.193366,
+     [
+      [
+       2.66555,
+       0.388091
+      ],
+      [
+       3.13836,
+       -0.113312
+      ],
+      [
+       3.80907,
+       0.051302
+      ],
+      [
+       4.35687,
+       -0.404818
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.590445,
+     0.042929,
+     -0.206788,
+     5.28408,
+     -0.328948,
+     [
+      [
+       2.74722,
+       0.406978
+      ],
+      [
+       3.271,
+       -0.179498
+      ],
+      [
+       3.81388,
+       0.021103
+      ],
+      [
+       4.32317,
+       -0.358819
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.413114,
+     -0.409408,
+     0.07425,
+     5.589368,
+     -0.268066,
+     [
+      [
+       2.62231,
+       0.311119
+      ],
+      [
+       3.31643,
+       -0.15097
+      ],
+      [
+       3.84438,
+       0.091852
+      ],
+      [
+       4.24301,
+       -0.350212
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.368291,
+     -0.248877,
+     -0.190386,
+     5.1568,
+     -0.419277,
+     [
+      [
+       2.66868,
+       0.454974
+      ],
+      [
+       3.27274,
+       -0.135482
+      ],
+      [
+       3.72647,
+       0.020964
+      ],
+      [
+       4.34141,
+       -0.442184
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.830327,
+     0.00389,
+     -0.083065,
+     5.930507,
+     0.107478,
+     [
+      [
+       2.57947,
+       0.462065
+      ],
+      [
+       3.13455,
+       -0.040322
+      ],
+      [
+       3.79016,
+       0.140801
+      ],
+      [
+       4.35711,
+       -0.449682
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.117367,
+     0.209073,
+     0.076729,
+     5.40386,
+     0.274057,
+     [
+      [
+       2.60009,
+       0.345478
+      ],
+      [
+       3.19637,
+       -0.076858
+      ],
+      [
+       3.69882,
+       0.022511
+      ],
+      [
+       4.40264,
+       -0.392816
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.372918,
+     -0.123966,
+     -0.202708,
+     5.291002,
+     -0.303044,
+     [
+      [
+       2.66797,
+       0.389741
+      ],
+      [
+       3.32259,
+       -0.146003
+      ],
+      [
+       3.859,
+       0.178258
+      ],
+      [
+       4.41937,
+       -0.318282
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.719907,
+     -0.36427,
+     -0.151831,
+     6.483814,
+     -0.307115,
+     [
+      [
+       2.59354,
+       0.324777
+      ],
+      [
+       3.23546,
+       -0.099799
+      ],
+      [
+       3.68253,
+       0.141174
+      ],
+      [
+       4.41957,
+       -0.410903
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.765201,
+     -0.389625,
+     0.034502,
+     5.803934,
+     -0.192383,
+     [
+      [
+       2.61279,
+       0.311382
+      ],
+      [
+       3.22862,
+       -0.044176
+      ],
+      [
+       3.70145,
+       0.061646
+      ],
+      [
+       4.366,
+       -0.447982
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.156427,
+     -0.16704,
+     -0.100777,
+     5.322564,
+     -0.3944,
+     [
+      [
+       2.68725,
+       0.4491
+      ],
+      [
+       3.28061,
+       -0.06901
+      ],
+      [
+       3.77151,
+       0.048697
+      ],
+      [
+       4.4017,
+       -0.388087
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.291649,
+     -0.041997,
+     -0.019988,
+     6.263901,
+     0.146295,
+     [
+      [
+       2.66225,
+       0.391367
+      ],
+      [
+       3.21734,
+       -0.13198
+      ],
+      [
+       3.77644,
+       0.138021
+      ],
+      [
+       4.36132,
+       -0.441313
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.740399,
+     -0.092128,
+     -0.065256,
+     5.178359,
+     0.017862,
+     [
+      [
+       2.66006,
+       0.378354
+      ],
+      [
+       3.18143,
+       -0.141281
+      ],
+      [
+       3.73679,
+       0.156628
+      ],
+      [
+       4.30494,
+       -0.457797
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.845103,
+     -0.004911,
+     -0.168108,
+     5.252316,
+     -0.352506,
+     [
+      [
+       2.60008,
+       0.37938
+      ],
+      [
+       3.24481,
+       -0.057769
+      ],
+      [
+       3.76196,
+       0.073257
+      ],
+      [
+       4.30352,
+       -0.355906
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.395125,
+     0.185181,
+     -0.186666,
+     5.570154,
+     -0.100625,
+     [
+      [
+       2.66188,
+       0.369529
+      ],
+      [
+       3.31562,
+       -0.093638
+      ],
+      [
+       3.78646,
+       0.083072
+      ],
+      [
+       4.28829,
+       -0.32068
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.920454,
+     -0.106869,
+     0.089836,
+     6.537779,
+     -0.331215,
+     [
+      [
+       2.66327,
+       0.359121
+      ],
+      [
+       3.22113,
+       -0.125436
+      ],
+      [
+       3.79721,
+       0.171885
+      ],
+      [
+       4.323,
+       -0.312261
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.408084,
+     -0.242846,
+     0.076439,
+     5.132872,
+     0.198419,
+     [
+      [
+       2.61279,
+       0.37838
+      ],
+      [
+       3.22862,
+       -0.081366
+      ],
+      [
+       3.70145,
+       0.048891
+      ],
+      [
+       4.366,
+       -0.389233
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.914771,
+     0.393687,
+     -0.011433,
+     6.539715,
+     -0.439971,
+     [
+      [
+       2.74077,
+       0.320088
+      ],
+      [
+       3.19504,
+       -0.12023
+      ],
+      [
+       3.75641,
+       0.070252
+      ],
+      [
+       4.26965,
+       -0.402415
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.666188,
+     0.041729,
+     -0.174762,
+     5.048777,
+     -0.434643,
+     [
+      [
+       2.65711,
+       0.393864
+      ],
+      [
+       3.24225,
+       -0.15713
+      ],
+      [
+       3.79287,
+       0.053469
+      ],
+      [
+       4.37134,
+       -0.415517
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.567012,
+     -0.445404,
+     0.083127,
+     5.655708,
+     -0.142941,
+     [
+      [
+       2.63147,
+       0.37811
+      ],
+      [
+       3.15609,
+       -0.11232
+      ],
+      [
+       3.7126,
+       0.08947
+      ],
+      [
+       4.28739,
+       -0.399284
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.55153,
+     0.18717,
+     -0.19875,
+     5.081096,
+     -0.387651,
+     [
+      [
+       2.69268,
+       0.386785
+      ],
+      [
+       3.26818,
+       -0.092138
+      ],
+      [
+       3.86819,
+       0.083151
+      ],
+      [
+       4.26705,
+       -0.359404
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.771765,
+     0.23971,
+     -0.214398,
+     5.17381,
+     -0.325057,
+     [
+      [
+       2.6167,
+       0.393829
+      ],
+      [
+       3.1426,
+       -0.117407
+      ],
+      [
+       3.84769,
+       0.164966
+      ],
+      [
+       4.30933,
+       -0.455288
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.351889,
+     0.287324,
+     -0.14358,
+     5.3301,
+     0.100464,
+     [
+      [
+       2.76016,
+       0.337692
+      ],
+      [
+       3.23044,
+       -0.082205
+      ],
+      [
+       3.73753,
+       0.028485
+      ],
+      [
+       4.36052,
+       -0.350828
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.878791,
+     -0.286558,
+     0.338029,
+     5.226887,
+     0.266214,
+     [
+      [
+       2.67851,
+       0.459836
+      ],
+      [
+       3.15668,
+       -0.038135
+      ],
+      [
+       3.76606,
+       0.076355
+      ],
+      [
+       4.3226,
+       -0.461959
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.752556,
+     -0.413425,
+     0.22902,
+     5.302416,
+     0.048036,
+     [
+      [
+       2.6876,
+       0.32817
+      ],
+      [
+       3.14193,
+       -0.070777
+      ],
+      [
+       3.7935,
+       0.166171
+      ],
+      [
+       4.29635,
+       -0.355191
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.202479,
+     0.170057,
+     0.093792,
+     6.515083,
+     -0.244232,
+     [
+      [
+       2.69287,
+       0.420744
+      ],
+      [
+       3.13995,
+       -0.058163
+      ],
+      [
+       3.75837,
+       0.073461
+      ],
+      [
+       4.32576,
+       -0.444023
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.065419,
+     0.214857,
+     0.088613,
+     6.173138,
+     0.197788,
+     [
+      [
+       2.57708,
+       0.438324
+      ],
+      [
+       3.3152,
+       -0.168354
+      ],
+      [
+       3.73867,
+       0.088413
+      ],
+      [
+       4.26719,
+       -0.377758
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     0.915223,
+     -0.023508,
+     0.190986,
+     5.470668,
+     0.436535,
+     [
+      [
+       2.65711,
+       0.438384
+      ],
+      [
+       3.24225,
+       -0.161153
+      ],
+      [
+       3.79287,
+       0.097622
+      ],
+      [
+       4.37134,
+       -0.375344
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.539642,
+     0.065544,
+     -0.099251,
+     6.481872,
+     -0.104065,
+     [
+      [
+       2.72206,
+       0.312071
+      ],
+      [
+       3.20771,
+       -0.120298
+      ],
+      [
+       3.7511,
+       0.077871
+      ],
+      [
+       4.29951,
+       -0.312742
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     1.921697,
+     0.101336,
+     -0.153217,
+     6.500443,
+     -0.306393,
+     [
+      [
+       2.72779,
+       0.352717
+      ],
+      [
+       3.29551,
+       -0.0292
+      ],
+      [
+       3.73239,
+       0.088435
+      ],
+      [
+       4.36571,
+       -0.429217
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.259593,
+     0.354374,
+     3.10792,
+     0.428507,
+     0.199889,
+     [
+      [
+       2.62704,
+       0.380258
+      ],
+      [
+       3.19375,
+       -0.162905
+      ],
+      [
+       3.7447,
+       0.108823
+      ],
+      [
+       4.34203,
+       -0.348123
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.877806,
+     0.146474,
+     -2.972743,
+     1.202276,
+     0.086123,
+     [
+      [
+       2.61921,
+       0.430592
+      ],
+      [
+       3.2838,
+       -0.025617
+      ],
+      [
+       3.85489,
+       0.06049
+      ],
+      [
+       4.22915,
+       -0.386723
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.583179,
+     0.352685,
+     3.132236,
+     1.543863,
+     -0.233944,
+     [
+      [
+       2.67591,
+       0.423479
+      ],
+      [
+       3.15446,
+       -0.096419
+      ],
+      [
+       3.78573,
+       0.102737
+      ],
+      [
+       4.34159,
+       -0.38188
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.280361,
+     -0.245067,
+     3.041065,
+     0.605925,
+     0.201558,
+     [
+      [
+       2.68168,
+       0.459937
+      ],
+      [
+       3.16036,
+       -0.043705
+      ],
+      [
+       3.86017,
+       0.128119
+      ],
+      [
+       4.42391,
+       -0.346993
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.22662,
+     -0.313961,
+     -3.111448,
+     1.77608,
+     -0.196363,
+     [
+      [
+       2.60892,
+       0.351003
+      ],
+      [
+       3.29429,
+       -0.072954
+      ],
+      [
+       3.75317,
+       0.025747
+      ],
+      [
+       4.39146,
+       -0.420916
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.080877,
+     -0.132027,
+     -3.09296,
+     0.834889,
+     0.049879,
+     [
+      [
+       2.58344,
+       0.43555
+      ],
+      [
+       3.29826,
+       -0.140945
+      ],
+      [
+       3.75114,
+       0.132246
+      ],
+      [
+       4.23405,
+       -0.310986
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.849109,
+     0.397074,
+     -3.078659,
+     1.990003,
+     0.012671,
+     [
+      [
+       2.68413,
+       0.37427
+      ],
+      [
+       3.22102,
+       -0.139699
+      ],
+      [
+       3.80388,
+       0.096553
+      ],
+      [
+       4.29494,
+       -0.368585
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.087108,
+     0.031075,
+     3.140262,
+     0.589353,
+     0.40884,
+     [
+      [
+       2.74748,
+       0.350012
+      ],
+      [
+       3.27391,
+       -0.042595
+      ],
+      [
+       3.85837,
+       0.072628
+      ],
+      [
+       4.25737,
+       -0.467163
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.37189,
+     -0.25225,
+     -3.061993,
+     0.831714,
+     -0.161104,
+     [
+      [
+       2.75474,
+       0.321332
+      ],
+      [
+       3.14358,
+       -0.172401
+      ],
+      [
+       3.85826,
+       0.133059
+      ],
+      [
+       4.34587,
+       -0.4257
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.993085,
+     -0.423236,
+     3.059422,
+     1.81593,
+     -0.071172,
+     [
+      [
+       2.72183,
+       0.371606
+      ],
+      [
+       3.27709,
+       -0.132951
+      ],
+      [
+       3.80395,
+       0.12287
+      ],
+      [
+       4.38645,
+       -0.445086
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.422903,
+     0.392758,
+     -2.829512,
+     0.8994,
+     -0.348961,
+     [
+      [
+       2.75973,
+       0.365922
+      ],
+      [
+       3.22846,
+       -0.081542
+      ],
+      [
+       3.85463,
+       0.07282
+      ],
+      [
+       4.22939,
+       -0.38977
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.166955,
+     -0.355318,
+     3.105529,
+     1.431069,
+     0.178796,
+     [
+      [
+       2.63138,
+       0.381647
+      ],
+      [
+       3.16577,
+       -0.041957
+      ],
+      [
+       3.67563,
+       0.164933
+      ],
+      [
+       4.27659,
+       -0.408811
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.427982,
+     0.320343,
+     -3.0269,
+     1.157441,
+     0.102336,
+     [
+      [
+       2.77283,
+       0.417676
+      ],
+      [
+       3.17455,
+       -0.038384
+      ],
+      [
+       3.76837,
+       0.108808
+      ],
+      [
+       4.2342,
+       -0.386006
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.436417,
+     0.363818,
+     3.036863,
+     0.573908,
+     0.06424,
+     [
+      [
+       2.7196,
+       0.439823
+      ],
+      [
+       3.21626,
+       -0.108913
+      ],
+      [
+       3.87049,
+       0.119395
+      ],
+      [
+       4.37799,
+       -0.430957
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.435332,
+     -0.033445,
+     3.000747,
+     1.520548,
+     -0.078435,
+     [
+      [
+       2.75216,
+       0.36749
+      ],
+      [
+       3.20192,
+       -0.051132
+      ],
+      [
+       3.77243,
+       0.172238
+      ],
+      [
+       4.27876,
+       -0.363154
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.49279,
+     -0.330388,
+     2.911161,
+     1.802774,
+     0.047738,
+     [
+      [
+       2.74014,
+       0.399298
+      ],
+      [
+       3.30664,
+       -0.1039
+      ],
+      [
+       3.8082,
+       0.056946
+      ],
+      [
+       4.29565,
+       -0.312131
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.056976,
+     -0.135123,
+     2.895858,
+     1.264502,
+     0.440809,
+     [
+      [
+       2.62992,
+       0.330879
+      ],
+      [
+       3.28682,
+       -0.13639
+      ],
+      [
+       3.85401,
+       0.049121
+      ],
+      [
+       4.31891,
+       -0.456925
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.001076,
+     0.348899,
+     3.109943,
+     1.866099,
+     0.07606,
+     [
+      [
+       2.65998,
+       0.464386
+      ],
+      [
+       3.18179,
+       -0.063901
+      ],
+      [
+       3.80487,
+       0.174179
+      ],
+      [
+       4.35972,
+       -0.449817
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.526736,
+     0.204732,
+     3.10672,
+     1.678902,
+     0.446303,
+     [
+      [
+       2.71451,
+       0.365335
+      ],
+      [
+       3.16951,
+       -0.06539
+      ],
+      [
+       3.7838,
+       0.031289
+      ],
+      [
+       4.35713,
+       -0.394403
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.391096,
+     0.390173,
+     -3.018547,
+     1.149487,
+     0.414948,
+     [
+      [
+       2.75056,
+       0.452891
+      ],
+      [
+       3.29623,
+       -0.041952
+      ],
+      [
+       3.74627,
+       0.163734
+      ],
+      [
+       4.26519,
+       -0.464706
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.076577,
+     0.360043,
+     -2.972126,
+     1.720831,
+     -0.053794,
+     [
+      [
+       2.59335,
+       0.311944
+      ],
+      [
+       3.22284,
+       -0.041917
+      ],
+      [
+       3.87302,
+       0.095388
+      ],
+      [
+       4.29968,
+       -0.310049
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.079337,
+     -0.207102,
+     3.046319,
+     0.497483,
+     -0.414726,
+     [
+      [
+       2.75761,
+       0.457165
+      ],
+      [
+       3.30107,
+       -0.125102
+      ],
+      [
+       3.79609,
+       0.165719
+      ],
+      [
+       4.24125,
+       -0.368044
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.763843,
+     -0.280279,
+     2.968607,
+     1.694257,
+     0.421147,
+     [
+      [
+       2.68467,
+       0.432188
+      ],
+      [
+       3.26445,
+       -0.17971
+      ],
+      [
+       3.75244,
+       0.054788
+      ],
+      [
+       4.22702,
+       -0.338467
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.985291,
+     -0.019527,
+     -3.087995,
+     1.583376,
+     0.072762,
+     [
+      [
+       2.65685,
+       0.392417
+      ],
+      [
+       3.16335,
+       -0.021431
+      ],
+      [
+       3.76731,
+       0.152439
+      ],
+      [
+       4.36363,
+       -0.359793
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.249712,
+     0.378103,
+     2.979867,
+     1.83229,
+     0.423243,
+     [
+      [
+       2.60544,
+       0.453223
+      ],
+      [
+       3.224,
+       -0.044314
+      ],
+      [
+       3.82137,
+       0.090844
+      ],
+      [
+       4.32531,
+       -0.459902
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.768474,
+     0.069836,
+     -3.026052,
+     1.598246,
+     -0.364919,
+     [
+      [
+       2.60702,
+       0.394431
+      ],
+      [
+       3.20728,
+       -0.028078
+      ],
+      [
+       3.83526,
+       0.111862
+      ],
+      [
+       4.23107,
+       -0.420332
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.336956,
+     -0.26405,
+     2.896145,
+     0.614836,
+     0.191719,
+     [
+      [
+       2.71176,
+       0.339145
+      ],
+      [
+       3.26452,
+       -0.096993
+      ],
+      [
+       3.77261,
+       0.054793
+      ],
+      [
+       4.30984,
+       -0.433401
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.192588,
+     -0.383169,
+     -3.053053,
+     0.753881,
+     -0.255989,
+     [
+      [
+       2.67767,
+       0.375529
+      ],
+      [
+       3.23266,
+       -0.044832
+      ],
+      [
+       3.76657,
+       0.106511
+      ],
+      [
+       4.38247,
+       -0.401182
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     5.448469,
+     0.14784,
+     -3.127326,
+     1.285183,
+     0.442176,
+     [
+      [
+       2.61692,
+       0.41574
+      ],
+      [
+       3.18713,
+       -0.142663
+      ],
+      [
+       3.68392,
+       0.058572
+      ],
+      [
+       4.24583,
+       -0.447014
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     6.57658,
+     0.156355,
+     -3.050974,
+     0.640681,
+     0.240704,
+     [
+      [
+       2.64301,
+       0.41464
+      ],
+      [
+       3.13852,
+       -0.058559
+      ],
+      [
+       3.68536,
+       0.164952
+      ],
+      [
+       4.38658,
+       -0.315929
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.322583,
+     0.031091,
+     -2.751728,
+     0.6961,
+     -0.30075,
+     [
+      [
+       2.71789,
+       0.435523
+      ],
+      [
+       3.27623,
+       -0.130189
+      ],
+      [
+       3.85145,
+       0.067921
+      ],
+      [
+       4.31985,
+       -0.431684
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.638127,
+     0.022468,
+     -2.866645,
+     1.00239,
+     0.16686,
+     [
+      [
+       2.62489,
+       0.380333
+      ],
+      [
+       3.181,
+       -0.026886
+      ],
+      [
+       3.71914,
+       0.137556
+      ],
+      [
+       4.33833,
+       -0.351446
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.484169,
+     -0.337648,
+     2.487162,
+     0.531899,
+     0.056199,
+     [
+      [
+       2.6419,
+       0.435201
+      ],
+      [
+       3.3247,
+       -0.11746
+      ],
+      [
+       3.82593,
+       0.120381
+      ],
+      [
+       4.2378,
+       -0.424264
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.867806,
+     -0.188117,
+     2.706434,
+     1.440531,
+     0.414703,
+     [
+      [
+       2.67337,
+       0.36824
+      ],
+      [
+       3.15189,
+       -0.106463
+      ],
+      [
+       3.69082,
+       0.030382
+      ],
+      [
+       4.27308,
+       -0.407302
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.940934,
+     -0.221469,
+     2.932312,
+     0.75823,
+     -0.304458,
+     [
+      [
+       2.58291,
+       0.329759
+      ],
+      [
+       3.30494,
+       -0.149831
+      ],
+      [
+       3.71122,
+       0.080125
+      ],
+      [
+       4.31509,
+       -0.416193
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.203302,
+     0.273634,
+     -2.463871,
+     1.434227,
+     -0.350315,
+     [
+      [
+       2.70906,
+       0.423922
+      ],
+      [
+       3.29871,
+       -0.17621
+      ],
+      [
+       3.76536,
+       0.103075
+      ],
+      [
+       4.34375,
+       -0.466393
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.52255,
+     -0.253807,
+     2.630997,
+     0.938794,
+     -0.192782,
+     [
+      [
+       2.60469,
+       0.388814
+      ],
+      [
+       3.14507,
+       -0.041575
+      ],
+      [
+       3.87063,
+       0.066817
+      ],
+      [
+       4.33799,
+       -0.342561
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.562447,
+     -0.264282,
+     2.881811,
+     1.325137,
+     -0.084747,
+     [
+      [
+       2.62151,
+       0.33392
+      ],
+      [
+       3.12809,
+       -0.121395
+      ],
+      [
+       3.84165,
+       0.101957
+      ],
+      [
+       4.30229,
+       -0.405528
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.151852,
+     0.239995,
+     2.896976,
+     1.684107,
+     0.235236,
+     [
+      [
+       2.58558,
+       0.312945
+      ],
+      [
+       3.31295,
+       -0.148905
+      ],
+      [
+       3.71889,
+       0.163511
+      ],
+      [
+       4.29426,
+       -0.315326
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.434615,
+     0.046446,
+     2.994317,
+     0.712216,
+     -0.284758,
+     [
+      [
+       2.66555,
+       0.388307
+      ],
+      [
+       3.13836,
+       -0.035942
+      ],
+      [
+       3.80907,
+       0.144204
+      ],
+      [
+       4.35687,
+       -0.456951
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.429106,
+     -0.007303,
+     -3.061954,
+     1.647138,
+     -0.426016,
+     [
+      [
+       2.76106,
+       0.333519
+      ],
+      [
+       3.28087,
+       -0.142702
+      ],
+      [
+       3.71508,
+       0.058166
+      ],
+      [
+       4.29954,
+       -0.374498
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.724206,
+     0.079624,
+     -2.688585,
+     0.943577,
+     -0.364195,
+     [
+      [
+       2.60673,
+       0.393108
+      ],
+      [
+       3.28451,
+       -0.143368
+      ],
+      [
+       3.67581,
+       0.097874
+      ],
+      [
+       4.31914,
+       -0.369355
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.347085,
+     0.363076,
+     -3.133362,
+     0.973509,
+     -0.075077,
+     [
+      [
+       2.66549,
+       0.46262
+      ],
+      [
+       3.31202,
+       -0.120333
+      ],
+      [
+       3.82681,
+       0.029833
+      ],
+      [
+       4.4101,
+       -0.35644
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.937519,
+     0.392903,
+     -2.977742,
+     0.533656,
+     -0.283366,
+     [
+      [
+       2.6612,
+       0.356525
+      ],
+      [
+       3.20009,
+       -0.0761
+      ],
+      [
+       3.76294,
+       0.05959
+      ],
+      [
+       4.32055,
+       -0.328563
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.138385,
+     0.384461,
+     -2.680459,
+     0.825614,
+     -0.439234,
+     [
+      [
+       2.66386,
+       0.367494
+      ],
+      [
+       3.16143,
+       -0.077742
+      ],
+      [
+       3.71949,
+       0.058828
+      ],
+      [
+       4.24356,
+       -0.450335
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.654315,
+     0.059242,
+     -2.707023,
+     0.465171,
+     -0.307189,
+     [
+      [
+       2.71619,
+       0.46642
+      ],
+      [
+       3.14888,
+       -0.022443
+      ],
+      [
+       3.86655,
+       0.082731
+      ],
+      [
+       4.33869,
+       -0.389455
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.737588,
+     -0.26349,
+     -3.041359,
+     0.470639,
+     0.161166,
+     [
+      [
+       2.67014,
+       0.354012
+      ],
+      [
+       3.15875,
+       -0.129946
+      ],
+      [
+       3.83483,
+       0.106069
+      ],
+      [
+       4.26846,
+       -0.374304
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.511157,
+     -0.348645,
+     -2.989465,
+     1.09072,
+     -0.41441,
+     [
+      [
+       2.58291,
+       0.372697
+      ],
+      [
+       3.30494,
+       -0.169518
+      ],
+      [
+       3.71122,
+       0.161493
+      ],
+      [
+       4.31509,
+       -0.449413
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.750976,
+     -0.134492,
+     -3.117511,
+     1.270785,
+     -0.093972,
+     [
+      [
+       2.60452,
+       0.381066
+      ],
+      [
+       3.27355,
+       -0.140877
+      ],
+      [
+       3.7327,
+       0.055142
+      ],
+      [
+       4.22847,
+       -0.466817
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.520821,
+     -0.365818,
+     3.1179,
+     0.991312,
+     0.300974,
+     [
+      [
+       2.72183,
+       0.332747
+      ],
+      [
+       3.27709,
+       -0.169864
+      ],
+      [
+       3.80395,
+       0.167949
+      ],
+      [
+       4.38645,
+       -0.36076
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.970613,
+     0.313822,
+     -3.014198,
+     1.075052,
+     0.139296,
+     [
+      [
+       2.57913,
+       0.325623
+      ],
+      [
+       3.13505,
+       -0.1101
+      ],
+      [
+       3.71314,
+       0.171773
+      ],
+      [
+       4.26709,
+       -0.381698
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.470608,
+     0.368369,
+     -2.46495,
+     0.652883,
+     -0.319092,
+     [
+      [
+       2.77178,
+       0.32794
+      ],
+      [
+       3.17393,
+       -0.12709
+      ],
+      [
+       3.69997,
+       0.12825
+      ],
+      [
+       4.28672,
+       -0.464539
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.081141,
+     0.116332,
+     -2.392535,
+     1.664751,
+     -0.333068,
+     [
+      [
+       2.58022,
+       0.369998
+      ],
+      [
+       3.32056,
+       -0.126168
+      ],
+      [
+       3.73873,
+       0.050081
+      ],
+      [
+       4.3998,
+       -0.326605
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.38559,
+     0.429503,
+     -2.929169,
+     1.543629,
+     -0.123812,
+     [
+      [
+       2.59679,
+       0.325442
+      ],
+      [
+       3.30422,
+       -0.048561
+      ],
+      [
+       3.86819,
+       0.020588
+      ],
+      [
+       4.25548,
+       -0.468786
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.563188,
+     0.19234,
+     3.060296,
+     1.365866,
+     -0.153139,
+     [
+      [
+       2.76579,
+       0.391166
+      ],
+      [
+       3.24802,
+       -0.124095
+      ],
+      [
+       3.79894,
+       0.125319
+      ],
+      [
+       4.33297,
+       -0.353297
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.191057,
+     0.411375,
+     3.017264,
+     0.843812,
+     -0.145284,
+     [
+      [
+       2.76314,
+       0.364546
+      ],
+      [
+       3.24623,
+       -0.078493
+      ],
+      [
+       3.84914,
+       0.043447
+      ],
+      [
+       4.31799,
+       -0.350347
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.59886,
+     0.27305,
+     3.07075,
+     1.680137,
+     0.01971,
+     [
+      [
+       2.75909,
+       0.366545
+      ],
+      [
+       3.28909,
+       -0.122839
+      ],
+      [
+       3.68625,
+       0.176881
+      ],
+      [
+       4.31178,
+       -0.415184
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.515109,
+     0.372679,
+     2.782087,
+     1.006704,
+     -0.152268,
+     [
+      [
+       2.72773,
+       0.344283
+      ],
+      [
+       3.29111,
+       -0.048954
+      ],
+      [
+       3.85431,
+       0.125496
+      ],
+      [
+       4.31005,
+       -0.375897
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.634779,
+     0.442384,
+     2.851106,
+     0.943383,
+     -0.054355,
+     [
+      [
+       2.66846,
+       0.445697
+      ],
+      [
+       3.19128,
+       -0.155285
+      ],
+      [
+       3.75633,
+       0.092197
+      ],
+      [
+       4.25389,
+       -0.418557
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.264867,
+     0.282176,
+     3.140247,
+     1.593462,
+     0.145897,
+     [
+      [
+       2.60726,
+       0.381466
+      ],
+      [
+       3.2154,
+       -0.173902
+      ],
+      [
+       3.69892,
+       0.137105
+      ],
+      [
+       4.4219,
+       -0.317244
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.53546,
+     0.438952,
+     -0.021807,
+     5.953454,
+     0.387712,
+     [
+      [
+       2.65468,
+       0.424872
+      ],
+      [
+       3.20814,
+       -0.170596
+      ],
+      [
+       3.74161,
+       0.024539
+      ],
+      [
+       4.27085,
+       -0.379068
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.485647,
+     0.033812,
+     0.185294,
+     6.441145,
+     -0.180968,
+     [
+      [
+       2.68544,
+       0.407436
+      ],
+      [
+       3.20654,
+       -0.139869
+      ],
+      [
+       3.7287,
+       0.13115
+      ],
+      [
+       4.34715,
+       -0.367667
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.535688,
+     0.29067,
+     0.399897,
+     6.467777,
+     0.371768,
+     [
+      [
+       2.59335,
+       0.410515
+      ],
+      [
+       3.22284,
+       -0.067778
+      ],
+      [
+       3.87302,
+       0.107819
+      ],
+      [
+       4.29968,
+       -0.454692
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.362007,
+     0.319588,
+     -0.186983,
+     5.441226,
+     -0.087016,
+     [
+      [
+       2.66156,
+       0.398072
+      ],
+      [
+       3.32421,
+       -0.056582
+      ],
+      [
+       3.78405,
+       0.076882
+      ],
+      [
+       4.3216,
+       -0.386053
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.688826,
+     -0.396106,
+     0.393116,
+     6.163158,
+     0.383012,
+     [
+      [
+       2.59679,
+       0.447785
+      ],
+      [
+       3.16277,
+       -0.168667
+      ],
+      [
+       3.74035,
+       0.154017
+      ],
+      [
+       4.4043,
+       -0.380733
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.654812,
+     -0.237987,
+     0.584382,
+     5.172715,
+     0.017208,
+     [
+      [
+       2.63973,
+       0.428699
+      ],
+      [
+       3.15232,
+       -0.03777
+      ],
+      [
+       3.85715,
+       0.065766
+      ],
+      [
+       4.29794,
+       -0.447113
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.470839,
+     0.17396,
+     0.132211,
+     5.888077,
+     -0.106332,
+     [
+      [
+       2.59121,
+       0.316364
+      ],
+      [
+       3.18534,
+       -0.038469
+      ],
+      [
+       3.77114,
+       0.087296
+      ],
+      [
+       4.37339,
+       -0.408671
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.504843,
+     0.004267,
+     0.411637,
+     6.557978,
+     0.023961,
+     [
+      [
+       2.7351,
+       0.418066
+      ],
+      [
+       3.27306,
+       -0.179835
+      ],
+      [
+       3.74149,
+       0.082409
+      ],
+      [
+       4.31775,
+       -0.411743
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.093835,
+     -0.392599,
+     0.5243,
+     6.237369,
+     -0.099161,
+     [
+      [
+       2.65114,
+       0.458852
+      ],
+      [
+       3.15264,
+       -0.10692
+      ],
+      [
+       3.78114,
+       0.121561
+      ],
+      [
+       4.37809,
+       -0.331852
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.441511,
+     0.213595,
+     -0.046422,
+     5.324786,
+     0.339435,
+     [
+      [
+       2.72113,
+       0.450416
+      ],
+      [
+       3.26607,
+       -0.13997
+      ],
+      [
+       3.82151,
+       0.084905
+      ],
+      [
+       4.2917,
+       -0.315678
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.476391,
+     -0.075698,
+     0.887964,
+     5.527104,
+     0.421522,
+     [
+      [
+       2.68331,
+       0.435759
+      ],
+      [
+       3.31857,
+       -0.136504
+      ],
+      [
+       3.71541,
+       0.12429
+      ],
+      [
+       4.39292,
+       -0.385286
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.809226,
+     -0.35478,
+     -0.165147,
+     5.742086,
+     -0.119756,
+     [
+      [
+       2.6638,
+       0.335337
+      ],
+      [
+       3.19439,
+       -0.108093
+      ],
+      [
+       3.84325,
+       0.071415
+      ],
+      [
+       4.34971,
+       -0.405469
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.514413,
+     -0.12578,
+     -0.055299,
+     5.603777,
+     0.189052,
+     [
+      [
+       2.70139,
+       0.371716
+      ],
+      [
+       3.17066,
+       -0.135121
+      ],
+      [
+       3.79615,
+       0.131637
+      ],
+      [
+       4.3046,
+       -0.385558
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.069658,
+     0.212851,
+     0.327138,
+     6.53726,
+     -0.047864,
+     [
+      [
+       2.73919,
+       0.425576
+      ],
+      [
+       3.24641,
+       -0.087424
+      ],
+      [
+       3.76448,
+       0.119482
+      ],
+      [
+       4.2281,
+       -0.317226
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.654445,
+     0.390973,
+     -0.038267,
+     5.147684,
+     -0.30884,
+     [
+      [
+       2.76627,
+       0.413472
+      ],
+      [
+       3.20294,
+       -0.071772
+      ],
+      [
+       3.7162,
+       0.080225
+      ],
+      [
+       4.34325,
+       -0.387484
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.248992,
+     0.21417,
+     -0.55925,
+     5.046692,
+     -0.197245,
+     [
+      [
+       2.73332,
+       0.409124
+      ],
+      [
+       3.2292,
+       -0.143995
+      ],
+      [
+       3.75252,
+       0.020973
+      ],
+      [
+       4.35627,
+       -0.413391
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.466695,
+     0.143833,
+     0.162319,
+     5.468529,
+     0.267942,
+     [
+      [
+       2.69412,
+       0.364879
+      ],
+      [
+       3.21134,
+       -0.167024
+      ],
+      [
+       3.71785,
+       0.136435
+      ],
+      [
+       4.24234,
+       -0.397943
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.78939,
+     -0.36686,
+     0.670754,
+     5.773208,
+     0.29723,
+     [
+      [
+       2.71619,
+       0.317201
+      ],
+      [
+       3.14888,
+       -0.116575
+      ],
+      [
+       3.86655,
+       0.062393
+      ],
+      [
+       4.33869,
+       -0.421121
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.473395,
+     0.341523,
+     -0.40189,
+     6.551136,
+     0.230275,
+     [
+      [
+       2.61994,
+       0.46259
+      ],
+      [
+       3.24937,
+       -0.030321
+      ],
+      [
+       3.84816,
+       0.135335
+      ],
+      [
+       4.40858,
+       -0.371428
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.676384,
+     0.380323,
+     -0.173947,
+     5.502414,
+     0.195646,
+     [
+      [
+       2.61202,
+       0.460276
+      ],
+      [
+       3.20084,
+       -0.085851
+      ],
+      [
+       3.81751,
+       0.110625
+      ],
+      [
+       4.35727,
+       -0.400583
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.410907,
+     0.160852,
+     -0.609897,
+     5.373385,
+     -0.093532,
+     [
+      [
+       2.57988,
+       0.440378
+      ],
+      [
+       3.14306,
+       -0.029625
+      ],
+      [
+       3.69442,
+       0.082717
+      ],
+      [
+       4.29053,
+       -0.465767
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.294339,
+     0.41165,
+     -0.254401,
+     5.846239,
+     0.054306,
+     [
+      [
+       2.62614,
+       0.313188
+      ],
+      [
+       3.24309,
+       -0.156807
+      ],
+      [
+       3.76599,
+       0.081597
+      ],
+      [
+       4.39552,
+       -0.382375
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.393477,
+     0.381751,
+     -0.475122,
+     6.552826,
+     -0.162065,
+     [
+      [
+       2.60852,
+       0.411969
+      ],
+      [
+       3.15082,
+       -0.02589
+      ],
+      [
+       3.79198,
+       0.16233
+      ],
+      [
+       4.35965,
+       -0.320877
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     4.556973,
+     0.389126,
+     -0.197806,
+     5.75198,
+     0.409853,
+     [
+      [
+       2.71279,
+       0.317159
+      ],
+      [
+       3.2753,
+       -0.119134
+      ],
+      [
+       3.74541,
+       0.060773
+      ],
+      [
+       4.34687,
+       -0.324012
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.943381,
+     0.323963,
+     -0.428013,
+     6.446342,
+     0.277695,
+     [
+      [
+       2.6638,
+       0.462145
+      ],
+      [
+       3.19439,
+       -0.122121
+      ],
+      [
+       3.84325,
+       0.129305
+      ],
+      [
+       4.34971,
+       -0.394557
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     2.804167,
+     -0.397501,
+     0.647413,
+     6.185845,
+     0.073125,
+     [
+      [
+       2.71945,
+       0.369798
+      ],
+      [
+       3.13392,
+       -0.103616
+      ],
+      [
+       3.83815,
+       0.065059
+      ],
+      [
+       4.34449,
+       -0.352321
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.243421,
+     0.354225,
+     -0.324018,
+     5.261806,
+     -0.40083,
+     [
+      [
+       2.59501,
+       0.45095
+      ],
+      [
+       3.20395,
+       -0.078079
+      ],
+      [
+       3.86063,
+       0.040419
+      ],
+      [
+       4.39378,
+       -0.334714
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.239141,
+     0.22339,
+     -0.28194,
+     6.502444,
+     0.372766,
+     [
+      [
+       2.59604,
+       0.348169
+      ],
+      [
+       3.22854,
+       -0.158614
+      ],
+      [
+       3.69843,
+       0.031266
+      ],
+      [
+       4.41859,
+       -0.384992
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.00905,
+     -0.437147,
+     0.499642,
+     6.174996,
+     -0.277855,
+     [
+      [
+       2.73618,
+       0.378413
+      ],
+      [
+       3.13529,
+       -0.102129
+      ],
+      [
+       3.78153,
+       0.072714
+      ],
+      [
+       4.26251,
+       -0.426165
+      ]
+     ]
+    ],
+    [
+     "zigzag-base_poles_middle",
+     3.937085,
+     0.407579,
+     -0.081937,
+     5.046686,
+     -0.312319,
+     [
+      [
+       2.76569,
+       0.404454
+      ],
+      [
+       3.19322,
+       -0.064303
+      ],
+      [
+       3.68453,
+       0.079838
+      ],
+      [
+       4.25203,
+       -0.393941
+      ]
+     ]
+    ]
+   ]
+  }
+ }
+}

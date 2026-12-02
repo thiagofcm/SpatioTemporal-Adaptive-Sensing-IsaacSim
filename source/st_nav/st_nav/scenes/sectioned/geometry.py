@@ -193,7 +193,8 @@ def _start_clearance(cfg: LayoutCfg, x: torch.Tensor, y: torch.Tensor, poles: to
 
 
 def sample_region_episodes(cfg: LayoutCfg, s: torch.Tensor, category: torch.Tensor | None = None,
-                           poles: torch.Tensor | None = None) -> dict:
+                           poles: torch.Tensor | None = None, regions: dict | None = None,
+                           fallback: dict | None = None) -> dict:
     """Region-based start / goal / heading (cfg.start_regions, cfg.episode_categories), crng counters 7..: category;
     start = first of _START_TRIES candidates (uniform in the start region) that admits a goal at least
     d = min_goal_distance_same_region away and, with start_min_clearance > 0, keeps that footprint clearance to the
@@ -202,7 +203,10 @@ def sample_region_episodes(cfg: LayoutCfg, s: torch.Tensor, category: torch.Tens
     radius d around the start where that disc reaches into the region (same-region categories, starts in the pole
     section), sampled exactly (lateral bin with probability proportional to its valid length, uniform y in the bin,
     uniform x over the valid intervals at that y; no retry loop); uniform over the region otherwise (A <-> B).
-    Heading = direction to the goal + U(+- the category's heading noise). category: optional forced indices."""
+    Heading = direction to the goal + U(+- the category's heading noise). category: optional forced indices.
+    regions: optional per-env region bounds {name: (N, 4) [x0, x1, y0, y1]} replacing cfg.start_regions (varsec_bank
+    mode); fallback: optional {region name: (N, 2) safe start} used when no candidate of that start region is valid
+    (instead of the best invalid candidate). Without them the draws are those of the template mode, unchanged."""
     dev, n = s.device, s.shape[0]
     reg = {r[0]: r[1:] for r in cfg.start_regions}
     cats = cfg.episode_categories
@@ -211,8 +215,16 @@ def sample_region_episodes(cfg: LayoutCfg, s: torch.Tensor, category: torch.Tens
         cum[-1] = 1.0
         category = torch.bucketize(crng.uniform(s, 7), cum, right=True).clamp_max(len(cats) - 1)
     category = category.to(dev).long()
-    R = torch.tensor([reg[c[0]] for c in cats], dtype=torch.float32, device=dev)[category]       # start region (N, 4)
-    G = torch.tensor([reg[c[1]] for c in cats], dtype=torch.float32, device=dev)[category]       # goal region (N, 4)
+    if regions is None:
+        R = torch.tensor([reg[c[0]] for c in cats], dtype=torch.float32, device=dev)[category]       # start region (N, 4)
+        G = torch.tensor([reg[c[1]] for c in cats], dtype=torch.float32, device=dev)[category]       # goal region (N, 4)
+    else:
+        names = [r[0] for r in cfg.start_regions]
+        tab = torch.stack([regions[nm].to(dev, torch.float32) for nm in names], 1)                 # (N, regions, 4)
+        si = torch.tensor([names.index(c[0]) for c in cats], device=dev)[category]
+        gi = torch.tensor([names.index(c[1]) for c in cats], device=dev)[category]
+        ar = torch.arange(n, device=dev)
+        R, G = tab[ar, si], tab[ar, gi]
     noise = torch.tensor([math.radians(cfg.category_heading_noise_deg(c)) for c in cats], device=dev)[category]
     d = float(cfg.min_goal_distance_same_region)
     # start: first valid candidate (counters 8 + 2k, then 100 + 2k)
@@ -230,6 +242,16 @@ def sample_region_episodes(cfg: LayoutCfg, s: torch.Tensor, category: torch.Tens
     first = torch.where(ok.any(1), ok.float().argmax(1), score.argmax(1))          # none valid (~0): the best candidate
     sx = cx[torch.arange(n, device=dev), first]
     sy = cy[torch.arange(n, device=dev), first]
+    extra = {}
+    if fallback is not None:                                       # varsec_bank: never an invalid start
+        miss = ~ok.any(1)
+        used = torch.zeros_like(miss)
+        for nm, fb in fallback.items():
+            u_ = miss & (si == [r[0] for r in cfg.start_regions].index(nm))
+            sx = torch.where(u_, fb[:, 0].to(dev, sx.dtype), sx)
+            sy = torch.where(u_, fb[:, 1].to(dev, sy.dtype), sy)
+            used |= u_
+        extra = {"start_fallback": used, "start_unresolved": miss & ~used}
     # goal
     gx0, gx1, gy0, gy1 = G.unbind(1)
     near = torch.hypot(torch.clamp(torch.maximum(gx0 - sx, sx - gx1), min=0.0), torch.clamp(torch.maximum(gy0 - sy, sy - gy1), min=0.0))
@@ -263,7 +285,7 @@ def sample_region_episodes(cfg: LayoutCfg, s: torch.Tensor, category: torch.Tens
     yaw = torch.atan2(gy - sy, gx - sx) + (crng.uniform(s, 4) * 2 - 1) * noise
     yaw = torch.remainder(yaw + math.pi, 2 * math.pi) - math.pi
     return {"start": torch.stack([sx, sy, yaw], 1), "goal": torch.stack([gx, gy], 1), "category_index": category,
-            "categories": cfg.category_names}
+            "categories": cfg.category_names, **extra}
 
 
 def sample_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor, category: torch.Tensor | None = None) -> dict:
@@ -272,6 +294,8 @@ def sample_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor, category: torch.
     Returns tensors plus the pole table (N, MAX_POLES, 3) with inactive rows r = 0 (to be parked).
     With cfg.start_regions / episode_categories, start / goal / heading come from sample_region_episodes (category:
     optional forced category indices, evaluation protocols); otherwise from start_* / goal_* (category_index -1)."""
+    if cfg.pole_layout_mode == "varsec_bank":
+        return sample_bank_episodes(cfg, episode_seed, category)
     dev = episode_seed.device
     s = crng.key(episode_seed, LAYOUT_STREAM)
     u = [crng.uniform(s, i) for i in range(6)]
@@ -325,6 +349,112 @@ def sample_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor, category: torch.
            "orders": cfg.orders, "category_index": torch.full_like(fam_idx, -1), "categories": ()}
     if cfg.start_regions:
         out.update(sample_region_episodes(cfg, s, category, poles))      # poles: corridor frame, this episode's
+    return out
+
+
+# ------------------------------------------------------------------------------- variable-section layout bank --
+BANK_FORMAT = "st_nav.varsec_layout_bank/1"
+BANK_FAMILY, BANK_VARIANT = "varsec", "bank"
+_VARSEC: dict = {}
+
+
+def load_varsec_bank(cfg: LayoutCfg) -> dict:
+    """The split cfg.pole_bank_split of the bank directory cfg.pole_bank (tools/build_varsec_layout_banks.py), checked
+    against its manifest (format, file checksum, corridor / robot / pole geometry). Cached. numpy arrays, rows grouped
+    by configuration: uid, config, L, x0, x1, n_poles, poles (M, 12, 2; NaN beyond n_poles), p_fallback (M, 2);
+    cfg_start / cfg_count: row range of every configuration present."""
+    import hashlib
+    p = Path(cfg.pole_bank)
+    if not p.is_absolute() and not p.exists():
+        p = _REPO_ROOT / p
+    key = (str(p.resolve()), cfg.pole_bank_split)
+    if key in _VARSEC:
+        return _VARSEC[key]
+    man = json.loads((p / "manifest.json").read_text())
+    if man.get("format") != BANK_FORMAT:
+        raise ValueError(f"{p}: not a variable-section layout bank (format {man.get('format')!r})")
+    g = man["geometry"]
+    for k, v in (("corridor_length_m", cfg.length), ("corridor_width_m", cfg.width), ("pole_radius_m", cfg.pole_radius),
+                 ("footprint_radius_m", cfg.footprint_radius), ("safety_margin_m", cfg.safety_margin),
+                 ("pole_height_m", cfg.pole_height)):
+        if not math.isclose(float(g[k]), float(v), abs_tol=1e-9):
+            raise ValueError(f"{p}: bank built for {k} = {g[k]}, this corridor has {v}")
+    f = p / man["files"][cfg.pole_bank_split]["path"]
+    if hashlib.sha256(f.read_bytes()).hexdigest() != man["files"][cfg.pole_bank_split]["sha256"]:
+        raise ValueError(f"{f}: checksum differs from {p / 'manifest.json'}")
+    z = np.load(f)
+    d = {k: z[k] for k in ("uid", "config", "L", "x0", "x1", "n_poles", "poles", "p_fallback")}
+    if int(d["n_poles"].max()) > cfg.pole_pool_size:
+        raise ValueError(f"{f}: layouts with {int(d['n_poles'].max())} poles, pole_pool_size {cfg.pole_pool_size}")
+    o = np.argsort(d["config"], kind="stable")
+    d = {k: v[o] for k, v in d.items()}
+    cfgs, start, count = np.unique(d["config"], return_index=True, return_counts=True)
+    d.update(configs=cfgs, cfg_start=start, cfg_count=count, path=str(f), manifest=man)
+    _VARSEC[key] = d
+    return d
+
+
+def _bank_tensors(cfg: LayoutCfg, dev) -> dict:
+    b = load_varsec_bank(cfg)
+    k = ("t", str(dev))
+    if k not in b:
+        t = lambda a, dt=torch.float32: torch.as_tensor(np.asarray(a), dtype=dt, device=dev)  # noqa: E731
+        b[k] = {"x0": t(b["x0"]), "x1": t(b["x1"]), "n_poles": t(b["n_poles"], torch.long), "uid": t(b["uid"], torch.long),
+                "poles": t(np.nan_to_num(b["poles"], nan=0.0)), "p_fallback": t(b["p_fallback"]),
+                "cfg_start": t(b["cfg_start"], torch.long), "cfg_count": t(b["cfg_count"], torch.long)}
+    return b[k]
+
+
+def bank_regions(cfg: LayoutCfg, x0: torch.Tensor, x1: torch.Tensor) -> dict:
+    """Per-env region bounds of the varsec_bank mode: A = [A.x0, x0 - gap], B = [x1 + gap, B.x1], P = [x0, x1];
+    lateral bounds (and any other region) from cfg.start_regions."""
+    out = {}
+    g = cfg.bank_region_gap
+    for nm, rx0, rx1, ry0, ry1 in cfg.start_regions:
+        c = lambda v: torch.full_like(x0, float(v))  # noqa: E731
+        if nm == "A":
+            out[nm] = torch.stack([c(rx0), x0 - g, c(ry0), c(ry1)], 1)
+        elif nm == "B":
+            out[nm] = torch.stack([x1 + g, c(rx1), c(ry0), c(ry1)], 1)
+        elif nm == "P":
+            out[nm] = torch.stack([x0, x1, c(ry0), c(ry1)], 1)
+        else:
+            out[nm] = torch.stack([c(rx0), c(rx1), c(ry0), c(ry1)], 1)
+    return out
+
+
+def sample_bank_episodes(cfg: LayoutCfg, episode_seed: torch.Tensor, category: torch.Tensor | None = None,
+                         bank_index: torch.Tensor | None = None) -> dict:
+    """varsec_bank draws (pure function of the episode seed, crng stream LAYOUT_STREAM): configuration uniform over the
+    split's configurations (counter 0), layout uniform within it (counter 1), or the given bank rows (bank_index,
+    evaluation protocols); poles (N, pole_pool_size, 3) corridor frame, r = 0 beyond the layout's pole count; regions
+    from the layout's pole section; start / goal / heading from sample_region_episodes (counters 7..) with the bank's
+    safe fallback start for pole-section starts. Same keys as sample_episodes, plus bank_index, bank_uid, section
+    (N, 2) [x0, x1] and n_poles."""
+    dev, n = episode_seed.device, episode_seed.shape[0]
+    B = _bank_tensors(cfg, dev)
+    s = crng.key(episode_seed, LAYOUT_STREAM)
+    if bank_index is None:
+        nc = len(B["cfg_start"])
+        c = torch.minimum((crng.uniform(s, 0) * nc).long(), torch.tensor(nc - 1, device=dev))
+        cnt = B["cfg_count"][c]
+        j = B["cfg_start"][c] + torch.minimum((crng.uniform(s, 1) * cnt).long(), cnt - 1)
+    else:
+        j = bank_index.to(dev).long()
+    pool = cfg.pole_pool_size
+    act = torch.arange(pool, device=dev)[None] < B["n_poles"][j][:, None]
+    poles = torch.zeros(n, pool, 3, device=dev)
+    poles[:, :B["poles"].shape[1], :2] = B["poles"][j]
+    poles[..., 2] = torch.where(act, torch.full_like(poles[..., 2], cfg.pole_radius), torch.zeros_like(poles[..., 2]))
+    poles[..., :2] = torch.where(act[..., None], poles[..., :2], torch.zeros_like(poles[..., :2]))
+    x0, x1 = B["x0"][j], B["x1"][j]
+    out = {"family_index": torch.zeros(n, dtype=torch.long, device=dev), "variant_index": torch.zeros(n, dtype=torch.long, device=dev),
+           "poles_first": torch.ones(n, dtype=torch.bool, device=dev), "poles": poles, "families": [BANK_FAMILY],
+           "variants": [[BANK_VARIANT]], "jitter_index": torch.full((n,), -1, dtype=torch.long, device=dev),
+           "orders": cfg.orders, "bank_index": j, "bank_uid": B["uid"][j], "section": torch.stack([x0, x1], 1),
+           "n_poles": B["n_poles"][j]}
+    out.update(sample_region_episodes(cfg, s, category, poles, regions=bank_regions(cfg, x0, x1),
+                                      fallback={"P": B["p_fallback"][j]}))
     return out
 
 

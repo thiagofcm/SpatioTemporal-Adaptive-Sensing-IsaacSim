@@ -1,0 +1,2 @@
+policy,checkpoint,episodes,success_rate,n_goal,n_physical_collision,n_safety_violation,n_timeout,return_mean,success_duration_s_mean,min_clearance_m_mean,min_clearance_m_min,success_A->B,success_B->A,success_P->A,success_P->B,success_inter,success_pole_start
+2026-12-01_12-55-33_ppo_cnn_dense_n4096_s42_model_1999,Navigation/runs_3d/NAV27_varsec-pstart_lidar3d-dense15x10_cnn-scratch/2026-12-01_12-55-33_ppo_cnn_dense_n4096_s42/model_1999.pt,480,0.125,60,0,113,307,-0.09897083333333358,10.596666666666668,0.11343104166666666,0.0233,0.0,0.0,0.2167,0.2833,0.0,0.25

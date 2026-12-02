@@ -73,6 +73,7 @@ from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, handle_deprecated_rsl_rl_cfg 
 from rsl_rl.runners import OnPolicyRunner  # noqa: E402
 
 from Navigation.training.sparse4.agent_cfg_sparse4 import NavSparse4CNNPPORunnerCfg  # noqa: E402
+from Navigation.training import warmstart as W  # noqa: E402
 
 GRID = (10, 4)                                  # rows, cols of the 4-column sparse sensor
 TAG = "TRAIN-SPARSE4"
@@ -131,6 +132,17 @@ if init:
     print(f"[{TAG}] init_from ({init['mode']}): {init['checkpoint']} (iteration {init['source_iteration']}); "
           f"{n_t} tensors loaded, identical to the checkpoint; start iteration {init['start_iteration']}, "
           f"learning rate {init['learning_rate_start']:.3g}", flush=True)
+    if init.get("action_std") is not None:                        # e.g. [0.5, null]: reset the linear-velocity std
+        std_before, std_after = W.set_action_std(runner, init["action_std"])
+        init.update(action_std_loaded=std_before, action_std_start=std_after)
+        print(f"[{TAG}] init_from: action std {std_before} -> {std_after}", flush=True)
+if exp.get("action_std_init") is not None:                       # from scratch: initial std per action
+    if init:
+        raise SystemExit("action_std_init is for runs from scratch; use init_from.action_std with init_from")
+    _std0 = W.current_action_std(runner)
+    _, _std1 = W.set_action_std(runner, exp["action_std_init"])
+    print(f"[{TAG}] action_std_init: action std {_std0} -> {_std1}", flush=True)
+W.log_action_std(runner)                                          # Policy/std_linear_v, Policy/std_angular_w
 dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
 _corr = getattr(env.unwrapped, "corr", None)
 if getattr(_corr, "layout", None) is not None:                  # sectioned corridor: the layout as resolved by the env
@@ -139,7 +151,7 @@ if getattr(_corr, "layout", None) is not None:                  # sectioned corr
 dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent)
 with open(os.path.join(log_dir, "params", "config.yaml"), "w") as f:
     X.yaml.safe_dump({"source": os.path.relpath(os.path.abspath(args.config), X.REPO_ROOT), **exp,
-                      "init_from": {k: init[k] for k in ("checkpoint", "mode")} if init else None,
+                      "init_from": {k: init[k] for k in ("checkpoint", "mode", "action_std") if k in init} if init else None,
                       "set": {s: v for s, v in sets.items() if v}}, f, sort_keys=False)
 with open(os.path.join(log_dir, "params", "model.txt"), "w") as f:
     for name, m in (("actor", runner.alg.actor), ("critic", runner.alg.critic)):
@@ -147,7 +159,7 @@ with open(os.path.join(log_dir, "params", "model.txt"), "w") as f:
 with open(os.path.join(log_dir, "params", "run_info.json"), "w") as f:
     json.dump({"exp_id": exp_id, "task": task, "run_name": run_name, "command": sys.argv, "host": socket.gethostname(),
                "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"), "repo": X.git_state(X.REPO_ROOT),
-               "init_from": init or None,
+               "init_from": init or None, "action_std_start": W.current_action_std(runner),
                "versions": {k: version(k) for k in ("rsl-rl-lib", "torch", "isaaclab")}}, f, indent=1)
 print(f"[{TAG}] setup {time.time() - t0:.0f} s; starting {agent.max_iterations} iterations", flush=True)
 t1 = time.time()

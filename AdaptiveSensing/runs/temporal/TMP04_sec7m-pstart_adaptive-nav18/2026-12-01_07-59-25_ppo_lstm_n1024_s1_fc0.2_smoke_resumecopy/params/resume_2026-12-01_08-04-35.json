@@ -1,0 +1,37 @@
+{
+ "checkpoint": "AdaptiveSensing/runs/temporal/TMP04_sec7m-pstart_adaptive-nav18/2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke_resumecopy/checkpoints/model_00002.pt",
+ "iteration": 2,
+ "global_step": 524288,
+ "model_restored_bitwise": true,
+ "optimizer_steps_restored": 64,
+ "episode_counters_continue": true,
+ "episode_count_restored_min_max": [
+  6,
+  19
+ ],
+ "command": [
+  "AdaptiveSensing/scripts/temporal/train_temporal_ppo_sec7m.py",
+  "--headless",
+  "--config",
+  "AdaptiveSensing/configs/temporal/TMP04_sec7m-pstart_adaptive-nav18.yaml",
+  "--sweep_index",
+  "3",
+  "--set",
+  "agent.num_iterations=3",
+  "--set",
+  "agent.checkpoint_interval=1",
+  "--run_tag",
+  "smoke",
+  "--resume",
+  "AdaptiveSensing/runs/temporal/TMP04_sec7m-pstart_adaptive-nav18/2026-12-01_07-59-25_ppo_lstm_n1024_s1_fc0.2_smoke_resumecopy"
+ ],
+ "host": "ece-focus-xg01",
+ "cuda_visible_devices": "4",
+ "repo": {
+  "path": "/md127/home/UFAD/tcuevasmestanza/isaac_lab/spatiotemporal_sensing",
+  "commit": "458eb5ca1fa8d6c20991ab388628305974127341",
+  "branch": "sparte_dense_spatiotemporal",
+  "dirty": true
+ },
+ "env": "reset (every env starts a new episode; episode counters and start/goal generator restored)"
+}
